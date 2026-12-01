@@ -26,7 +26,7 @@ The flat Webflow export (every page a root `.html`) became a sectioned site with
 
 ### URL map (old → final)
 - `/` stays. `yacht.html` → `/yachts`. `services.html` → `/experiences` (`services.html#events` → `/events`). `guides.html` → `/guides`.
-- Yachts: `deep-blue` → `/yachts/90-deep-blue`, `aicon` → `/yachts/75-aicon` (was `ferretti` → `/yachts/75-ferretti` until 2026-11-27), `azimut-lchaim` → `/yachts/65-azimut-lchaim`, `anvera` → `/yachts/62-anvera`, `azimut` → `/yachts/55-azimut`, `isabella` → `/yachts/48-isabella`, `maxum` → `/yachts/46-maxum`, `axopar-brabus` → `/yachts/28-axopar-brabus`, `yamaha-255xd` → `/yachts/25-yamaha-255xd`.
+- Yachts: `empire` → `/yachts/85-empire` (was `deep-blue` → `/yachts/85-empire` until 2026-11-30), `aicon` → `/yachts/75-aicon` (was `ferretti` → `/yachts/75-ferretti` until 2026-11-27), `azimut-lchaim` → `/yachts/65-azimut-lchaim`, `anvera` → `/yachts/62-anvera`, `azimut` → `/yachts/55-azimut`, `isabella` → `/yachts/48-isabella`, `maxum` → `/yachts/46-maxum`, `axopar-brabus` → `/yachts/28-axopar-brabus`, `yamaha-255xd` → `/yachts/25-yamaha-255xd`.
 - Experiences (slug kept, nested): birthday, bachelorette, bachelor, quinceañera, yacht-party, party-boat-rental, proposal, wedding, private-sunset-cruise, corporate, family, yacht-photoshoot, yacht-charter-before-cruise → `/experiences/<slug>`.
 - Destinations: sandbar-yacht-charter-miami, star-island-boat-tour-miami, yacht-rental-miami-beach, south-beach-yacht-rental, yacht-rental-brickell → `/destinations/<slug>` (breadcrumbs and BreadcrumbList now say Destinations, not Experiences).
 - Events: art-basel, new-years-eve, spring-break, miami-grand-prix → `/events/<slug>`.
@@ -121,7 +121,7 @@ Domain registered 2026-03-04. Vercel Web Analytics showed 53 to 177 unique visit
 - **New pages are generated from `sandbar-yacht-charter-miami.html`** by replacing the head tags, the three JSON-LD blocks and everything between `<section class="myc-hero">` and the footer. The Spanish page's menu and footer were then translated by hand in the file, so regenerating it would lose them.
 - **Correction to my own audit:** homepage testimonials are named, not anonymous, and boat-page main copy was about 45% shared before this work, not 50%.
 
-- **Acgua Alberti removed (same day, owner's decision).** Page deleted, `/acgua-alberti` and `/acgua-alberti.html` redirect to `deep-blue.html`, fleet count changed from 10 to 9 on every page, top price is now $4,999, both Stripe links deactivated and its pay pages removed. If the boat comes back with its own photos, restore it from git history (`git show 3a078a0:acgua-alberti.html`) and reverse those counts.
+- **Acgua Alberti removed (same day, owner's decision).** Page deleted, `/acgua-alberti` and `/acgua-alberti.html` redirect to `deep-blue.html`, fleet count changed from 10 to 9 on every page, top price is now $5,000, both Stripe links deactivated and its pay pages removed. If the boat comes back with its own photos, restore it from git history (`git show 3a078a0:acgua-alberti.html`) and reverse those counts.
 
 ### Open
 - Owner: Google reviews, Business Profile posts, TripAdvisor/Yelp/Bing/Apple listings, local links (see OWNER-TODO.md).

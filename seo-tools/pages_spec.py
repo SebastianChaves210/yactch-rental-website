@@ -4,7 +4,7 @@
 SITE = "https://miamiyachtcollective.com/"
 
 BOATS = {
-    "deep-blue":     ("90' Deep Blue with Jacuzzi", "$4,999 / 4 hours"),
+    "empire":        ("85' Empire II with Jacuzzi", "$5,000 / 4 hours"),
     "aicon":      ("75' Aicon", "$3,000 / 4 hours"),
     "azimut-lchaim": ("65' Azimut L'chaim", "$3,000 / 4 hours"),
     "anvera":        ("62' Anvera", "$1,700 / 4 hours"),
@@ -15,7 +15,7 @@ BOATS = {
     "yamaha-255xd":  ("25' Yamaha 255XD", "$1,000 / 4 hours"),
 }
 BOATS_ES = {
-    "deep-blue":     ("Deep Blue de 90' con jacuzzi", "$4,999 / 4 horas"),
+    "empire":        ("Empire II de 85' con jacuzzi", "$5,000 / 4 horas"),
     "aicon":      ("Aicon de 75'", "$3,000 / 4 horas"),
     "azimut-lchaim": ("Azimut L'chaim de 65'", "$3,000 / 4 horas"),
     "anvera":        ("Anvera de 62'", "$1,700 / 4 horas"),
@@ -26,7 +26,7 @@ BOATS_ES = {
     "yamaha-255xd":  ("Yamaha 255XD de 25'", "$1,000 / 4 horas"),
 }
 BOATS_PT = {
-    "deep-blue":     ("Deep Blue de 90 pés com jacuzzi", "$4,999 / 4 horas"),
+    "empire":        ("Empire II de 85 pés com jacuzzi", "$5,000 / 4 horas"),
     "aicon":      ("Aicon de 75 pés", "$3,000 / 4 horas"),
     "azimut-lchaim": ("Azimut L'chaim de 65 pés", "$3,000 / 4 horas"),
     "anvera":        ("Anvera de 62 pés", "$1,700 / 4 horas"),
@@ -54,10 +54,10 @@ P = {
     "lchaim_swim": ("photos/azimut-lchaim-65/62_Azimut_Priceless_WEB-57-800.webp", "Guests on the swim platform of the Azimut L'chaim"),
     "lchaim_fly": ("photos/azimut-lchaim-65/60_AZI_WEB-16-800.webp", "Flybridge seating and table on the Azimut L'chaim"),
     "lchaim_run": ("photos/azimut-lchaim-65/1-800.webp", "65-foot Azimut L'chaim cruising off Miami"),
-    "deepblue_aft": ("photos/deep-blue-90/deepblue-1-800.webp", "Aft deck of the 90-foot Deep Blue yacht"),
-    "deepblue_2": ("photos/deep-blue-90/deepblue-2-800.webp", "90-foot Deep Blue superyacht in Miami"),
-    "deepblue_10": ("photos/deep-blue-90/deepblue-10-800.webp", "Deck of the 90-foot Deep Blue yacht with Jacuzzi"),
-    "deepblue_16": ("photos/deep-blue-90/deepblue-16-800.webp", "Interior salon of the Deep Blue 90 yacht"),
+    "empire_hero": ("photos/empire-85/empire85-01-800.webp", "85' Empire II motor yacht at rest on the water in Miami"),
+    "empire_run": ("photos/empire-85/empire85-02-800.webp", "85' Empire II running on the bay with the Miami skyline behind"),
+    "empire_deck": ("photos/empire-85/empire85-03-800.webp", "Outdoor dining table on the 85' Empire II facing the shoreline"),
+    "empire_salon": ("photos/empire-85/empire85-05-800.webp", "Salon of the 85' Empire II with cream seating and wood finishes"),
     "aicon_bay": ("photos/aicon-75/aicon75-01-800.webp", "75' Aicon motor yacht on Biscayne Bay with the Miami skyline behind"),
     "aicon_fly": ("photos/aicon-75/aicon75-05-800.webp", "Flybridge lounge with orange cushions on the 75' Aicon"),
     "aicon_table": ("photos/aicon-75/aicon75-10-800.webp", "Dining table in the salon of the 75' Aicon beside the helm seats"),
@@ -136,9 +136,9 @@ PAGES.append(dict(
 <p>Browse the <a href="yacht.html">full 9-yacht fleet</a> or compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>. Staying on the beach side? See <a href="south-beach-yacht-rental.html">yacht rental from South Beach</a>.</p>
 """,
     gallery=["lchaim_fisher", "lchaim_bow", "anvera_brickell", "isabella_bow"],
-    table=[("isabella", "Flybridge views and a jet ski at the swim stop"), ("axopar-brabus", "Fast sport boat for a couple or small group"), ("maxum", "Best-value yacht for the islands loop"), ("azimut-lchaim", "Three decks for a group that wants the full cruise"), ("deep-blue", "The 90-foot superyacht with a jacuzzi on deck")],
+    table=[("isabella", "Flybridge views and a jet ski at the swim stop"), ("axopar-brabus", "Fast sport boat for a couple or small group"), ("maxum", "Best-value yacht for the islands loop"), ("azimut-lchaim", "Three decks for a group that wants the full cruise"), ("empire", "The 85-foot Empire II with a jacuzzi on board")],
     faq=[
-        ("How much does a private Star Island boat tour cost?", "From $1,000 for 4 hours on the 25' Yamaha 255XD, with a licensed captain and crew included. The 46' Maxum is $1,500, the 48' Isabella with a jet ski is $1,499 for 4 hours, and the fleet runs up to the 90' Deep Blue at $4,999."),
+        ("How much does a private Star Island boat tour cost?", "From $1,000 for 4 hours on the 25' Yamaha 255XD, with a licensed captain and crew included. The 46' Maxum is $1,500, the 48' Isabella with a jet ski is $1,499 for 4 hours, and the fleet runs up to the 85' Empire II at $5,000."),
         ("Can you see the celebrity homes from the boat?", "Yes. The homes on Star, Palm and Hibiscus Islands face the water, so a boat is the only way to see them up close. Your captain runs the loop at a slow pace so you can take it in."),
         ("How long is the tour?", "Every charter is 4 hours. The Star Island loop takes a fraction of that, so the rest of the time is yours: cruise the skyline, swim off the boat, or time the return for sunset."),
         ("Where does the boat leave from?", "Our dock on the Miami River at 668 NW N River Dr, about 10 minutes from Brickell and 15 from Miami Beach. Star Island is a short cruise from the river mouth."),
@@ -192,11 +192,11 @@ PAGES.append(dict(
 {{TABLE}}
 <p>Browse the <a href="yacht.html">full 9-yacht fleet</a> or compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>.</p>
 """,
-    gallery=["isabella_aerial", "lchaim_fisher", "axopar_speed", "deepblue_aft"],
-    table=[("isabella", "Flybridge yacht with a jet ski included"), ("anvera", "Open-deck Italian yacht, loungers at the stern"), ("axopar-brabus", "Sport boat for a couple or small group"), ("azimut-lchaim", "Three decks and a bow sunpad"), ("deep-blue", "The 90-foot superyacht with a jacuzzi")],
+    gallery=["isabella_aerial", "lchaim_fisher", "axopar_speed", "empire_hero"],
+    table=[("isabella", "Flybridge yacht with a jet ski included"), ("anvera", "Open-deck Italian yacht, loungers at the stern"), ("axopar-brabus", "Sport boat for a couple or small group"), ("azimut-lchaim", "Three decks and a bow sunpad"), ("empire", "The 85-foot Empire II with a jacuzzi on board")],
     faq=[
         ("Do you pick up in South Beach?", "Charters board at our Miami River dock, about 15 minutes from South Beach by car. We confirm the meeting point with you when you book."),
-        ("How much does a yacht rental near South Beach cost?", "From $1,000 for 4 hours with a licensed captain and crew included. The 48' Isabella with Jet Ski is $1,499, the 65' Azimut L'chaim is $3,000 and the 90' Deep Blue with Jacuzzi is $4,999, all for 4 hours."),
+        ("How much does a yacht rental near South Beach cost?", "From $1,000 for 4 hours with a licensed captain and crew included. The 48' Isabella with Jet Ski is $1,499, the 65' Azimut L'chaim is $3,000 and the 85' Empire II with Jacuzzi is $5,000, all for 4 hours."),
         ("Can we do a sunset cruise?", "Yes. Tell us when you book and we schedule the 4 hours so the last hour runs along the skyline at sunset. See the private sunset cruise page for the route."),
         ("Do we need a license or experience?", "No. Every charter comes with a licensed captain and crew."),
     ],
@@ -215,12 +215,12 @@ PAGES.append(dict(
     crumb="Art Basel",
     lede="Art Basel Miami Beach runs December 4 to 6, 2026. Get off the convention floor and onto the water: private yachts with captain and crew, at our regular prices, from $1,000 for 4 hours.",
     facts=[("Dates", "Dec 4&ndash;6, 2026 (previews Dec 2&ndash;3)"), ("Starting at", "$1,000 / 4 hrs"), ("Booking", "Call or WhatsApp, 24/7")],
-    og=P["deepblue_aft"][0],
+    og=P["empire_hero"][0],
     wa="Hi! I'd like to book a yacht during Art Basel week in Miami. My date:",
     body=f"""
 <h2>Basel week on the water</h2>
 <p>For one week in December the whole art world is in Miami Beach, and the best seat in the city is on a boat. A private yacht gives your group a few hours away from the fair crowds, with the skyline, the islands and the sunset as the backdrop. Collectors use it to host clients, galleries use it to entertain, and groups of friends use it to turn an afternoon off into the best day of the trip.</p>
-<p>We do not add an event surcharge. Art Basel week is priced like any other week: every charter is 4 hours with a licensed captain and crew included, from $1,000 on the 25' Yamaha 255XD ($1,500 on the 46' Maxum) to $4,999 on the 90' Deep Blue with its jacuzzi.</p>
+<p>We do not add an event surcharge. Art Basel week is priced like any other week: every charter is 4 hours with a licensed captain and crew included, from $1,000 on the 25' Yamaha 255XD ($1,500 on the 46' Maxum) to $5,000 on the 85' Empire II with its jacuzzi.</p>
 
 <h2>Art Basel Miami Beach 2026 dates</h2>
 <ul>
@@ -235,7 +235,7 @@ PAGES.append(dict(
 
 <h2>Three ways to do Basel on a yacht</h2>
 <ul>
-<li><strong>Client hospitality:</strong> A <a href="corporate-yacht-charter-miami.html">corporate charter</a> on the 65' Azimut L'chaim, 75' Aicon or 90' Deep Blue: the aft deck for conversation, the flybridge for the view, and a dock 15 minutes from the fair.</li>
+<li><strong>Client hospitality:</strong> A <a href="corporate-yacht-charter-miami.html">corporate charter</a> on the 65' Azimut L'chaim, 75' Aicon or 85' Empire II: the aft deck for conversation, the flybridge for the view, and a dock 15 minutes from the fair.</li>
 <li><strong>The sunset escape:</strong> A late-afternoon slot so the last hour runs the <a href="private-sunset-cruise-miami.html">skyline at sunset</a> before the night's events.</li>
 <li><strong>The daytime reset:</strong> Star Island, Fisher Island and a swim at Nixon's Sandbar on the 48' Isabella or 62' Anvera, back in time for the evening openings.</li>
 </ul>
@@ -247,16 +247,16 @@ PAGES.append(dict(
 {{TABLE}}
 <p>Browse the <a href="yacht.html">full 9-yacht fleet</a> or compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>.</p>
 """,
-    gallery=["deepblue_aft", "aicon_table", "lchaim_aft", "anvera_skyline"],
-    table=[("deep-blue", "The superyacht with a jacuzzi for hosting"), ("aicon", "Flybridge lounge and a salon dining table"), ("azimut-lchaim", "Three decks for a larger group"), ("anvera", "Sleek open-deck Italian design"), ("isabella", "Flybridge yacht with a jet ski")],
+    gallery=["empire_hero", "aicon_table", "lchaim_aft", "anvera_skyline"],
+    table=[("empire", "The 85' Empire II with a jacuzzi, for hosting"), ("aicon", "Flybridge lounge and a salon dining table"), ("azimut-lchaim", "Three decks for a larger group"), ("anvera", "Sleek open-deck Italian design"), ("isabella", "Flybridge yacht with a jet ski")],
     faq=[
         ("Are prices higher during Art Basel?", "No. Our prices are the same every week of the year: from $1,000 for 4 hours with captain and crew included."),
         ("How far is the dock from the Miami Beach Convention Center?", "About 15 minutes by car. Our dock is at 668 NW N River Dr on the Miami River."),
-        ("Can we host clients on board?", "Yes. The 65' Azimut L'chaim, 75' Aicon and 90' Deep Blue all have a flybridge with a view and a table to gather around, and the crew looks after your guests."),
+        ("Can we host clients on board?", "Yes. The 65' Azimut L'chaim, 75' Aicon and 85' Empire II all have a flybridge with a view and a table to gather around, and the crew looks after your guests."),
         ("When should we book for Basel week?", "As early as you can. The fair draws a crowd that books boats, and the first weekend of December fills first."),
     ],
     cta=("Lock in your Basel week slot", "December 4 to 6 fills early. Call or WhatsApp and we'll hold the yacht for your date today."),
-    related=[("corporate-yacht-charter-miami.html", "Corporate charters"), ("private-sunset-cruise-miami.html", "Private sunset cruise"), ("new-years-eve-yacht-miami.html", "New Year's Eve on a yacht"), ("deep-blue.html", "90' Deep Blue with Jacuzzi")],
+    related=[("corporate-yacht-charter-miami.html", "Corporate charters"), ("private-sunset-cruise-miami.html", "Private sunset cruise"), ("new-years-eve-yacht-miami.html", "New Year's Eve on a yacht"), ("empire.html", "85' Empire II with Jacuzzi")],
     service=("Art Basel Yacht Charter Miami", "Private yacht charters during Art Basel Miami Beach, December 2026. Licensed captain and crew included, regular prices from $1,000 for 4 hours.", "1000"),
 ))
 
@@ -275,7 +275,7 @@ PAGES.append(dict(
     body=f"""
 <h2>Your own boat, your own countdown</h2>
 <p>New Year's Eve in Miami means ticketed cruises that sell hundreds of seats and sell out early. A private charter is the opposite: one yacht, your group, your music, and a crew whose only job that night is you. The skyline, the causeway lights and the bay are the same view the big boats sell by the seat, and you get the deck to yourselves.</p>
-<p>We charge the same price on December 31 as on any other night: every charter is 4 hours with a licensed captain and crew included, from $1,000 on the 25' Yamaha 255XD ($1,500 on the 46' Maxum) to $4,999 on the 90' Deep Blue with Jacuzzi.</p>
+<p>We charge the same price on December 31 as on any other night: every charter is 4 hours with a licensed captain and crew included, from $1,000 on the 25' Yamaha 255XD ($1,500 on the 46' Maxum) to $5,000 on the 85' Empire II with Jacuzzi.</p>
 
 <h2>Two ways to spend the night</h2>
 <ul>
@@ -302,8 +302,8 @@ PAGES.append(dict(
 {{TABLE}}
 <p>Browse the <a href="yacht.html">full 9-yacht fleet</a> or compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>. Planning a full <a href="yacht-party-miami.html">yacht party</a>? That page covers the music, the route and the boats.</p>
 """,
-    gallery=["lchaim_crew", "deepblue_16", "aicon_table", "lchaim_dining"],
-    table=[("azimut-lchaim", "Three decks and a salon for a group celebration"), ("deep-blue", "Superyacht with a jacuzzi and a full salon"), ("aicon", "Flybridge lounge and salon dining"), ("isabella", "Flybridge yacht for a smaller group"), ("maxum", "Best-value yacht for the night")],
+    gallery=["lchaim_crew", "empire_salon", "aicon_table", "lchaim_dining"],
+    table=[("azimut-lchaim", "Three decks and a salon for a group celebration"), ("empire", "85' Empire II with a jacuzzi and a full salon"), ("aicon", "Flybridge lounge and salon dining"), ("isabella", "Flybridge yacht for a smaller group"), ("maxum", "Best-value yacht for the night")],
     faq=[
         ("Is there a surcharge for New Year's Eve?", "No. Our prices are the same on December 31 as any other night: from $1,000 for 4 hours with captain and crew included."),
         ("Can we see the fireworks from the boat?", "Miami's public fireworks are launched from Bayfront Park downtown and from the Miami Beach oceanfront at midnight. Whether a charter can be on the water at that time depends on the slot, so tell us your plan when you call and we will be straight with you about what is possible."),
@@ -330,7 +330,7 @@ PAGES.append(dict(
     body=f"""
 <h2>Your spring break boat, not a ticket</h2>
 <p>Every March the party boats in Miami sell tickets by the hundred. A private charter is a different day: one yacht, your group, your playlist on the speakers, a swim stop at the sandbar and a licensed captain and crew who handle everything else. You split the cost of the boat across the group rather than paying per head, and nobody you did not invite is on board.</p>
-<p>Same price as any other week. Every charter is 4 hours with captain and crew included, from $1,000 on the 25' Yamaha 255XD ($1,500 on the 46' Maxum) to $4,999 on the 90' Deep Blue.</p>
+<p>Same price as any other week. Every charter is 4 hours with captain and crew included, from $1,000 on the 25' Yamaha 255XD ($1,500 on the 46' Maxum) to $5,000 on the 85' Empire II.</p>
 
 <h2>The March calendar</h2>
 <ul>
@@ -401,7 +401,7 @@ PAGES.append(dict(
 {STEPS_EN}
 
 <h2>For clients and teams</h2>
-<p>Hosting during Grand Prix week? The 65' Azimut L'chaim, 75' Aicon and 90' Deep Blue all have a dining table, a flybridge with the view and a crew to look after your guests. See the <a href="corporate-yacht-charter-miami.html">corporate charter page</a> for how we run client days.</p>
+<p>Hosting during Grand Prix week? The 65' Azimut L'chaim, 75' Aicon and 85' Empire II all have a dining table, a flybridge with the view and a crew to look after your guests. See the <a href="corporate-yacht-charter-miami.html">corporate charter page</a> for how we run client days.</p>
 
 <h2>Fast boats, big boats</h2>
 {{GALLERY}}
@@ -410,8 +410,8 @@ PAGES.append(dict(
 {{TABLE}}
 <p>Browse the <a href="yacht.html">full 9-yacht fleet</a> or compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>.</p>
 """,
-    gallery=["anvera_skyline", "axopar_speed", "deepblue_10", "aicon_bay"],
-    table=[("deep-blue", "Superyacht with a jacuzzi for hosting"), ("anvera", "The fastest-looking yacht in the fleet"), ("axopar-brabus", "Brabus-edition sport boat, twin outboards"), ("aicon", "Flybridge lounge and salon dining"), ("azimut-lchaim", "Three decks for a bigger group")],
+    gallery=["anvera_skyline", "axopar_speed", "empire_deck", "aicon_bay"],
+    table=[("empire", "The 85' Empire II with a jacuzzi, for hosting"), ("anvera", "The fastest-looking yacht in the fleet"), ("axopar-brabus", "Brabus-edition sport boat, twin outboards"), ("aicon", "Flybridge lounge and salon dining"), ("azimut-lchaim", "Three decks for a bigger group")],
     faq=[
         ("Do prices go up for Grand Prix weekend?", "No. Our prices are the same every week: from $1,000 for 4 hours with captain and crew included."),
         ("Can we charter by the hour or for a full day?", "Every charter is 4 hours. Book two slots on different days if you want the water twice over the weekend."),
@@ -498,7 +498,7 @@ PAGES.append(dict(
 
 <h2>Boats as sets</h2>
 <ul>
-<li><strong>90' Deep Blue:</strong> A jacuzzi on deck, a cream-and-wood salon, a formal dining table and a master cabin below. The superyacht look.</li>
+<li><strong>85' Empire II:</strong> A jacuzzi on board, a cream-and-wood salon, an aft dining table and a master cabin below. Flagship presence.</li>
 <li><strong>65' Azimut L'chaim:</strong> Three levels to shoot on: a flybridge with a sunpad, a teak aft deck with a dining table and a wide bow sunpad facing downtown.</li>
 <li><strong>62' Anvera:</strong> One long open deck with fold-down terraces at the stern and sun loungers. Clean modern lines for product and fashion.</li>
 <li><strong>48' Isabella:</strong> A jet ski included, a flybridge with wraparound seating and a bow sunpad with the skyline behind it.</li>
@@ -523,16 +523,16 @@ PAGES.append(dict(
 {{TABLE}}
 <p>Browse the <a href="yacht.html">full 9-yacht fleet</a> or compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>.</p>
 """,
-    gallery=["lchaim_sunpad", "isabella_bow", "anvera_loungers", "deepblue_16"],
-    table=[("deep-blue", "Jacuzzi, salon and master cabin: the superyacht look"), ("azimut-lchaim", "Three decks, bow sunpad facing downtown"), ("anvera", "Modern open deck and fold-down terraces"), ("isabella", "Flybridge, bow sunpad and a jet ski"), ("axopar-brabus", "Brabus sport boat for action shots")],
+    gallery=["lchaim_sunpad", "isabella_bow", "anvera_loungers", "empire_salon"],
+    table=[("empire", "Jacuzzi, salon and master cabin on the 85' Empire II"), ("azimut-lchaim", "Three decks, bow sunpad facing downtown"), ("anvera", "Modern open deck and fold-down terraces"), ("isabella", "Flybridge, bow sunpad and a jet ski"), ("axopar-brabus", "Brabus sport boat for action shots")],
     faq=[
         ("Can we do a commercial photo or video shoot on board?", "Yes. Commercial photo and video shoots are welcome, including brand campaigns, music videos and creator content. Tell us the plan when you book."),
-        ("How much does a yacht rental for a photoshoot cost?", "The same as any charter: from $1,000 for 4 hours with captain and crew included, up to $4,999 for the 90' Deep Blue."),
+        ("How much does a yacht rental for a photoshoot cost?", "The same as any charter: from $1,000 for 4 hours with captain and crew included, up to $5,000 for the 85' Empire II."),
         ("Can the captain position the boat for specific shots?", "Yes. Share the shot list and the captain will hold the boat for the skyline, the islands or open water as the light allows."),
         ("Is 4 hours enough for a shoot?", "Every charter is 4 hours, which covers two or three locations and a golden-hour finish. Book two charters on separate days for a bigger production."),
     ],
     cta=("Book your yacht as a set", "Golden-hour slots go first. Call or WhatsApp with your shoot date and we'll hold the boat today."),
-    related=[("private-sunset-cruise-miami.html", "Private sunset cruise"), ("proposal-yacht-charter-miami.html", "Proposals and anniversaries"), ("deep-blue.html", "90' Deep Blue with Jacuzzi"), ("azimut-lchaim.html", "65' Azimut L'chaim")],
+    related=[("private-sunset-cruise-miami.html", "Private sunset cruise"), ("proposal-yacht-charter-miami.html", "Proposals and anniversaries"), ("empire.html", "85' Empire II with Jacuzzi"), ("azimut-lchaim.html", "65' Azimut L'chaim")],
     service=("Yacht Photoshoot and Video Shoot Rental Miami", "Private yacht rental in Miami for commercial and personal photo and video shoots. Licensed captain and crew included. From $1,000 for 4 hours.", "1000"),
 ))
 
@@ -558,7 +558,7 @@ PAGES.append(dict(
 <li><strong>Calm water:</strong> Biscayne Bay is protected from the open Atlantic by Miami Beach and Key Biscayne, so the ride is smooth.</li>
 <li><strong>A swim stop:</strong> Nixon's Sandbar is shallow and clear, the kind of water kids can stand in beside the boat.</li>
 <li><strong>Things to see:</strong> The skyline, the mansions of Star Island, the cruise ships at PortMiami and the houses on stilts at Stiltsville on a longer route.</li>
-<li><strong>Shade and a place to rest:</strong> The flybridge yachts have shaded seating, and the 48' Isabella, 65' Azimut L'chaim and 90' Deep Blue have a cabin and bathroom below deck.</li>
+<li><strong>Shade and a place to rest:</strong> The flybridge yachts have shaded seating, and the 48' Isabella, 65' Azimut L'chaim and 85' Empire II have a cabin and bathroom below deck.</li>
 </ul>
 
 <h2>How to plan it</h2>
@@ -580,12 +580,12 @@ PAGES.append(dict(
 <p>Browse the <a href="yacht.html">full 9-yacht fleet</a> or compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>.</p>
 """,
     gallery=["isabella_anchored", "isabella_fly", "lchaim_swim", "yamaha_4"],
-    table=[("isabella", "Shaded flybridge, cabin below and a jet ski"), ("maxum", "Best-value flybridge yacht"), ("azimut-lchaim", "Three decks, cabins and bathrooms for a big family"), ("yamaha-255xd", "Jet boat for a small family that wants speed"), ("deep-blue", "Salon, cabins and a jacuzzi on deck")],
+    table=[("isabella", "Shaded flybridge, cabin below and a jet ski"), ("maxum", "Best-value flybridge yacht"), ("azimut-lchaim", "Three decks, cabins and bathrooms for a big family"), ("yamaha-255xd", "Jet boat for a small family that wants speed"), ("empire", "Salon, cabins and a jacuzzi on board")],
     faq=[
         ("Are children allowed on the charter?", "Yes. Children are welcome on every boat in the fleet."),
         ("Do you have life jackets for kids?", "Yes. Children's life jackets are on board. Tell us the ages of the children when you book so the crew has the right ones ready."),
         ("Is the water rough?", "Charters run on Biscayne Bay, which is sheltered from the open ocean by Miami Beach and Key Biscayne. The captain picks the route for the day's conditions."),
-        ("Is there a bathroom on board?", "The 48' Isabella, 65' Azimut L'chaim and 90' Deep Blue have a bathroom below deck. Ask when you book and we will match the boat to your group."),
+        ("Is there a bathroom on board?", "The 48' Isabella, 65' Azimut L'chaim and 85' Empire II have a bathroom below deck. Ask when you book and we will match the boat to your group."),
         ("How much does a family charter cost?", "From $1,000 for 4 hours with captain and crew included, for the whole boat rather than per person."),
     ],
     cta=("Plan the family's boat day", "Tell us the date and the ages of the kids. Call or WhatsApp and we'll match the boat and hold it today."),
@@ -625,7 +625,7 @@ PAGES.append(dict(
 <ul>
 <li><strong>Elopement or vow renewal:</strong> The 48' Isabella or 62' Anvera for a couple and a few witnesses.</li>
 <li><strong>Small wedding:</strong> The 65' Azimut L'chaim or 75' Aicon, with a flybridge for the ceremony.</li>
-<li><strong>The statement:</strong> The 90' Deep Blue, with a jacuzzi on deck, a salon, a formal dining table and cabins below.</li>
+<li><strong>The statement:</strong> The 85' Empire II, with a jacuzzi on board, a salon, an aft dining table and cabins below.</li>
 </ul>
 <p>Just proposing for now? Start with the <a href="proposal-yacht-charter-miami.html">proposal and anniversary page</a>.</p>
 
@@ -636,17 +636,17 @@ PAGES.append(dict(
 {{TABLE}}
 <p>Browse the <a href="yacht.html">full 9-yacht fleet</a> or compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>.</p>
 """,
-    gallery=["aicon_table", "lchaim_aft", "deepblue_16", "isabella_bow"],
-    table=[("deep-blue", "Jacuzzi, salon, dining table and cabins"), ("aicon", "Flybridge lounge and salon dining"), ("azimut-lchaim", "Three decks and a wide bow for the ceremony"), ("anvera", "Open deck for an intimate ceremony"), ("isabella", "Flybridge yacht for an elopement")],
+    gallery=["aicon_table", "lchaim_aft", "empire_salon", "isabella_bow"],
+    table=[("empire", "Jacuzzi, salon, dining table and cabins"), ("aicon", "Flybridge lounge and salon dining"), ("azimut-lchaim", "Three decks and a wide bow for the ceremony"), ("anvera", "Open deck for an intimate ceremony"), ("isabella", "Flybridge yacht for an elopement")],
     faq=[
         ("Can we hold the ceremony on the yacht?", "Yes. Ceremonies on board are welcome. You arrange the officiant; we provide the yacht, captain and crew."),
-        ("How much does a yacht wedding in Miami cost?", "The boat is priced like any charter: from $1,000 for 4 hours with captain and crew included, up to $4,999 for the 90' Deep Blue."),
+        ("How much does a yacht wedding in Miami cost?", "The boat is priced like any charter: from $1,000 for 4 hours with captain and crew included, up to $5,000 for the 85' Empire II."),
         ("How long is the charter?", "Every charter is 4 hours, which is enough for boarding, a ceremony, a skyline cruise and a sunset finish."),
         ("Where does the boat leave from?", "Our dock at 668 NW N River Dr on the Miami River, about 10 minutes from Brickell and 15 from Miami Beach."),
         ("Can we bring a photographer?", "Yes. Photo and video on board are welcome, and the captain will position the boat for the shots you want."),
     ],
     cta=("Set the date on the water", "Sunset slots book months out for weddings. Call or WhatsApp with your date and we'll hold the yacht today."),
-    related=[("proposal-yacht-charter-miami.html", "Proposals and anniversaries"), ("yacht-photoshoot-miami.html", "Photoshoots on board"), ("private-sunset-cruise-miami.html", "Private sunset cruise"), ("deep-blue.html", "90' Deep Blue with Jacuzzi")],
+    related=[("proposal-yacht-charter-miami.html", "Proposals and anniversaries"), ("yacht-photoshoot-miami.html", "Photoshoots on board"), ("private-sunset-cruise-miami.html", "Private sunset cruise"), ("empire.html", "85' Empire II with Jacuzzi")],
     service=("Wedding Yacht Charter Miami", "Private yacht charters for wedding ceremonies, elopements, vow renewals and receptions in Miami. Ceremonies on board welcome. Licensed captain and crew included. From $1,000 for 4 hours.", "1000"),
 ))
 
@@ -665,7 +665,7 @@ PAGES.append(dict(
     body=f"""
 <h2>La fiesta de quince, en yate</h2>
 <p>Miami families have been celebrating quinceañeras on the water for years, and it is easy to see why: the dress on the bow, the skyline behind the photos, the whole family on one deck and nobody else on board. A private charter gives you the boat for 4 hours with a licensed captain and crew, and a team that plans it with you in Spanish or English.</p>
-<p>The same goes for a sweet sixteen or any milestone birthday. From $1,000 for the whole boat, up to the 90' Deep Blue with its jacuzzi at $4,999.</p>
+<p>The same goes for a sweet sixteen or any milestone birthday. From $1,000 for the whole boat, up to the 85' Empire II with its jacuzzi at $5,000.</p>
 
 <h2>How the day runs</h2>
 <ul>
@@ -683,7 +683,7 @@ PAGES.append(dict(
 <ul>
 <li><strong>65' Azimut L'chaim:</strong> Three decks, an aft deck dining table in the shade and a wide bow sunpad for the dress photos.</li>
 <li><strong>75' Aicon:</strong> A flybridge lounge with orange cushions, a teak salon and cabins below deck for the family.</li>
-<li><strong>90' Deep Blue:</strong> The superyacht: a jacuzzi on deck, a formal dining table and a salon for the toast.</li>
+<li><strong>85' Empire II:</strong> The flagship yacht: a jacuzzi on board, an aft dining table and a salon for the toast.</li>
 <li><strong>48' Isabella:</strong> A flybridge with wraparound seating and a jet ski for the cousins.</li>
 </ul>
 
@@ -694,10 +694,10 @@ PAGES.append(dict(
 {{TABLE}}
 <p>Browse the <a href="yacht.html">full 9-yacht fleet</a>, compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>, or read the <a href="birthday-yacht-party-miami.html">birthday yacht party page</a>. Prefiere español? Vea <a href="fiesta-en-yate-miami.html">fiestas en yate en Miami</a>.</p>
 """,
-    gallery=["lchaim_bow", "aicon_fly", "lchaim_dining", "deepblue_10"],
-    table=[("azimut-lchaim", "Three decks and a bow for the photos"), ("aicon", "Flybridge lounge and teak salon"), ("deep-blue", "Jacuzzi, salon and dining table"), ("isabella", "Flybridge yacht with a jet ski"), ("maxum", "Best-value yacht for a smaller family")],
+    gallery=["lchaim_bow", "aicon_fly", "lchaim_dining", "empire_deck"],
+    table=[("azimut-lchaim", "Three decks and a bow for the photos"), ("aicon", "Flybridge lounge and teak salon"), ("empire", "Jacuzzi, salon and dining table"), ("isabella", "Flybridge yacht with a jet ski"), ("maxum", "Best-value yacht for a smaller family")],
     faq=[
-        ("How much does a quinceañera yacht party cost in Miami?", "From $1,000 for 4 hours for the whole boat with captain and crew included. The 65' Azimut L'chaim and 75' Aicon are $3,000 and the 90' Deep Blue is $4,999 for 4 hours."),
+        ("How much does a quinceañera yacht party cost in Miami?", "From $1,000 for 4 hours for the whole boat with captain and crew included. The 65' Azimut L'chaim and 75' Aicon are $3,000 and the 85' Empire II is $5,000 for 4 hours."),
         ("Do you speak Spanish?", "Yes. Our team books and runs charters in Spanish and English. Call or WhatsApp in either language."),
         ("Can we bring a photographer and decorations for the photos?", "Photo and video on board are welcome and the captain positions the boat for the shots. Tell us what you plan to bring when you book and we will confirm what works on the boat you choose."),
         ("Can we play our own music?", "Yes. The charter is private, so the speakers are yours for the 4 hours."),
@@ -723,7 +723,7 @@ PAGES.append(dict(
     body=f"""
 <h2>Su fiesta, su yate, su gente</h2>
 <p>Una fiesta en yate en Miami no tiene que ser un barco con boletos y cien desconocidos. Con nosotros el yate es suyo: su grupo, su música en los altavoces, su ruta por la bahía de Biscayne y un capitán y tripulación con licencia que se ocupan del barco. Usted celebra; nosotros navegamos.</p>
-<p>Reservamos y atendemos en español. Todos los paseos son de 4 horas con capitán y tripulación incluidos, desde $1,000 en el Yamaha 255XD de 25' ($1,500 en el Maxum de 46') hasta $4,999 en el Deep Blue de 90' con jacuzzi.</p>
+<p>Reservamos y atendemos en español. Todos los paseos son de 4 horas con capitán y tripulación incluidos, desde $1,000 en el Yamaha 255XD de 25' ($1,500 en el Maxum de 46') hasta $5,000 en el Empire II de 85' con jacuzzi.</p>
 
 <h2>Celebraciones que organizamos</h2>
 <ul>
@@ -752,10 +752,10 @@ PAGES.append(dict(
 {{TABLE}}
 <p>Vea la <a href="yacht.html">flota completa de 9 yates</a>, compare precios en la <a href="miami-yacht-rental-prices.html">guía de precios</a> o lea sobre el <a href="alquiler-de-yates-miami.html">alquiler de yates en Miami</a> en español.</p>
 """,
-    gallery=["lchaim_crew", "isabella_jetski", "lchaim_dining", "deepblue_aft"],
-    table=[("isabella", "Jet ski incluido para la parada en el sandbar"), ("azimut-lchaim", "Tres cubiertas para el grupo grande"), ("aicon", "Flybridge con cojines naranja y salón de teca"), ("deep-blue", "Jacuzzi en cubierta, salón y comedor"), ("maxum", "El yate de mejor precio para empezar")],
+    gallery=["lchaim_crew", "isabella_jetski", "lchaim_dining", "empire_hero"],
+    table=[("isabella", "Jet ski incluido para la parada en el sandbar"), ("azimut-lchaim", "Tres cubiertas para el grupo grande"), ("aicon", "Flybridge con cojines naranja y salón de teca"), ("empire", "Jacuzzi a bordo, salón y comedor"), ("maxum", "El yate de mejor precio para empezar")],
     faq=[
-        ("¿Cuánto cuesta una fiesta en yate en Miami?", "Desde $1,000 por 4 horas por el yate completo, con capitán y tripulación incluidos. El Isabella de 48' con jet ski cuesta $1,499, el Azimut L'chaim de 65' $3,000 y el Deep Blue de 90' con jacuzzi $4,999, siempre por 4 horas."),
+        ("¿Cuánto cuesta una fiesta en yate en Miami?", "Desde $1,000 por 4 horas por el yate completo, con capitán y tripulación incluidos. El Isabella de 48' con jet ski cuesta $1,499, el Azimut L'chaim de 65' $3,000 y el Empire II de 85' con jacuzzi $5,000, siempre por 4 horas."),
         ("¿Atienden en español?", "Sí. Reservamos y atendemos en español y en inglés, por llamada o WhatsApp, las 24 horas."),
         ("¿Podemos llevar nuestra música?", "Sí. El paseo es privado, así que los altavoces son suyos durante las 4 horas."),
         ("¿Desde dónde sale el yate?", "Desde nuestro muelle en 668 NW N River Dr, en el río Miami, a unos 10 minutos de Brickell y 15 de Miami Beach."),
@@ -772,17 +772,17 @@ PAGES.append(dict(
     slug="aluguel-de-iate-em-miami",
     lang="pt-BR",
     title="Aluguel de Iate em Miami desde $1,000 | Capitão Incluso",
-    desc="Aluguel de iate e lancha em Miami com capitão e tripulação inclusos. Frota de 9 embarcações de 25 a 90 pés, passeios privativos de 4 horas pela Biscayne Bay, Star Island e o skyline, a partir de $1,000. Atendimento em inglês e espanhol.",
+    desc="Aluguel de iate e lancha em Miami com capitão e tripulação inclusos. Frota de 9 embarcações de 25 a 85 pés, passeios privativos de 4 horas pela Biscayne Bay, Star Island e o skyline, a partir de $1,000. Atendimento em inglês e espanhol.",
     h1="Aluguel de Iate em Miami",
     crumb="Aluguel de iate",
     lede="Iates e lanchas privativas em Miami com capitão e tripulação inclusos, a partir de $1,000 por 4 horas. Saída do Miami River, a 10 minutos de Brickell e 15 de Miami Beach.",
-    facts=[("A partir de", "$1,000 / 4 horas"), ("Frota", "9 embarcações, 25 a 90 pés"), ("Reservas", "Ligação ou WhatsApp, 24 horas")],
+    facts=[("A partir de", "$1,000 / 4 horas"), ("Frota", "9 embarcações, 25 a 85 pés"), ("Reservas", "Ligação ou WhatsApp, 24 horas")],
     og=P["lchaim_fisher"][0],
     wa="Olá! Quero alugar um iate em Miami. / Hi! I'd like to rent a yacht in Miami. Date:",
     body=f"""
 <h2>O passeio de iate em Miami, do jeito certo</h2>
 <p>Alugar um iate em Miami é o programa que transforma a viagem: a Biscayne Bay, as mansões de Star Island, o skyline de Brickell e uma parada para nadar na água clara do sandbar, tudo em um passeio privativo de 4 horas. Nenhum passeio é compartilhado: o barco é do seu grupo, com capitão e tripulação licenciados inclusos no preço.</p>
-<p>A frota tem 9 embarcações, de uma lancha a jato Yamaha de 25 pés até o Deep Blue de 90 pés com jacuzzi no convés. O preço vai de $1,000 a $4,999 por 4 horas, sem plataforma e sem comissão de intermediário. A equipe atende em inglês e espanhol pelo WhatsApp e por telefone.</p>
+<p>A frota tem 9 embarcações, de uma lancha a jato Yamaha de 25 pés até o Empire II de 85 pés com jacuzzi a bordo. O preço vai de $1,000 a $5,000 por 4 horas, sem plataforma e sem comissão de intermediário. A equipe atende em inglês e espanhol pelo WhatsApp e por telefone.</p>
 
 <h2>Para onde o passeio vai</h2>
 <ul>
@@ -812,10 +812,10 @@ PAGES.append(dict(
 {{TABLE}}
 <p>Veja a <a href="yacht.html">frota completa</a> e a <a href="miami-yacht-rental-prices.html">tabela de preços</a> (em inglês). Prefere espanhol? Veja <a href="alquiler-de-yates-miami.html">alquiler de yates en Miami</a>.</p>
 """,
-    gallery=["lchaim_fisher", "isabella_jetski", "deepblue_aft", "anvera_skyline"],
-    table=[("deep-blue", "Superiate com jacuzzi no convés"), ("aicon", "Flybridge com almofadas laranja e salão de teca"), ("azimut-lchaim", "Três conveses para grupos grandes"), ("anvera", "Convés aberto, design italiano"), ("azimut", "Flybridge com teto rígido"), ("isabella", "Flybridge e jet ski incluso"), ("maxum", "O iate de melhor custo-benefício"), ("axopar-brabus", "Lancha esportiva edição Brabus"), ("yamaha-255xd", "Lancha a jato para grupos pequenos")],
+    gallery=["lchaim_fisher", "isabella_jetski", "empire_hero", "anvera_skyline"],
+    table=[("empire", "Empire II de 85 pés com jacuzzi a bordo"), ("aicon", "Flybridge com almofadas laranja e salão de teca"), ("azimut-lchaim", "Três conveses para grupos grandes"), ("anvera", "Convés aberto, design italiano"), ("azimut", "Flybridge com teto rígido"), ("isabella", "Flybridge e jet ski incluso"), ("maxum", "O iate de melhor custo-benefício"), ("axopar-brabus", "Lancha esportiva edição Brabus"), ("yamaha-255xd", "Lancha a jato para grupos pequenos")],
     faq=[
-        ("Quanto custa alugar um iate em Miami?", "A partir de $1,000 por 4 horas com capitão e tripulação inclusos. O Isabella de 48 pés com jet ski custa $1,499, o Azimut L'chaim de 65 pés $3,000 e o Deep Blue de 90 pés com jacuzzi $4,999, sempre por 4 horas."),
+        ("Quanto custa alugar um iate em Miami?", "A partir de $1,000 por 4 horas com capitão e tripulação inclusos. O Isabella de 48 pés com jet ski custa $1,499, o Azimut L'chaim de 65 pés $3,000 e o Empire II de 85 pés com jacuzzi $5,000, sempre por 4 horas."),
         ("Vocês falam português?", "A equipe atende em inglês e espanhol. Pode escrever no WhatsApp em português que respondemos em inglês ou espanhol."),
         ("Precisa de habilitação náutica?", "Não. Todos os passeios incluem capitão e tripulação licenciados."),
         ("De onde sai o iate?", "Do nosso píer em 668 NW N River Dr, no Miami River, a cerca de 10 minutos de Brickell e 15 de Miami Beach."),

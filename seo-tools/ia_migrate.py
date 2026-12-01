@@ -177,7 +177,7 @@ def patch_index(s):
 def patch_services(s):
     if 'class="myc-cards"' not in s:
         s = s.replace('<h2>Sandbar &amp; Stiltsville day trips</h2>',
-                      '<h2>Choose by destination</h2>\n<p>Prefer to pick the place first? The <a href="/destinations">destinations</a> pages cover the <a href="/destinations/sandbar-yacht-charter-miami">sandbar</a>, <a href="/destinations/star-island-boat-tour-miami">Star Island</a>, and the easiest way to the dock from <a href="/destinations/yacht-rental-miami-beach">Miami Beach</a>, <a href="/destinations/south-beach-yacht-rental">South Beach</a> and <a href="/destinations/yacht-rental-brickell">Brickell</a>.</p>\n\n<h2>The yachts groups book most</h2>\n' + chrome.cards(["isabella", "azimut-lchaim", "deep-blue", "maxum"]) + '\n<p style="margin-top:16px">Compare all nine on the <a href="/yachts">fleet page</a> or the <a href="/prices">price guide</a>.</p>\n\n<h2>Sandbar &amp; Stiltsville day trips</h2>', 1)
+                      '<h2>Choose by destination</h2>\n<p>Prefer to pick the place first? The <a href="/destinations">destinations</a> pages cover the <a href="/destinations/sandbar-yacht-charter-miami">sandbar</a>, <a href="/destinations/star-island-boat-tour-miami">Star Island</a>, and the easiest way to the dock from <a href="/destinations/yacht-rental-miami-beach">Miami Beach</a>, <a href="/destinations/south-beach-yacht-rental">South Beach</a> and <a href="/destinations/yacht-rental-brickell">Brickell</a>.</p>\n\n<h2>The yachts groups book most</h2>\n' + chrome.cards(["isabella", "azimut-lchaim", "empire", "maxum"]) + '\n<p style="margin-top:16px">Compare all nine on the <a href="/yachts">fleet page</a> or the <a href="/prices">price guide</a>.</p>\n\n<h2>Sandbar &amp; Stiltsville day trips</h2>', 1)
     s = s.replace('<h2 id="events">Miami events on a yacht</h2>\n<p>The big weeks on the Miami calendar are the best weeks to be on the water, and we charge the same prices every week of the year. Each page below has the dates and how a 4-hour charter fits around them.</p>',
                   '<h2 id="events">Miami events on a yacht</h2>\n<p>The big weeks on the Miami calendar are the best weeks to be on the water, and we charge the same prices every week of the year. Each page below has the dates and how a 4-hour charter fits around them &mdash; or see <a href="/events">all event weeks</a>.</p>', 1)
     return s
@@ -319,7 +319,7 @@ def patch_guide(old, s):
     yachts = {l for l in body_links if l.startswith("/yachts/")}
     exps = {l for l in body_links if not l.startswith("/yachts/")}
     add = ""
-    for b in ("isabella", "deep-blue", "maxum"):
+    for b in ("isabella", "empire", "maxum"):
         if len(yachts) >= 2:
             break
         u = ia.url_of(b)
@@ -356,12 +356,16 @@ def write_vercel():
         "/yacht-catering-miami": "services", "/blog": "guides", "/detail_blog": "guides",
         "/blog/how-much-does-yacht-rental-miami-cost": "miami-yacht-rental-prices", "/blog/how-to-plan-a-yacht-party-miami": "yacht-party-miami",
         "/blog/miami-bachelorette-yacht-party": "bachelorette-yacht-party-miami", "/blog/best-places-to-anchor-biscayne-bay": "miami-sandbar-guide",
-        "/blog/miami-yacht-charter-vs-boat-rental": "yacht", "/acgua-alberti": "deep-blue",
+        "/blog/miami-yacht-charter-vs-boat-rental": "yacht", "/acgua-alberti": "empire",
+        "/deep-blue": "empire", "/yachts/90-deep-blue": "empire",  # 90' Deep Blue replaced by the 85' Empire II (2026-11-30)
         "/ferretti": "aicon", "/yachts/75-ferretti": "aicon",  # 75' Ferretti replaced by the 75' Aicon (2026-11-27)
     }
     for src, tgt in legacy.items():
         add(src + ".html", PAGES[tgt]["url"]); add(src, PAGES[tgt]["url"])
-    add("/pay/acgua-alberti.html", "/pay/deep-blue"); add("/pay/ferretti.html", "/pay/aicon-75"); add("/pay/ferretti", "/pay/aicon-75"); add("/pay/acgua-alberti-deposit-1000.html", "/pay/deep-blue-deposit-1000")
+    add("/pay/acgua-alberti.html", "/yachts/85-empire"); add("/pay/acgua-alberti-deposit-1000.html", "/yachts/85-empire")
+    add("/pay/deep-blue.html", "/yachts/85-empire"); add("/pay/deep-blue", "/yachts/85-empire")
+    add("/pay/deep-blue-deposit-1000.html", "/yachts/85-empire"); add("/pay/deep-blue-deposit-1000", "/yachts/85-empire")
+    add("/pay/ferretti.html", "/pay/aicon-75"); add("/pay/ferretti", "/pay/aicon-75")
     # every page: old .html and old extensionless slug -> final URL
     for old, p in PAGES.items():
         if p["new"] or old in ("index", "404"):

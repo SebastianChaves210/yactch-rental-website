@@ -194,12 +194,32 @@
     },
     {
       "source": "/acgua-alberti.html",
-      "destination": "/yachts/90-deep-blue",
+      "destination": "/yachts/85-empire",
       "statusCode": 301
     },
     {
       "source": "/acgua-alberti",
-      "destination": "/yachts/90-deep-blue",
+      "destination": "/yachts/85-empire",
+      "statusCode": 301
+    },
+    {
+      "source": "/deep-blue.html",
+      "destination": "/yachts/85-empire",
+      "statusCode": 301
+    },
+    {
+      "source": "/deep-blue",
+      "destination": "/yachts/85-empire",
+      "statusCode": 301
+    },
+    {
+      "source": "/yachts/90-deep-blue.html",
+      "destination": "/yachts/85-empire",
+      "statusCode": 301
+    },
+    {
+      "source": "/yachts/90-deep-blue",
+      "destination": "/yachts/85-empire",
       "statusCode": 301
     },
     {
@@ -224,7 +244,32 @@
     },
     {
       "source": "/pay/acgua-alberti.html",
-      "destination": "/pay/deep-blue",
+      "destination": "/yachts/85-empire",
+      "statusCode": 301
+    },
+    {
+      "source": "/pay/acgua-alberti-deposit-1000.html",
+      "destination": "/yachts/85-empire",
+      "statusCode": 301
+    },
+    {
+      "source": "/pay/deep-blue.html",
+      "destination": "/yachts/85-empire",
+      "statusCode": 301
+    },
+    {
+      "source": "/pay/deep-blue",
+      "destination": "/yachts/85-empire",
+      "statusCode": 301
+    },
+    {
+      "source": "/pay/deep-blue-deposit-1000.html",
+      "destination": "/yachts/85-empire",
+      "statusCode": 301
+    },
+    {
+      "source": "/pay/deep-blue-deposit-1000",
+      "destination": "/yachts/85-empire",
       "statusCode": 301
     },
     {
@@ -235,11 +280,6 @@
     {
       "source": "/pay/ferretti",
       "destination": "/pay/aicon-75",
-      "statusCode": 301
-    },
-    {
-      "source": "/pay/acgua-alberti-deposit-1000.html",
-      "destination": "/pay/deep-blue-deposit-1000",
       "statusCode": 301
     },
     {
@@ -268,13 +308,13 @@
       "statusCode": 301
     },
     {
-      "source": "/deep-blue.html",
-      "destination": "/yachts/90-deep-blue",
+      "source": "/empire.html",
+      "destination": "/yachts/85-empire",
       "statusCode": 301
     },
     {
-      "source": "/deep-blue",
-      "destination": "/yachts/90-deep-blue",
+      "source": "/empire",
+      "destination": "/yachts/85-empire",
       "statusCode": 301
     },
     {

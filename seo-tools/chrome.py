@@ -19,7 +19,7 @@ T = {
                per="/ 4 hours", main_nav="Main", lang_nav="Language", mobile_nav="Mobile",
                footer_h="Let’s plan your private voyage now",
                footer_p="Call or WhatsApp with your date and group size. Captain and crew included, from $1,000 for 4 hours.",
-               tagline="Private yacht charters in Miami with captain and crew included. One dock on the Miami River, nine yachts from 25 to 90 feet, booked direct.",
+               tagline="Private yacht charters in Miami with captain and crew included. One dock on the Miami River, nine yachts from 25 to 85 feet, booked direct.",
                fleet="Fleet", exp_dest="Experiences &amp; Destinations", company="Company", all_yachts="All yachts &amp; prices",
                events="Miami events", gallery="Gallery", faq="FAQ", addons="Add-ons", book_short="Book a yacht",
                book_now="Check availability", view="View yacht", reviews="Read our Google reviews",
@@ -74,9 +74,9 @@ DEST_LABELS = {
 EXP_TARGET = {"es": {"yacht-party-miami": "fiesta-en-yate-miami"}}
 # yacht names in the ES / PT menus
 NAMES = {
-    "es": {"deep-blue": "Deep Blue de 90' con jacuzzi", "aicon": "Aicon de 75'", "azimut-lchaim": "Azimut L'chaim de 65'", "anvera": "Anvera de 62'",
+    "es": {"empire": "Empire II de 85' con jacuzzi", "aicon": "Aicon de 75'", "azimut-lchaim": "Azimut L'chaim de 65'", "anvera": "Anvera de 62'",
            "azimut": "Azimut de 55'", "isabella": "Isabella de 48' con jet ski", "maxum": "Maxum de 46'", "axopar-brabus": "Axopar Brabus de 28'", "yamaha-255xd": "Yamaha 255XD de 25'"},
-    "pt-BR": {"deep-blue": "Deep Blue de 90 pés com jacuzzi", "aicon": "Aicon de 75 pés", "azimut-lchaim": "Azimut L'chaim de 65 pés", "anvera": "Anvera de 62 pés",
+    "pt-BR": {"empire": "Empire II de 85 pés com jacuzzi", "aicon": "Aicon de 75 pés", "azimut-lchaim": "Azimut L'chaim de 65 pés", "anvera": "Anvera de 62 pés",
            "azimut": "Azimut de 55 pés", "isabella": "Isabella de 48 pés com jet ski", "maxum": "Maxum de 46 pés", "axopar-brabus": "Axopar Brabus de 28 pés", "yamaha-255xd": "Yamaha 255XD de 25 pés"},
 }
 
@@ -450,7 +450,7 @@ def org_jsonld(include_business=True, website=False):
                               "availableLanguage": ["English", "Spanish"], "areaServed": "US"}},
             {"@type": "LocalBusiness", "@id": SITE + "/#business", "name": "Miami Yacht Collective", "url": SITE + "/",
              "image": SITE + "/images/main-boat-logo-transparent.png", "telephone": "+1-787-664-5040", "email": EMAIL,
-             "priceRange": "$1,000 - $4,999", "parentOrganization": {"@id": SITE + "/#organization"},
+             "priceRange": "$1,000 - $5,000", "parentOrganization": {"@id": SITE + "/#organization"},
              "address": {"@type": "PostalAddress", "streetAddress": ADDRESS_LINE, "addressLocality": "Miami", "addressRegion": "FL",
                          "postalCode": "33136", "addressCountry": "US"},
              "geo": {"@type": "GeoCoordinates", "latitude": 25.7802006, "longitude": -80.2090659},
