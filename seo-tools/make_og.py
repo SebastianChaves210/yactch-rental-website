@@ -71,7 +71,7 @@ PAGES = {
     "cancellation-policy": ("hero", "Miami Yacht Collective", "Cancellation Policy", STD),
     # boats
     "85-empire": ("85-empire", "85 ft · With Jacuzzi", "85' Empire II", "From $5,000 / 4 hours  ·  " + STD),
-    "75-aicon": ("75-aicon", "75 ft · Flybridge yacht", "75' Aicon", "From $3,000 / 4 hours  ·  " + STD),
+    "75-aicon": ("75-aicon", "75 ft · Flybridge yacht", "75' Aicon", "From $3,500 / 4 hours  ·  " + STD),
     "65-azimut-lchaim": ("lchaim-run", "65 ft · Luxury yacht", "65' Azimut L'chaim", "From $3,000 / 4 hours  ·  " + STD),
     "anvera": ("anvera", "62 ft · Luxury yacht", "62' Anvera", "From $1,700 / 4 hours  ·  " + STD),
     "azimut": ("azimut", "55 ft · Motor yacht", "55' Azimut", "From $1,600 / 4 hours  ·  " + STD),

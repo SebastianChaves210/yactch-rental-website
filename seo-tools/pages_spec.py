@@ -5,7 +5,7 @@ SITE = "https://miamiyachtcollective.com/"
 
 BOATS = {
     "empire":        ("85' Empire II with Jacuzzi", "$5,000 / 4 hours"),
-    "aicon":      ("75' Aicon", "$3,000 / 4 hours"),
+    "aicon":      ("75' Aicon", "$3,500 / 4 hours"),
     "azimut-lchaim": ("65' Azimut L'chaim", "$3,000 / 4 hours"),
     "anvera":        ("62' Anvera", "$1,700 / 4 hours"),
     "azimut":        ("55' Azimut", "$1,600 / 4 hours"),
@@ -16,7 +16,7 @@ BOATS = {
 }
 BOATS_ES = {
     "empire":        ("Empire II de 85' con jacuzzi", "$5,000 / 4 horas"),
-    "aicon":      ("Aicon de 75'", "$3,000 / 4 horas"),
+    "aicon":      ("Aicon de 75'", "$3,500 / 4 horas"),
     "azimut-lchaim": ("Azimut L'chaim de 65'", "$3,000 / 4 horas"),
     "anvera":        ("Anvera de 62'", "$1,700 / 4 horas"),
     "azimut":        ("Azimut de 55'", "$1,600 / 4 horas"),
@@ -27,7 +27,7 @@ BOATS_ES = {
 }
 BOATS_PT = {
     "empire":        ("Empire II de 85 pés com jacuzzi", "$5,000 / 4 horas"),
-    "aicon":      ("Aicon de 75 pés", "$3,000 / 4 horas"),
+    "aicon":      ("Aicon de 75 pés", "$3,500 / 4 horas"),
     "azimut-lchaim": ("Azimut L'chaim de 65 pés", "$3,000 / 4 horas"),
     "anvera":        ("Anvera de 62 pés", "$1,700 / 4 horas"),
     "azimut":        ("Azimut de 55 pés", "$1,600 / 4 horas"),
@@ -697,7 +697,7 @@ PAGES.append(dict(
     gallery=["lchaim_bow", "aicon_fly", "lchaim_dining", "empire_deck"],
     table=[("azimut-lchaim", "Three decks and a bow for the photos"), ("aicon", "Flybridge lounge and teak salon"), ("empire", "Jacuzzi, salon and dining table"), ("isabella", "Flybridge yacht with a jet ski"), ("maxum", "Best-value yacht for a smaller family")],
     faq=[
-        ("How much does a quinceañera yacht party cost in Miami?", "From $1,000 for 4 hours for the whole boat with captain and crew included. The 65' Azimut L'chaim and 75' Aicon are $3,000 and the 85' Empire II is $5,000 for 4 hours."),
+        ("How much does a quinceañera yacht party cost in Miami?", "From $1,000 for 4 hours for the whole boat with captain and crew included. The 65' Azimut L'chaim is $3,000, the 75' Aicon is $3,500 and the 85' Empire II is $5,000 for 4 hours."),
         ("Do you speak Spanish?", "Yes. Our team books and runs charters in Spanish and English. Call or WhatsApp in either language."),
         ("Can we bring a photographer and decorations for the photos?", "Photo and video on board are welcome and the captain positions the boat for the shots. Tell us what you plan to bring when you book and we will confirm what works on the boat you choose."),
         ("Can we play our own music?", "Yes. The charter is private, so the speakers are yours for the 4 hours."),

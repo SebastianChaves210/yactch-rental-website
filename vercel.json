@@ -274,12 +274,22 @@
     },
     {
       "source": "/pay/ferretti.html",
-      "destination": "/pay/aicon-75",
+      "destination": "/yachts/75-aicon",
       "statusCode": 301
     },
     {
       "source": "/pay/ferretti",
-      "destination": "/pay/aicon-75",
+      "destination": "/yachts/75-aicon",
+      "statusCode": 301
+    },
+    {
+      "source": "/pay/aicon-75.html",
+      "destination": "/yachts/75-aicon",
+      "statusCode": 301
+    },
+    {
+      "source": "/pay/aicon-75",
+      "destination": "/yachts/75-aicon",
       "statusCode": 301
     },
     {

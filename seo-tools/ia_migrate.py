@@ -365,7 +365,8 @@ def write_vercel():
     add("/pay/acgua-alberti.html", "/yachts/85-empire"); add("/pay/acgua-alberti-deposit-1000.html", "/yachts/85-empire")
     add("/pay/deep-blue.html", "/yachts/85-empire"); add("/pay/deep-blue", "/yachts/85-empire")
     add("/pay/deep-blue-deposit-1000.html", "/yachts/85-empire"); add("/pay/deep-blue-deposit-1000", "/yachts/85-empire")
-    add("/pay/ferretti.html", "/pay/aicon-75"); add("/pay/ferretti", "/pay/aicon-75")
+    add("/pay/ferretti.html", "/yachts/75-aicon"); add("/pay/ferretti", "/yachts/75-aicon")
+    add("/pay/aicon-75.html", "/yachts/75-aicon"); add("/pay/aicon-75", "/yachts/75-aicon")
     # every page: old .html and old extensionless slug -> final URL
     for old, p in PAGES.items():
         if p["new"] or old in ("index", "404"):
