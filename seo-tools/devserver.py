@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Local dev server that behaves like Vercel for this static site.
 
-Honours vercel.json: redirects (statusCode / permanent), cleanUrls, trailingSlash,
+Honours vercel.json: redirects (statusCode / permanent), rewrites, cleanUrls, trailingSlash,
 directory index files and the custom 404 page. Run from the repo root:
 
     python3 seo-tools/devserver.py            # http://localhost:8000
     python3 seo-tools/devserver.py 3000
 
-Vercel's own order is: redirects -> cleanUrls/trailingSlash normalisation -> filesystem -> 404.
+Vercel's own order is: cleanUrls -> trailingSlash -> redirects -> filesystem -> rewrites -> 404.
 """
 import json, mimetypes, os, re, sys, urllib.parse
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -60,6 +60,9 @@ for r in CFG.get("redirects", []):
     REDIRECTS.append((compile_source(r["source"]), r["destination"], code))
 
 
+REWRITES = [(compile_source(r["source"]), r["destination"]) for r in CFG.get("rewrites", [])]
+
+
 def apply_redirects(path):
     for rx, dest, code in REDIRECTS:
         m = rx.match(path)
@@ -91,19 +94,19 @@ class Handler(SimpleHTTPRequestHandler):
         parsed = urllib.parse.urlsplit(self.path)
         path = urllib.parse.unquote(parsed.path)
         qs = ("?" + parsed.query) if parsed.query else ""
-        # 1. vercel.json redirects
-        dest, code = apply_redirects(path)
-        if dest:
-            return self.redirect(dest + qs, code)
-        # 2. cleanUrls: /foo.html -> /foo  (index.html -> /)
+        # 1. cleanUrls: /foo.html -> /foo  (index.html -> /)
         if CLEAN and path.endswith(".html"):
             new = path[:-5]
             if new.endswith("/index"):
                 new = new[:-5] or "/"
             return self.redirect((new or "/") + qs, 308)
-        # 3. trailingSlash: false -> strip
+        # 2. trailingSlash: false -> strip
         if TRAILING is False and path != "/" and path.endswith("/"):
             return self.redirect(path.rstrip("/") + qs, 308)
+        # 3. vercel.json redirects
+        dest, code = apply_redirects(path)
+        if dest:
+            return self.redirect(dest + qs, code)
         # 4. filesystem
         fs = ROOT / path.lstrip("/")
         candidates = []
@@ -116,7 +119,11 @@ class Handler(SimpleHTTPRequestHandler):
         for c in candidates:
             if c.is_file():
                 return self.send_file(c, 200, head)
-        # 5. 404
+        # 5. rewrites
+        for rx, dest in REWRITES:
+            if rx.match(path) and (ROOT / dest.lstrip("/")).is_file():
+                return self.send_file(ROOT / dest.lstrip("/"), 200, head)
+        # 6. 404
         return self.send_file(ROOT / "404.html", 404, head)
 
     def send_file(self, file, status, head=False):

@@ -305,7 +305,7 @@ DESCRIPTIONS = {
     "yacht-rental-miami-beach": 'Staying in Miami Beach? Private yacht charters board 15 minutes away on the Miami River and cruise Star Island, Fisher Island and the skyline. From $1,000.',
     "south-beach-yacht-rental": 'Staying in South Beach? Private yacht rentals board 15 minutes away on the Miami River and cruise Star Island, Fisher Island and the skyline. From $1,000.',
     "yacht-rental-brickell": 'Private yacht charters 10 minutes from Brickell: board on the Miami River and cruise past the skyline into Biscayne Bay, crew included. From $1,000.',
-    "art-basel-yacht-charter-miami": 'Private yacht charters during Art Basel Miami Beach, December 4 to 6, 2026, at the same prices as any other week. Captain and crew included, from $1,000.',
+    "art-basel-yacht-charter-miami": 'A private yacht for Art Basel week, Dec 4–6, 2026, at the same price as any other week: from $1,000 for 4 hours with captain and crew. Call or WhatsApp 24/7.',
     "new-years-eve-yacht-miami": 'Ring in the new year on a private yacht in Miami: your group only, captain and crew included, the same price as any night, from $1,000 for 4 hours.',
     "spring-break-yacht-miami": 'Private spring break yacht parties in Miami, including Miami Music Week and Ultra weekend, March 22 to 28, 2027. Your own boat with crew, from $1,000.',
     "miami-grand-prix-yacht-charter": 'Private yacht charters for Miami Grand Prix weekend in early May: your own yacht with captain and crew on Biscayne Bay, at regular prices from $1,000.',
@@ -319,8 +319,9 @@ DESCRIPTIONS = {
     "fiesta-en-yate-miami": 'Fiesta en yate privado en Miami: cumpleaños, despedidas, quinceañeras y celebraciones. El yate completo para su grupo, capitán incluido, desde $1,000.',
     "aluguel-de-iate-em-miami": 'Aluguel de iate e lancha em Miami com capitão e tripulação inclusos. 8 embarcações de 25 a 85 pés, passeios privativos de 4 horas, a partir de $1,000.',
 }
+OWNER_LENGTH = {"art-basel-yacht-charter-miami"}  # 157 characters, text supplied by the owner (2026-12-01)
 for _k, _v in DESCRIPTIONS.items():
-    assert len(_v) <= 155, (_k, len(_v))
+    assert len(_v) <= 155 or _k in OWNER_LENGTH, (_k, len(_v))
 
 # ---------------------------------------------------------------- link rewriting
 OG_RENAMES = {  # old photos/og/<name>.jpg -> new name (keeps every card next to its page basename)

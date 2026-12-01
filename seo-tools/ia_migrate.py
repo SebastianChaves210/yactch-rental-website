@@ -20,7 +20,11 @@ import chrome
 FLEET_BY_NAME = {b["name"]: b for b in FLEET}
 
 WRITE = "--write" in sys.argv
-TODAY = "2026-10-28"
+TODAY = "2026-10-28"  # sitemap lastmod of pages not listed in LASTMOD
+# sitemap lastmod of pages whose content changed after the migration
+LASTMOD = {k: "2026-12-01" for k in (
+    "miami-yacht-rental-prices", "about", "art-basel-yacht-charter-miami", "fiesta-en-yate-miami", "alquiler-de-yates-miami",
+    "yacht-rental-miami-beach", "bachelor-party-yacht-miami", "party-boat-rental-miami", "proposal-yacht-charter-miami")}
 
 # pages that build_site.py rebuilds entirely (legacy file is removed, not transformed)
 REBUILT = {"yacht", "booking", "404"} | {b["old"] for b in FLEET}
@@ -340,9 +344,22 @@ def patch_guide(old, s):
 
 def write_vercel():
     vj = json.loads((REPO / "vercel.json").read_text(encoding="utf-8"))
-    r = []
+    r, rewrites = [], []
     def add(src, dst, code=301):
         r.append({"source": src, "destination": dst, "statusCode": code})
+    def serve(url, file):
+        """Clean URL -> .html file on disk (internal rewrite), and the file's own .html URL -> clean URL (one 301)."""
+        have = {x["source"] for x in r}
+        sources = ["/" + file]
+        if file.endswith("index.html"):
+            sources.append("/" + file[:-5])  # /yachts/index.html -> /yachts/index
+            if url != "/":
+                sources.append(url + ".html")  # /yachts.html: cleanUrls used to 308 this
+        for src in sources:
+            if src not in have and src != url:
+                add(src, url)
+        if url != "/":
+            rewrites.append({"source": url, "destination": "/" + file})
     # Webflow template artifacts (both spellings) and legacy aliases
     add("/utility/:path*", "/")
     add("/detail_:name(category|guest|length|locations|price|services|type|yacht).html", "/yachts")
@@ -363,7 +380,8 @@ def write_vercel():
     }
     for src, tgt in legacy.items():
         add(src + ".html", PAGES[tgt]["url"]); add(src, PAGES[tgt]["url"])
-    add("/pay/acgua-alberti.html", "/yachts/85-empire"); add("/pay/acgua-alberti-deposit-1000.html", "/yachts/85-empire")
+    add("/pay/acgua-alberti.html", "/yachts/85-empire"); add("/pay/acgua-alberti", "/yachts/85-empire")
+    add("/pay/acgua-alberti-deposit-1000.html", "/yachts/85-empire"); add("/pay/acgua-alberti-deposit-1000", "/yachts/85-empire")
     add("/pay/deep-blue.html", "/yachts/85-empire"); add("/pay/deep-blue", "/yachts/85-empire")
     add("/pay/deep-blue-deposit-1000.html", "/yachts/85-empire"); add("/pay/deep-blue-deposit-1000", "/yachts/85-empire")
     add("/pay/isabella.html", "/yachts/50-isabella"); add("/pay/isabella", "/yachts/50-isabella")
@@ -378,9 +396,23 @@ def write_vercel():
         if p["url"] != f"/{old}":
             add(f"/{old}", p["url"])
     add("/es", PAGES["alquiler-de-yates-miami"]["url"]); add("/pt", PAGES["aluguel-de-iate-em-miami"]["url"])
-    vj["cleanUrls"] = True
+    # every page served today: .html URL -> clean URL, clean URL -> file
+    for old, p in PAGES.items():
+        serve(p["url"], p["file"])
+    for name in ("401", "search"):
+        serve(f"/{name}", f"{name}.html")
+    for f in sorted((REPO / "pay").glob("*.html")):
+        serve("/pay" if f.name == "index.html" else f"/pay/{f.stem}", f"pay/{f.name}")
+    # cleanUrls stays off: Vercel runs its 308 (/x.html -> /x) before these redirects, which made every .html URL a two-hop chain
+    sources = [x["source"] for x in r]
+    assert len(sources) == len(set(sources)), "duplicate redirect source"
+    assert not {x["destination"] for x in r} & set(sources), "redirect chain"
+    assert not {x["source"] for x in rewrites} & set(sources), "a served URL is also a redirect source"
+    assert {x["destination"] for x in r} <= {x["source"] for x in rewrites} | {"/"}, "redirect to a URL that is not served"
+    vj["cleanUrls"] = False
     vj["trailingSlash"] = False
     vj["redirects"] = r
+    vj["rewrites"] = rewrites
     return json.dumps(vj, indent=2, ensure_ascii=False) + "\n"
 
 
@@ -461,7 +493,7 @@ def write_sitemap():
             continue
         seen.add(old)
         u = ia.abs_url(old)
-        out.append(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{TODAY}</lastmod>")
+        out.append(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{LASTMOD.get(old, TODAY)}</lastmod>")
         if u in alts:
             for code, uu in alts[u].items():
                 out.append(f'    <xhtml:link rel="alternate" hreflang="{code}" href="{uu}"/>')

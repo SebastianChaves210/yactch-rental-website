@@ -204,8 +204,8 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="art-basel-yacht-charter-miami",
     lang="en",
-    title="Art Basel Yacht Charter Miami 2026 | Private from $1,000",
-    desc="Private yacht charters during Art Basel Miami Beach, December 4 to 6, 2026. Same prices as any other week: captain and crew included, from $1,000 for 4 hours. Skyline cruises, sunset runs and private parties on Biscayne Bay.",
+    title="Art Basel Yacht Charter Miami, Dec 4–6 | Same Price from $1,000",
+    desc="A private yacht for Art Basel week, Dec 4–6, 2026, at the same price as any other week: from $1,000 for 4 hours with captain and crew. Call or WhatsApp 24/7.",
     h1="Art Basel Yacht Charter in Miami",
     crumb="Art Basel",
     lede="Art Basel Miami Beach runs December 4 to 6, 2026. Get off the convention floor and onto the water: private yachts with captain and crew, at our regular prices, from $1,000 for 4 hours.",
@@ -707,7 +707,7 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="fiesta-en-yate-miami",
     lang="es",
-    title="Fiesta en Yate en Miami | Celebraciones desde $1,000",
+    title="Fiesta en Yate en Miami | Cumpleaños, despedidas, quinceañeras desde $1,000",
     desc="Fiesta en yate privado en Miami: cumpleaños, despedidas de soltera y soltero, quinceañeras y celebraciones. El yate completo para su grupo, capitán y tripulación incluidos, atención en español, desde $1,000 por 4 horas.",
     h1="Fiesta en Yate en Miami",
     crumb="Fiesta en yate",

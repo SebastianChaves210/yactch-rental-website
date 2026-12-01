@@ -278,7 +278,17 @@
       "statusCode": 301
     },
     {
+      "source": "/pay/acgua-alberti",
+      "destination": "/yachts/85-empire",
+      "statusCode": 301
+    },
+    {
       "source": "/pay/acgua-alberti-deposit-1000.html",
+      "destination": "/yachts/85-empire",
+      "statusCode": 301
+    },
+    {
+      "source": "/pay/acgua-alberti-deposit-1000",
       "destination": "/yachts/85-empire",
       "statusCode": 301
     },
@@ -771,8 +781,593 @@
       "source": "/pt",
       "destination": "/aluguel-de-iate-em-miami",
       "statusCode": 301
+    },
+    {
+      "source": "/index",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/yachts/index.html",
+      "destination": "/yachts",
+      "statusCode": 301
+    },
+    {
+      "source": "/yachts/index",
+      "destination": "/yachts",
+      "statusCode": 301
+    },
+    {
+      "source": "/yachts.html",
+      "destination": "/yachts",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiences/index.html",
+      "destination": "/experiences",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiences/index",
+      "destination": "/experiences",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiences.html",
+      "destination": "/experiences",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinations/index.html",
+      "destination": "/destinations",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinations/index",
+      "destination": "/destinations",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinations.html",
+      "destination": "/destinations",
+      "statusCode": 301
+    },
+    {
+      "source": "/events/index.html",
+      "destination": "/events",
+      "statusCode": 301
+    },
+    {
+      "source": "/events/index",
+      "destination": "/events",
+      "statusCode": 301
+    },
+    {
+      "source": "/events.html",
+      "destination": "/events",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/index.html",
+      "destination": "/guides",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/index",
+      "destination": "/guides",
+      "statusCode": 301
+    },
+    {
+      "source": "/add-ons.html",
+      "destination": "/add-ons",
+      "statusCode": 301
+    },
+    {
+      "source": "/faq.html",
+      "destination": "/faq",
+      "statusCode": 301
+    },
+    {
+      "source": "/yachts/85-empire.html",
+      "destination": "/yachts/85-empire",
+      "statusCode": 301
+    },
+    {
+      "source": "/yachts/75-aicon.html",
+      "destination": "/yachts/75-aicon",
+      "statusCode": 301
+    },
+    {
+      "source": "/yachts/65-azimut-lchaim.html",
+      "destination": "/yachts/65-azimut-lchaim",
+      "statusCode": 301
+    },
+    {
+      "source": "/yachts/62-anvera.html",
+      "destination": "/yachts/62-anvera",
+      "statusCode": 301
+    },
+    {
+      "source": "/yachts/55-azimut.html",
+      "destination": "/yachts/55-azimut",
+      "statusCode": 301
+    },
+    {
+      "source": "/yachts/50-isabella.html",
+      "destination": "/yachts/50-isabella",
+      "statusCode": 301
+    },
+    {
+      "source": "/yachts/28-axopar-brabus.html",
+      "destination": "/yachts/28-axopar-brabus",
+      "statusCode": 301
+    },
+    {
+      "source": "/yachts/25-yamaha-255xd.html",
+      "destination": "/yachts/25-yamaha-255xd",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiences/birthday-yacht-party-miami.html",
+      "destination": "/experiences/birthday-yacht-party-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiences/bachelorette-yacht-party-miami.html",
+      "destination": "/experiences/bachelorette-yacht-party-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiences/bachelor-party-yacht-miami.html",
+      "destination": "/experiences/bachelor-party-yacht-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiences/quinceanera-yacht-party-miami.html",
+      "destination": "/experiences/quinceanera-yacht-party-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiences/yacht-party-miami.html",
+      "destination": "/experiences/yacht-party-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiences/party-boat-rental-miami.html",
+      "destination": "/experiences/party-boat-rental-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiences/proposal-yacht-charter-miami.html",
+      "destination": "/experiences/proposal-yacht-charter-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiences/wedding-yacht-charter-miami.html",
+      "destination": "/experiences/wedding-yacht-charter-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiences/private-sunset-cruise-miami.html",
+      "destination": "/experiences/private-sunset-cruise-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiences/corporate-yacht-charter-miami.html",
+      "destination": "/experiences/corporate-yacht-charter-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiences/family-yacht-charter-miami.html",
+      "destination": "/experiences/family-yacht-charter-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiences/yacht-photoshoot-miami.html",
+      "destination": "/experiences/yacht-photoshoot-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/experiences/yacht-charter-before-cruise-miami.html",
+      "destination": "/experiences/yacht-charter-before-cruise-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinations/sandbar-yacht-charter-miami.html",
+      "destination": "/destinations/sandbar-yacht-charter-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinations/star-island-boat-tour-miami.html",
+      "destination": "/destinations/star-island-boat-tour-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinations/yacht-rental-miami-beach.html",
+      "destination": "/destinations/yacht-rental-miami-beach",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinations/south-beach-yacht-rental.html",
+      "destination": "/destinations/south-beach-yacht-rental",
+      "statusCode": 301
+    },
+    {
+      "source": "/destinations/yacht-rental-brickell.html",
+      "destination": "/destinations/yacht-rental-brickell",
+      "statusCode": 301
+    },
+    {
+      "source": "/events/art-basel-yacht-charter-miami.html",
+      "destination": "/events/art-basel-yacht-charter-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/events/new-years-eve-yacht-miami.html",
+      "destination": "/events/new-years-eve-yacht-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/events/spring-break-yacht-miami.html",
+      "destination": "/events/spring-break-yacht-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/events/miami-grand-prix-yacht-charter.html",
+      "destination": "/events/miami-grand-prix-yacht-charter",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/boating-license-miami-boat-rental.html",
+      "destination": "/guides/boating-license-miami-boat-rental",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/what-to-bring-yacht-charter-miami.html",
+      "destination": "/guides/what-to-bring-yacht-charter-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/miami-sandbar-guide.html",
+      "destination": "/guides/miami-sandbar-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/best-time-yacht-charter-miami.html",
+      "destination": "/guides/best-time-yacht-charter-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/prices.html",
+      "destination": "/prices",
+      "statusCode": 301
+    },
+    {
+      "source": "/book.html",
+      "destination": "/book",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy-policy.html",
+      "destination": "/privacy-policy",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms.html",
+      "destination": "/terms",
+      "statusCode": 301
+    },
+    {
+      "source": "/cancellation-policy.html",
+      "destination": "/cancellation-policy",
+      "statusCode": 301
+    },
+    {
+      "source": "/404.html",
+      "destination": "/404",
+      "statusCode": 301
+    },
+    {
+      "source": "/401.html",
+      "destination": "/401",
+      "statusCode": 301
+    },
+    {
+      "source": "/search.html",
+      "destination": "/search",
+      "statusCode": 301
+    },
+    {
+      "source": "/pay/anvera.html",
+      "destination": "/pay/anvera",
+      "statusCode": 301
+    },
+    {
+      "source": "/pay/axopar-brabus.html",
+      "destination": "/pay/axopar-brabus",
+      "statusCode": 301
+    },
+    {
+      "source": "/pay/azimut-lchaim.html",
+      "destination": "/pay/azimut-lchaim",
+      "statusCode": 301
+    },
+    {
+      "source": "/pay/azimut.html",
+      "destination": "/pay/azimut",
+      "statusCode": 301
+    },
+    {
+      "source": "/pay/index.html",
+      "destination": "/pay",
+      "statusCode": 301
+    },
+    {
+      "source": "/pay/index",
+      "destination": "/pay",
+      "statusCode": 301
+    },
+    {
+      "source": "/pay.html",
+      "destination": "/pay",
+      "statusCode": 301
+    },
+    {
+      "source": "/pay/yamaha-255xd.html",
+      "destination": "/pay/yamaha-255xd",
+      "statusCode": 301
     }
   ],
-  "cleanUrls": true,
-  "trailingSlash": false
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/yachts",
+      "destination": "/yachts/index.html"
+    },
+    {
+      "source": "/experiences",
+      "destination": "/experiences/index.html"
+    },
+    {
+      "source": "/destinations",
+      "destination": "/destinations/index.html"
+    },
+    {
+      "source": "/events",
+      "destination": "/events/index.html"
+    },
+    {
+      "source": "/guides",
+      "destination": "/guides/index.html"
+    },
+    {
+      "source": "/add-ons",
+      "destination": "/add-ons.html"
+    },
+    {
+      "source": "/faq",
+      "destination": "/faq.html"
+    },
+    {
+      "source": "/yachts/85-empire",
+      "destination": "/yachts/85-empire.html"
+    },
+    {
+      "source": "/yachts/75-aicon",
+      "destination": "/yachts/75-aicon.html"
+    },
+    {
+      "source": "/yachts/65-azimut-lchaim",
+      "destination": "/yachts/65-azimut-lchaim.html"
+    },
+    {
+      "source": "/yachts/62-anvera",
+      "destination": "/yachts/62-anvera.html"
+    },
+    {
+      "source": "/yachts/55-azimut",
+      "destination": "/yachts/55-azimut.html"
+    },
+    {
+      "source": "/yachts/50-isabella",
+      "destination": "/yachts/50-isabella.html"
+    },
+    {
+      "source": "/yachts/28-axopar-brabus",
+      "destination": "/yachts/28-axopar-brabus.html"
+    },
+    {
+      "source": "/yachts/25-yamaha-255xd",
+      "destination": "/yachts/25-yamaha-255xd.html"
+    },
+    {
+      "source": "/experiences/birthday-yacht-party-miami",
+      "destination": "/experiences/birthday-yacht-party-miami.html"
+    },
+    {
+      "source": "/experiences/bachelorette-yacht-party-miami",
+      "destination": "/experiences/bachelorette-yacht-party-miami.html"
+    },
+    {
+      "source": "/experiences/bachelor-party-yacht-miami",
+      "destination": "/experiences/bachelor-party-yacht-miami.html"
+    },
+    {
+      "source": "/experiences/quinceanera-yacht-party-miami",
+      "destination": "/experiences/quinceanera-yacht-party-miami.html"
+    },
+    {
+      "source": "/experiences/yacht-party-miami",
+      "destination": "/experiences/yacht-party-miami.html"
+    },
+    {
+      "source": "/experiences/party-boat-rental-miami",
+      "destination": "/experiences/party-boat-rental-miami.html"
+    },
+    {
+      "source": "/experiences/proposal-yacht-charter-miami",
+      "destination": "/experiences/proposal-yacht-charter-miami.html"
+    },
+    {
+      "source": "/experiences/wedding-yacht-charter-miami",
+      "destination": "/experiences/wedding-yacht-charter-miami.html"
+    },
+    {
+      "source": "/experiences/private-sunset-cruise-miami",
+      "destination": "/experiences/private-sunset-cruise-miami.html"
+    },
+    {
+      "source": "/experiences/corporate-yacht-charter-miami",
+      "destination": "/experiences/corporate-yacht-charter-miami.html"
+    },
+    {
+      "source": "/experiences/family-yacht-charter-miami",
+      "destination": "/experiences/family-yacht-charter-miami.html"
+    },
+    {
+      "source": "/experiences/yacht-photoshoot-miami",
+      "destination": "/experiences/yacht-photoshoot-miami.html"
+    },
+    {
+      "source": "/experiences/yacht-charter-before-cruise-miami",
+      "destination": "/experiences/yacht-charter-before-cruise-miami.html"
+    },
+    {
+      "source": "/destinations/sandbar-yacht-charter-miami",
+      "destination": "/destinations/sandbar-yacht-charter-miami.html"
+    },
+    {
+      "source": "/destinations/star-island-boat-tour-miami",
+      "destination": "/destinations/star-island-boat-tour-miami.html"
+    },
+    {
+      "source": "/destinations/yacht-rental-miami-beach",
+      "destination": "/destinations/yacht-rental-miami-beach.html"
+    },
+    {
+      "source": "/destinations/south-beach-yacht-rental",
+      "destination": "/destinations/south-beach-yacht-rental.html"
+    },
+    {
+      "source": "/destinations/yacht-rental-brickell",
+      "destination": "/destinations/yacht-rental-brickell.html"
+    },
+    {
+      "source": "/events/art-basel-yacht-charter-miami",
+      "destination": "/events/art-basel-yacht-charter-miami.html"
+    },
+    {
+      "source": "/events/new-years-eve-yacht-miami",
+      "destination": "/events/new-years-eve-yacht-miami.html"
+    },
+    {
+      "source": "/events/spring-break-yacht-miami",
+      "destination": "/events/spring-break-yacht-miami.html"
+    },
+    {
+      "source": "/events/miami-grand-prix-yacht-charter",
+      "destination": "/events/miami-grand-prix-yacht-charter.html"
+    },
+    {
+      "source": "/guides/boating-license-miami-boat-rental",
+      "destination": "/guides/boating-license-miami-boat-rental.html"
+    },
+    {
+      "source": "/guides/what-to-bring-yacht-charter-miami",
+      "destination": "/guides/what-to-bring-yacht-charter-miami.html"
+    },
+    {
+      "source": "/guides/miami-sandbar-guide",
+      "destination": "/guides/miami-sandbar-guide.html"
+    },
+    {
+      "source": "/guides/best-time-yacht-charter-miami",
+      "destination": "/guides/best-time-yacht-charter-miami.html"
+    },
+    {
+      "source": "/prices",
+      "destination": "/prices.html"
+    },
+    {
+      "source": "/boat-rental-miami",
+      "destination": "/boat-rental-miami.html"
+    },
+    {
+      "source": "/gallery",
+      "destination": "/gallery.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/book",
+      "destination": "/book.html"
+    },
+    {
+      "source": "/alquiler-de-yates-miami",
+      "destination": "/alquiler-de-yates-miami.html"
+    },
+    {
+      "source": "/fiesta-en-yate-miami",
+      "destination": "/fiesta-en-yate-miami.html"
+    },
+    {
+      "source": "/aluguel-de-iate-em-miami",
+      "destination": "/aluguel-de-iate-em-miami.html"
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy-policy.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html"
+    },
+    {
+      "source": "/cancellation-policy",
+      "destination": "/cancellation-policy.html"
+    },
+    {
+      "source": "/404",
+      "destination": "/404.html"
+    },
+    {
+      "source": "/401",
+      "destination": "/401.html"
+    },
+    {
+      "source": "/search",
+      "destination": "/search.html"
+    },
+    {
+      "source": "/pay/anvera",
+      "destination": "/pay/anvera.html"
+    },
+    {
+      "source": "/pay/axopar-brabus",
+      "destination": "/pay/axopar-brabus.html"
+    },
+    {
+      "source": "/pay/azimut-lchaim",
+      "destination": "/pay/azimut-lchaim.html"
+    },
+    {
+      "source": "/pay/azimut",
+      "destination": "/pay/azimut.html"
+    },
+    {
+      "source": "/pay",
+      "destination": "/pay/index.html"
+    },
+    {
+      "source": "/pay/yamaha-255xd",
+      "destination": "/pay/yamaha-255xd.html"
+    }
+  ]
 }
