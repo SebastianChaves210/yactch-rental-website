@@ -14,7 +14,7 @@
  *   link_location   header | mobile_menu | sticky_bar | hero | booking_widget | booking_form | modal |
  *                   card | cta_band | footer_cta | footer | faq | related | yacht_page | inline
  *                   (override anywhere with data-track-location="..." on the link or an ancestor)
- *   page_path       location.pathname (clean URL, e.g. /yachts/48-isabella)
+ *   page_path       location.pathname (clean URL, e.g. /yachts/50-isabella)
  *   link_url        the href (or the composed WhatsApp URL)
  *   link_text       trimmed visible text of the link (max 80 chars)
  *   yacht_name      only when known: <body data-yacht> on yacht pages, the fleet card's data-yacht,

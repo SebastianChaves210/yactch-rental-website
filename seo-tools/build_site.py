@@ -157,13 +157,16 @@ def yacht_page(b):
         "Booking and service in English and Spanish",
     ]
     if old == "isabella":
-        included.insert(1, "Jet ski included in the charter")
+        included.append("Ice on board")
     if old == "empire":
         included.insert(1, "Jacuzzi on board")
     inc_html = "\n".join(f"<li>{esc(i)}</li>" for i in included)
     extra_note = ""
     if old == "azimut-lchaim":
         extra_note = " The inflatable slide and water toys shown in the gallery are available at an additional cost."
+
+    if old == "isabella":
+        extra_note = " Jet skis are $150 extra."
 
     # --- specs
     specs = [("Length", f"{b['length']} ft"), ("Type", b["type"]), ("Guests", "Based on your needs"),
@@ -346,29 +349,29 @@ def yacht_page(b):
         </div>
       </section>
 '''
-    doc = shell(old, title=c["title"], desc=ia.DESCRIPTIONS.get(old, c["desc"]), body=body, head_extra=head_extra, yacht=b, og_alt=f"{name} — Miami Yacht Collective")
+    doc = shell(old, title=c["title"], desc=ia.DESCRIPTIONS.get(old, c["desc"]), body=body, head_extra=head_extra, yacht=b, og_alt=f"{name}, Miami Yacht Collective" if old == "isabella" else f"{name} — Miami Yacht Collective")
     write(old, doc)
 
 
 # =============================================================================== /yachts hub
 def fleet_hub():
     old = "yacht"
-    title = "Yachts &amp; Boats for Rent in Miami | Fleet of 9, 25 to 85 ft"
+    title = "Yachts &amp; Boats for Rent in Miami | Fleet of 8, 25 to 85 ft"
     desc = ia.DESCRIPTIONS["yacht"]
     check_lengths(title, desc)
     trail = section_crumb(old)
     faq = [
-        ("How much does it cost to rent a yacht in Miami?", "Our private charters start at $1,000 for 4 hours on the 25' Yamaha 255XD, and the 46' Maxum is $1,500. Mid-size 55–62 ft yachts run $1,600–$1,700 for 4 hours, the 65' Azimut L'chaim is $3,000, the 75' Aicon is $3,500, and the 85' Empire II with Jacuzzi is $5,000 for 4 hours, captain and crew always included. See the <a href=\"/prices\">full price guide</a>."),
+        ("How much does it cost to rent a yacht in Miami?", "Our private charters start at $1,000 for 4 hours on the 25' Yamaha 255XD, and the 50' Isabella is $1,500. Mid-size 55–62 ft yachts run $1,600–$1,700 for 4 hours, the 65' Azimut L'chaim is $3,000, the 75' Aicon is $3,500, and the 85' Empire II with Jacuzzi is $5,000 for 4 hours, captain and crew always included. See the <a href=\"/prices\">full price guide</a>."),
         ("What's included in the price?", "Every charter includes the yacht, a licensed captain and professional crew. You never drive the boat yourself, and nobody in your group needs a boating license."),
-        ("Which yacht is right for my group?", "Small, fast groups take the 25' Yamaha 255XD or the 28' Axopar Brabus. Birthdays and bachelorettes usually land on the 46' Maxum, the 48' Isabella with Jet Ski or the 55' Azimut. Milestone celebrations and client days go to the 62' Anvera, the 65' Azimut L'chaim and the 75' Aicon, and once-only events to the 85' Empire II. Tell us the occasion and we'll match the boat."),
+        ("Which yacht is right for my group?", "Small, fast groups take the 25' Yamaha 255XD or the 28' Axopar Brabus. Birthdays and bachelorettes usually land on the 50' Isabella or the 55' Azimut. Milestone celebrations and client days go to the 62' Anvera, the 65' Azimut L'chaim and the 75' Aicon, and once-only events to the 85' Empire II. Tell us the occasion and we'll match the boat."),
         ("Where do charters depart from?", f"From our dock at {DOCK_LONG}. From there you cruise down the river into Biscayne Bay."),
     ]
     table_rows = "\n".join(
         f'<tr><td><a href="{url_of(b["old"])}">{esc(b["name"])}</a></td><td>{b["length"]} ft</td><td>{b["type"]}</td><td>{price_str(b)} / 4 h</td><td>{esc(b["blurb"])}</td></tr>'
         for b in FLEET)
     body = f'''
-      {hero(old, "Yachts &amp; Boats for Rent in Miami", "Nine private yachts and boats from 25 to 85 feet, every one with a licensed captain and crew included. Filter by size, budget or feature, compare them side by side, then book by phone or WhatsApp.",
-            [("Fleet", "9 yachts, 25&rsquo;&ndash;85&rsquo;"), ("From", "$1,000 / 4 hrs"), ("Included", "Captain &amp; crew"), ("Departs", "Miami River")], "Ask which yacht fits")}
+      {hero(old, "Yachts &amp; Boats for Rent in Miami", "Eight private yachts and boats from 25 to 85 feet, every one with a licensed captain and crew included. Filter by size, budget or feature, compare them side by side, then book by phone or WhatsApp.",
+            [("Fleet", "8 yachts, 25&rsquo;&ndash;85&rsquo;"), ("From", "$1,000 / 4 hrs"), ("Included", "Captain &amp; crew"), ("Departs", "Miami River")], "Ask which yacht fits")}
       <section class="myc-section myc-on-light">
         <div class="myc-wrap">
           <div class="myc-filters" aria-label="Filter the fleet">
@@ -389,11 +392,10 @@ def fleet_hub():
             <fieldset>
               <legend>Feature</legend>
               <button type="button" class="myc-filter" data-group="feature" data-value="all" aria-pressed="true">Any</button>
-              <button type="button" class="myc-filter" data-group="feature" data-value="jet ski" aria-pressed="false">Jet ski included</button>
               <button type="button" class="myc-filter" data-group="feature" data-value="jacuzzi" aria-pressed="false">Jacuzzi</button>
             </fieldset>
             <!-- TODO(owner): a "guests" filter is ready to add once a maximum guest count per yacht is supplied -->
-            <p class="myc-filter-status" data-filter-status aria-live="polite">Showing all 9 yachts</p>
+            <p class="myc-filter-status" data-filter-status aria-live="polite">Showing all 8 yachts</p>
           </div>
           <div data-filter-grid>
             {cards([b["old"] for b in FLEET], heading="h2")}
@@ -416,7 +418,7 @@ def fleet_hub():
         <div class="myc-wrap myc-prose">
           <h2>How to choose</h2>
           <p><strong>Fast and small.</strong> The <a href="/yachts/25-yamaha-255xd">25' Yamaha 255XD</a> and the <a href="/yachts/28-axopar-brabus">28' Axopar Brabus Edition</a> are day boats for couples and small groups who want speed, spray and shallow sandbar spots the big yachts pass by.</p>
-          <p><strong>The classic yacht day.</strong> The <a href="/yachts/46-maxum">46' Maxum</a> is a $1,500 open-deck yacht for groups, the <a href="/yachts/48-isabella">48' Isabella</a> brings a jet ski along, and the <a href="/yachts/55-azimut">55' Azimut</a> and <a href="/yachts/62-anvera">62' Anvera</a> add Italian lines and a sportier ride. These are the boats most birthdays, bachelorettes and sunset cruises book.</p>
+          <p><strong>The classic yacht day.</strong> The <a href="/yachts/50-isabella">50' Isabella</a> is a flybridge yacht from $1,500 for 4 hours, and the <a href="/yachts/55-azimut">55' Azimut</a> and <a href="/yachts/62-anvera">62' Anvera</a> add Italian lines and a sportier ride. These are the boats most birthdays, bachelorettes and sunset cruises book.</p>
           <p><strong>When the occasion matters.</strong> The <a href="/yachts/65-azimut-lchaim">65' Azimut L'chaim</a> at $3,000 and the <a href="/yachts/75-aicon">75' Aicon</a> at $3,500 give a group real yacht presence. The <a href="/yachts/85-empire">85' Empire II with Jacuzzi</a> is the headline boat for corporate events, big birthdays and once-only celebrations.</p>
           <p>Not sure? Tell us the date, the group and the occasion on <a href="{wa_for(old)}" target="_blank" rel="noopener">WhatsApp</a> or by phone and we'll recommend the boat. Browse by occasion on the <a href="/experiences">experiences</a> pages or by where you want to go on the <a href="/destinations">destinations</a> pages.</p>
           {faq_block(faq)}
@@ -425,7 +427,7 @@ def fleet_hub():
       </section>
 '''
     head_extra = "\n".join([itemlist_jsonld("Miami Yacht Collective Fleet", [(b["name"], abs_url(b["old"])) for b in FLEET]), breadcrumb_jsonld(trail), faq_jsonld(faq), org_jsonld()])
-    write(old, shell(old, title=title, desc=desc, body=body, head_extra=head_extra, og_alt="Nine private yachts, 25 to 85 feet, Miami Yacht Collective"))
+    write(old, shell(old, title=title, desc=desc, body=body, head_extra=head_extra, og_alt="Eight private yachts, 25 to 85 feet, Miami Yacht Collective"))
 
 
 # =============================================================================== tiles for hubs
@@ -433,11 +435,11 @@ TILE_IMG = {
     "sandbar-yacht-charter-miami": ("photos/yamaha-255xd-25/easyfowey-9-800.webp", "Boat anchored at a Miami sandbar on a private charter"),
     "star-island-boat-tour-miami": ("photos/azimut-lchaim-65/4-800.webp", "Azimut L'chaim cruising past Fisher Island"),
     "yacht-rental-miami-beach": ("photos/azimut-lchaim-65/60_AZI_WEB-13-800.webp", "Bow sunpad of the Azimut L'chaim facing downtown Miami"),
-    "south-beach-yacht-rental": ("photos/isabella-48/4-800.webp", "Aerial view of the Isabella 48-foot yacht on Biscayne Bay"),
+    "south-beach-yacht-rental": ("photos/50-isabella/isabella50-01-800.webp", "Aerial view of the 50' Isabella with guests on the flybridge"),
     "yacht-rental-brickell": ("photos/anvera-62/anveras-41-800.webp", "Anvera 62 running through downtown Miami near Brickell"),
     "art-basel-yacht-charter-miami": ("photos/empire-85/empire85-03-800.webp", "Outdoor dining table on the 85' Empire II facing the shoreline"),
     "new-years-eve-yacht-miami": ("photos/azimut-lchaim-65/32-800.webp", "Crew serving drinks to guests on the Azimut L'chaim"),
-    "spring-break-yacht-miami": ("photos/isabella-48/1-800.webp", "Isabella 48 yacht with its jet ski in Miami"),
+    "spring-break-yacht-miami": ("photos/50-isabella/isabella50-02-800.webp", "50' Isabella on Biscayne Bay seen from above"),
     "miami-grand-prix-yacht-charter": ("photos/anvera-62/anveras-9-800.webp", "Aerial view of the 62-foot Anvera with the Miami skyline behind"),
 }
 
@@ -570,9 +572,9 @@ def faq_page():
     trail = section_crumb(old)
     groups = [
         ("pricing", "Prices and what&rsquo;s included", [
-            ("How much does it cost to rent a yacht in Miami?", "Our private charters start at $1,000 for 4 hours on the 25' Yamaha 255XD, and the 46' Maxum is $1,500. Mid-size 55–62 ft yachts run $1,600–$1,700 for 4 hours, the 65' Azimut L'chaim is $3,000, the 75' Aicon is $3,500, and the 85' Empire II is $5,000 for 4 hours, captain and crew always included. See the <a href=\"/prices\">full price guide</a>."),
+            ("How much does it cost to rent a yacht in Miami?", "Our private charters start at $1,000 for 4 hours on the 25' Yamaha 255XD, and the 50' Isabella is $1,500. Mid-size 55–62 ft yachts run $1,600–$1,700 for 4 hours, the 65' Azimut L'chaim is $3,000, the 75' Aicon is $3,500, and the 85' Empire II is $5,000 for 4 hours, captain and crew always included. See the <a href=\"/prices\">full price guide</a>."),
             ("What's included in the price?", "Every charter includes the yacht, a licensed USCG captain and professional crew. You never drive the boat yourself, and nobody in your group needs a boating license."),
-            ("Why do prices differ so much between yachts?", "Size and vessel class drive the rate. A higher price buys more deck space, more luxury and features like the Empire II's jacuzzi or the Isabella's included jet ski, not more people."),
+            ("Why do prices differ so much between yachts?", "Size and vessel class drive the rate. A higher price buys more deck space, more luxury and features like the Empire II's jacuzzi, not more people."),
             ("Are there hidden fees or platform markups?", "You book direct with us by phone or WhatsApp — no marketplace platform fees and no broker markup. Confirm the all-in total for your date when you book."),
             ("Do prices go up on holidays or event weeks?", "No. Our prices are the same on every date of the year, including New Year's Eve, Art Basel, spring break, Miami Music Week, Ultra and Grand Prix weekend."),
             ("Can I book 6 or 8 hours?", "Every listed price is for a 4-hour charter. Longer days are quoted on request — tell us what you have in mind when you call or message. <!-- TODO(owner): publish 6h/8h rates when confirmed -->"),
@@ -593,9 +595,9 @@ def faq_page():
             ("What happens if the weather turns?", "Your captain makes the call on the day based on the forecast and conditions on the bay. Ask us about rescheduling terms when you book. <!-- TODO(owner): confirm the weather / rescheduling policy -->"),
         ]),
         ("fleet", "The fleet", [
-            ("Which yacht is right for my group?", "Small, fast groups take the 25' Yamaha 255XD or the 28' Axopar Brabus. Birthdays and bachelorettes usually land on the 46' Maxum, the 48' Isabella with Jet Ski or the 55' Azimut. Milestone celebrations and client days go to the 62' Anvera, the 65' Azimut L'chaim and the 75' Aicon, and once-only events to the 85' Empire II with Jacuzzi. Browse <a href=\"/yachts\">all nine yachts</a>."),
-            ("Is there a bathroom on board?", "The 48' Isabella, 65' Azimut L'chaim and 85' Empire II have a bathroom below deck. Ask when you book and we will match the boat to your group."),
-            ("Which yacht comes with a jet ski?", "The <a href=\"/yachts/48-isabella\">48' Isabella</a>. The jet ski is included in the $1,499 charter, so half the group can be on the water while the other half holds the deck."),
+            ("Which yacht is right for my group?", "Small, fast groups take the 25' Yamaha 255XD or the 28' Axopar Brabus. Birthdays and bachelorettes usually land on the 50' Isabella or the 55' Azimut. Milestone celebrations and client days go to the 62' Anvera, the 65' Azimut L'chaim and the 75' Aicon, and once-only events to the 85' Empire II with Jacuzzi. Browse <a href=\"/yachts\">all eight yachts</a>."),
+            ("Is there a bathroom on board?", "The 50' Isabella, 65' Azimut L'chaim and 85' Empire II have a bathroom below deck. Ask when you book and we will match the boat to your group."),
+            ("Can we add a jet ski?", "Yes. Jet skis are $150 extra. Ask for one when you book."),
             ("Which yacht has the Jacuzzi?", "The <a href=\"/yachts/85-empire\">85' Empire II</a>, the largest yacht in the fleet, at $5,000 for 4 hours."),
             ("How many guests can each yacht take?", "Tell us your group size when you book and we'll match the right yacht to it. <!-- TODO(owner): publish the maximum guest count per yacht when confirmed -->"),
         ]),
@@ -604,7 +606,7 @@ def faq_page():
             ("Are children allowed on the charter?", "Yes. Children are welcome on every boat in the fleet, and children's life jackets are on board. Tell us the ages when you book so the crew has the right ones ready."),
             ("Can we hold a ceremony or a photo shoot on board?", "Yes. Wedding ceremonies, elopements and vow renewals are welcome, and so are commercial photo and video shoots. The captain will position the boat for the shots you want. See <a href=\"/experiences/wedding-yacht-charter-miami\">weddings on board</a> and <a href=\"/experiences/yacht-photoshoot-miami\">photo and video shoots</a>."),
             ("Is this a ticketed party boat?", "No. Every charter is fully private: the whole yacht is yours, with just your group on board. You choose the music, the route and the vibe."),
-            ("Can we bring food and drinks on board?", "Ask us when you book and we'll tell you what works on the yacht you've chosen. <!-- TODO(owner): confirm BYOB, catering, ice and cooler policy -->"),
+            ("Can we bring food and drinks on board?", "On the <a href=\"/yachts/50-isabella\">50' Isabella</a> there is ice on board and guests may bring alcohol. For the other yachts and for food, ask us when you book and we'll tell you what works on the yacht you've chosen. <!-- TODO(owner): confirm BYOB, catering, ice and cooler policy for the other yachts -->"),
         ]),
     ]
     toc = "\n".join(f'<li><a href="#{k}">{t}</a></li>' for k, t, _ in groups)
@@ -637,7 +639,7 @@ def faq_page():
 def addons_page():
     old = "add-ons"
     title = "Yacht Charter Add-Ons in Miami | Miami Yacht Collective"
-    desc = "What comes with every Miami Yacht Collective charter, which yachts have a jet ski or Jacuzzi built in, and how to ask for extras for your day."
+    desc = "What comes with every Miami Yacht Collective charter, which yacht has a Jacuzzi, jet skis at $150 extra, and how to ask for other extras."
     check_lengths(title, desc)
     trail = section_crumb(old)
     body = f'''
@@ -656,10 +658,12 @@ def addons_page():
           </ul>
           <h2>Built into specific yachts</h2>
           <ul>
-            <li><a href="/yachts/48-isabella">48' Isabella with Jet Ski</a> &mdash; a jet ski comes with the charter at no extra cost.</li>
+            <li><a href="/yachts/50-isabella">50' Isabella</a>: ice on board, and guests may bring alcohol.</li>
             <li><a href="/yachts/85-empire">85' Empire II with Jacuzzi</a>, the only yacht in the fleet with a jacuzzi on board.</li>
             <li><a href="/yachts/65-azimut-lchaim">65' Azimut L'chaim</a> &mdash; an inflatable slide and water toys are available at an additional cost.</li>
           </ul>
+          <h2>Jet skis</h2>
+          <p>Jet skis are $150 extra. Ask for one when you book.</p>
           <h2>Have something specific in mind?</h2>
           <p>Decorations for a birthday, a photographer for a proposal, a longer day, a particular start time &mdash; tell us what you&rsquo;re planning when you call or message and we&rsquo;ll tell you what we can arrange on the yacht you&rsquo;ve chosen and what it costs. We would rather answer honestly than list things on a page.</p>
           <!-- TODO(owner): confirm which add-ons MYC actually offers (catering, decorations, photographer, DJ/sound, water toys, extra hours, towels, ice)
@@ -765,7 +769,7 @@ def book_page():
             <h2>How booking works</h2>
             <div class="myc-steps">
               <div class="myc-step"><div class="num">Step 1</div><h3>Call or WhatsApp</h3><p>Tell us your date, group size and the occasion. We answer 24/7 and check live availability while you&rsquo;re on the line.</p></div>
-              <div class="myc-step"><div class="num">Step 2</div><h3>We match the yacht</h3><p>We recommend the right boat from our 9-vessel fleet for your group and budget &mdash; no platforms, no broker markup.</p></div>
+              <div class="myc-step"><div class="num">Step 2</div><h3>We match the yacht</h3><p>We recommend the right boat from our 8-vessel fleet for your group and budget &mdash; no platforms, no broker markup.</p></div>
               <div class="myc-step"><div class="num">Step 3</div><h3>Step aboard</h3><p>Meet us at our Miami River dock &mdash; about 10 minutes from Brickell and 15 from Miami Beach &mdash; and your captain takes it from there.</p></div>
             </div>
           </section>
@@ -773,7 +777,7 @@ def book_page():
             <h2>Pick a yacht</h2>
             <p>Every rate is for a 4-hour private charter with captain and crew. Not sure which one? Send the date and group size and we&rsquo;ll recommend the boat.</p>
             {cards(["isabella", "empire", "azimut-lchaim"])}
-            <p style="margin-top:18px"><a class="myc-link" href="/yachts">Compare all nine yachts <span aria-hidden="true">&rarr;</span></a> &nbsp;&middot;&nbsp; <a class="myc-link" href="/prices">See every price</a></p>
+            <p style="margin-top:18px"><a class="myc-link" href="/yachts">Compare all eight yachts <span aria-hidden="true">&rarr;</span></a> &nbsp;&middot;&nbsp; <a class="myc-link" href="/prices">See every price</a></p>
           </section>
           {chrome.reviews_block()}
           <section id="faq">

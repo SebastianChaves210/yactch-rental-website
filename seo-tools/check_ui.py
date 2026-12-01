@@ -24,7 +24,7 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     # ---------------- desktop keyboard
     pg = b.new_page(viewport={"width": 1366, "height": 900})
-    pg.goto(BASE + "/yachts/48-isabella", wait_until="networkidle")
+    pg.goto(BASE + "/yachts/50-isabella", wait_until="networkidle")
     pg.keyboard.press("Tab")
     first = pg.evaluate("() => document.activeElement.className")
     check(first == "myc-skip", f"skip link is the first focusable element ({first})")

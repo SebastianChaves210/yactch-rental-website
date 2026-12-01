@@ -223,6 +223,36 @@
       "statusCode": 301
     },
     {
+      "source": "/yachts/48-isabella.html",
+      "destination": "/yachts/50-isabella",
+      "statusCode": 301
+    },
+    {
+      "source": "/yachts/48-isabella",
+      "destination": "/yachts/50-isabella",
+      "statusCode": 301
+    },
+    {
+      "source": "/maxum.html",
+      "destination": "/yachts/50-isabella",
+      "statusCode": 301
+    },
+    {
+      "source": "/maxum",
+      "destination": "/yachts/50-isabella",
+      "statusCode": 301
+    },
+    {
+      "source": "/yachts/46-maxum.html",
+      "destination": "/yachts/50-isabella",
+      "statusCode": 301
+    },
+    {
+      "source": "/yachts/46-maxum",
+      "destination": "/yachts/50-isabella",
+      "statusCode": 301
+    },
+    {
       "source": "/ferretti.html",
       "destination": "/yachts/75-aicon",
       "statusCode": 301
@@ -270,6 +300,26 @@
     {
       "source": "/pay/deep-blue-deposit-1000",
       "destination": "/yachts/85-empire",
+      "statusCode": 301
+    },
+    {
+      "source": "/pay/isabella.html",
+      "destination": "/yachts/50-isabella",
+      "statusCode": 301
+    },
+    {
+      "source": "/pay/isabella",
+      "destination": "/yachts/50-isabella",
+      "statusCode": 301
+    },
+    {
+      "source": "/pay/maxum.html",
+      "destination": "/yachts/50-isabella",
+      "statusCode": 301
+    },
+    {
+      "source": "/pay/maxum",
+      "destination": "/yachts/50-isabella",
       "statusCode": 301
     },
     {
@@ -369,22 +419,12 @@
     },
     {
       "source": "/isabella.html",
-      "destination": "/yachts/48-isabella",
+      "destination": "/yachts/50-isabella",
       "statusCode": 301
     },
     {
       "source": "/isabella",
-      "destination": "/yachts/48-isabella",
-      "statusCode": 301
-    },
-    {
-      "source": "/maxum.html",
-      "destination": "/yachts/46-maxum",
-      "statusCode": 301
-    },
-    {
-      "source": "/maxum",
-      "destination": "/yachts/46-maxum",
+      "destination": "/yachts/50-isabella",
       "statusCode": 301
     },
     {

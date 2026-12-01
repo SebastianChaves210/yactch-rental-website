@@ -1,6 +1,6 @@
 # Miami Yacht Collective
 
-> Private yacht charter company in Miami, Florida. Hand-picked fleet of 9 vessels ranging from 25 ft to 85 ft. Available 24/7 for sunset cruises, birthday parties, bachelorette events, corporate charters, and full-day group experiences on Biscayne Bay and the open Atlantic. Direct line to the captain — no third-party platforms, no booking fees.
+> Private yacht charter company in Miami, Florida. Hand-picked fleet of 8 vessels ranging from 25 ft to 85 ft. Available 24/7 for sunset cruises, birthday parties, bachelorette events, corporate charters, and full-day group experiences on Biscayne Bay and the open Atlantic. Direct line to the captain — no third-party platforms, no booking fees.
 
 ## Business Information
 
@@ -14,15 +14,14 @@
 - Departures: From the Miami River dock, 10 minutes from Brickell and 15 minutes from Miami Beach
 - Service area: Miami, Miami Beach, Biscayne Bay, Star Island, Fisher Island, Stiltsville, and offshore Atlantic itineraries
 
-## Fleet (9 vessels)
+## Fleet (8 vessels)
 
 - 85' Empire II with Jacuzzi, from $5,000 / 4 hrs
 - 75' Aicon Italian Motor Yacht, from $3,500 / 4 hrs
 - 65' Azimut L'chaim — from $3,000 / 4 hrs
 - 62' Anvera — from $1,700 / 4 hrs
 - 55' Azimut — from $1,600 / 4 hrs
-- 48' Isabella with Jet Ski — from $1,499 / 4 hrs
-- 46' Maxum — from $1,500 / 4 hrs
+- 50' Isabella, from $1,500 / 4 hrs
 - 28' Axopar Brabus Edition Sport Boat — from $1,200 / 4 hrs
 - 25' Yamaha 255XD Jet Boat — from $1,000 / 4 hrs
 
@@ -111,7 +110,6 @@ Lines are open 24 hours, 7 days a week.
 - 65' Azimut L'chaim: https://miamiyachtcollective.com/yachts/65-azimut-lchaim
 - 62' Anvera: https://miamiyachtcollective.com/yachts/62-anvera
 - 55' Azimut: https://miamiyachtcollective.com/yachts/55-azimut
-- 48' Isabella with Jet Ski: https://miamiyachtcollective.com/yachts/48-isabella
-- 46' Maxum: https://miamiyachtcollective.com/yachts/46-maxum
+- 50' Isabella: https://miamiyachtcollective.com/yachts/50-isabella
 - 28' Axopar Brabus Edition: https://miamiyachtcollective.com/yachts/28-axopar-brabus
 - 25' Yamaha 255XD: https://miamiyachtcollective.com/yachts/25-yamaha-255xd

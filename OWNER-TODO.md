@@ -5,9 +5,9 @@
 The site was restructured on branch `ia-overhaul-2026-10` (not pushed, not live). Every item below is a `<!-- TODO(owner) -->` placeholder in the code or a decision only you can make. Nothing was invented: where a fact was missing, the page says "ask us" and this list has the gap.
 
 ### Decisions
-- [ ] **Are the 55' Azimut and the 46' Maxum still in the fleet?** Both pages are live at `/yachts/55-azimut` and `/yachts/46-maxum` with one photo each. Say the word and they come out of the fleet, the menus, the schema and the sitemap in one run.
+- [ ] **Is the 55' Azimut still in the fleet?** The page is live at `/yachts/55-azimut` with one photo. Say the word and it comes out of the fleet, the menus, the schema and the sitemap in one run.
 - [ ] **Approve the three legal drafts** at `/privacy-policy`, `/terms` and `/cancellation-policy`. They are marked "DRAFT – owner to review", are `noindex`, and are not in the sitemap. The bracketed items need your real terms: deposit amount and when the balance is due, accepted payment methods, the cancellation tiers (days and percentages), the weather/rescheduling rule, late-arrival grace period, alcohol policy and minimum age, data retention period, and any other tracking tools you use. Once approved I remove `noindex` and add them to the sitemap.
-- [ ] **Which add-ons do you actually offer?** `/add-ons` lists only what is confirmed (jet ski on the Isabella, Jacuzzi on the 85' Empire II, L'chaim slide and water toys at extra cost). Candidates to confirm with prices: catering, decorations, photographer, DJ or sound, extra hours, towels and ice. Sub-pages are created only for confirmed services; the page is `noindex` until then.
+- [ ] **Which add-ons do you actually offer?** `/add-ons` lists only what is confirmed (jet skis at $150 extra, Jacuzzi on the 85' Empire II, L'chaim slide and water toys at extra cost). Candidates to confirm with prices: catering, decorations, photographer, DJ or sound, extra hours, towels and ice. Sub-pages are created only for confirmed services; the page is `noindex` until then.
 - [ ] **Branded email address.** The footer, the schema, the legal drafts and `llms.txt` still cite `sebastian@mcaiconsulting.com`. A `@miamiyachtcollective.com` address (for example `book@`) is recommended; give me the address and it changes everywhere in one run.
 - [ ] **Reviews.** No reviews page or ratings were created because there is no verified source. Send real guest reviews or your Google Business Profile URL and `/reviews`, a reviews block on the homepage and yacht pages, and the footer link go in. The four homepage testimonials (Ariana Del Toro, Jake Holloway, Sofia Castaneda, Ethan Calloway) predate this work: confirm they are real guests or they should come down.
 
@@ -47,7 +47,7 @@ The site itself is in good shape. What holds traffic back now is that the domain
 
 ## This month
 
-- [ ] **Send more photos of the Maxum and the 55' Azimut.** Each page has only one.
+- [ ] **Send more photos of the 55' Azimut.** The page has only one.
 - [ ] **Send real specs for each boat**: make, model, year, cabins, bathrooms and anything notable on board. Boat pages describe only what the photos show until then.
 - [ ] **Create TripAdvisor, Yelp, Bing Places and Apple Business Connect listings** with the exact same name, address and phone: Miami Yacht Collective / 668 NW N River Dr / (787) 664-5040.
 - [ ] **Get a few local links.** Miami event planners, wedding and bachelorette blogs, hotel concierge pages and the marina. Five to ten would be a large change for a domain this new.

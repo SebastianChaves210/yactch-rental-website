@@ -19,7 +19,7 @@ T = {
                per="/ 4 hours", main_nav="Main", lang_nav="Language", mobile_nav="Mobile",
                footer_h="Let’s plan your private voyage now",
                footer_p="Call or WhatsApp with your date and group size. Captain and crew included, from $1,000 for 4 hours.",
-               tagline="Private yacht charters in Miami with captain and crew included. One dock on the Miami River, nine yachts from 25 to 85 feet, booked direct.",
+               tagline="Private yacht charters in Miami with captain and crew included. One dock on the Miami River, eight yachts from 25 to 85 feet, booked direct.",
                fleet="Fleet", exp_dest="Experiences &amp; Destinations", company="Company", all_yachts="All yachts &amp; prices",
                events="Miami events", gallery="Gallery", faq="FAQ", addons="Add-ons", book_short="Book a yacht",
                book_now="Check availability", view="View yacht", reviews="Read our Google reviews",
@@ -31,7 +31,7 @@ T = {
                per="/ 4 horas", main_nav="Principal", lang_nav="Idioma", mobile_nav="Menú",
                footer_h="Planifiquemos su paseo privado",
                footer_p="Llame o escriba por WhatsApp con su fecha y cuántos son. Capitán y tripulación incluidos, desde $1,000 por 4 horas.",
-               tagline="Alquiler de yates privados en Miami con capitán y tripulación incluidos. Un muelle en el río Miami, nueve yates de 25 a 90 pies, reserva directa.",
+               tagline="Alquiler de yates privados en Miami con capitán y tripulación incluidos. Un muelle en el río Miami, ocho yates de 25 a 85 pies, reserva directa.",
                fleet="Flota", exp_dest="Experiencias y destinos", company="Empresa", all_yachts="Todos los yates y precios",
                events="Eventos en Miami", gallery="Galería", faq="Preguntas frecuentes", addons="Extras", book_short="Reservar",
                book_now="Ver disponibilidad", view="Ver yate", reviews="Lee nuestras reseñas en Google",
@@ -43,7 +43,7 @@ T = {
                per="/ 4 horas", main_nav="Principal", lang_nav="Idioma", mobile_nav="Menu",
                footer_h="Vamos planejar o seu passeio privativo",
                footer_p="Ligue ou mande WhatsApp com a data e o número de pessoas. Capitão e tripulação inclusos, a partir de $1,000 por 4 horas.",
-               tagline="Aluguel de iates privativos em Miami com capitão e tripulação inclusos. Um píer no Miami River, nove iates de 25 a 90 pés, reserva direta.",
+               tagline="Aluguel de iates privativos em Miami com capitão e tripulação inclusos. Um píer no Miami River, oito iates de 25 a 85 pés, reserva direta.",
                fleet="Frota", exp_dest="Experiências e destinos", company="Empresa", all_yachts="Todos os iates e preços",
                events="Eventos em Miami", gallery="Galeria", faq="Perguntas frequentes", addons="Extras", book_short="Reservar",
                book_now="Ver disponibilidade", view="Ver iate", reviews="Leia nossas avaliações no Google",
@@ -75,9 +75,9 @@ EXP_TARGET = {"es": {"yacht-party-miami": "fiesta-en-yate-miami"}}
 # yacht names in the ES / PT menus
 NAMES = {
     "es": {"empire": "Empire II de 85' con jacuzzi", "aicon": "Aicon de 75'", "azimut-lchaim": "Azimut L'chaim de 65'", "anvera": "Anvera de 62'",
-           "azimut": "Azimut de 55'", "isabella": "Isabella de 48' con jet ski", "maxum": "Maxum de 46'", "axopar-brabus": "Axopar Brabus de 28'", "yamaha-255xd": "Yamaha 255XD de 25'"},
+           "azimut": "Azimut de 55'", "isabella": "Isabella de 50'", "axopar-brabus": "Axopar Brabus de 28'", "yamaha-255xd": "Yamaha 255XD de 25'"},
     "pt-BR": {"empire": "Empire II de 85 pés com jacuzzi", "aicon": "Aicon de 75 pés", "azimut-lchaim": "Azimut L'chaim de 65 pés", "anvera": "Anvera de 62 pés",
-           "azimut": "Azimut de 55 pés", "isabella": "Isabella de 48 pés com jet ski", "maxum": "Maxum de 46 pés", "axopar-brabus": "Axopar Brabus de 28 pés", "yamaha-255xd": "Yamaha 255XD de 25 pés"},
+           "azimut": "Azimut de 55 pés", "isabella": "Isabella de 50 pés", "axopar-brabus": "Axopar Brabus de 28 pés", "yamaha-255xd": "Yamaha 255XD de 25 pés"},
 }
 
 ICON_CHEVRON = '<svg class="myc-chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'

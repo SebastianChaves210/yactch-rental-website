@@ -1023,8 +1023,7 @@
         "Ready To Set Sail?"
       ],
       "h3": [
-        "Isabella 48' W/ Jetski",
-        "Maxum 46'",
+        "50' Isabella",
         "Ferretti 75'",
         "55' Azimut",
         "90' Acgua Alberti",
@@ -1041,11 +1040,7 @@
       },
       {
         "src": "Boat Photos/Isabella.avif",
-        "alt": "Isabella 48-foot luxury yacht rental Miami with jet ski included"
-      },
-      {
-        "src": "Boat Photos/maxum.avif",
-        "alt": "Maxum 46-foot boat charter Miami — sporty open cruiser for groups"
+        "alt": "50' Isabella flybridge yacht in Miami"
       },
       {
         "src": "Boat Photos/ferreti.avif",
@@ -1778,17 +1773,16 @@
       "gallery.html",
       "https://miamiyachtcollective.com/",
       "isabella.html",
-      "maxum.html",
       "yamaha-255xd.html"
     ]
   },
   {
     "filename": "isabella.html",
-    "title": "Isabella 48' Yacht Rental Miami with Jet Ski | Miami Yacht Collective",
-    "meta_description": "Rent the Isabella 48-foot luxury yacht in Miami with a free jet ski included. Perfect for parties, celebrations, and sunset cruises. Up to 13 guests. Starting at $1,100. Call or WhatsApp to book.",
+    "title": "50' Isabella Yacht Rental Miami | From $1,500 for 4 Hours",
+    "meta_description": "Charter the 50 foot Isabella in Miami: a flybridge lounge, a bow sunpad, a salon and a cabin, captain and crew included. From $1,500 for 4 hours.",
     "headings": {
       "h1": [
-        "Isabella 48' W/ Jetski"
+        "50' Isabella"
       ],
       "h2": [],
       "h3": []
@@ -1800,7 +1794,7 @@
       },
       {
         "src": "Boat Photos/Isabella.avif",
-        "alt": "Isabella 48-foot luxury yacht rental in Miami with jet ski included"
+        "alt": "50' Isabella flybridge yacht in Miami"
       }
     ],
     "internal_links": [
@@ -1810,37 +1804,6 @@
       "favicon-32x32.png",
       "gallery.html",
       "https://miamiyachtcollective.com/isabella.html",
-      "index.html"
-    ]
-  },
-  {
-    "filename": "maxum.html",
-    "title": "Maxum 46' Boat Charter Miami | Affordable Yacht Rental | Miami Yacht Collective",
-    "meta_description": "Charter the Maxum 46-foot cruiser in Miami. Spacious open-deck layout perfect for groups of up to 10 guests. Starting at $899. Book your Miami boat charter today.",
-    "headings": {
-      "h1": [
-        "Maxum 46'"
-      ],
-      "h2": [],
-      "h3": []
-    },
-    "images": [
-      {
-        "src": "MiamiYachtCollective Logo.png",
-        "alt": "Miami Yacht Collective — Luxury Yacht Rental & Catering in Miami"
-      },
-      {
-        "src": "Boat Photos/maxum.avif",
-        "alt": "Maxum 46-foot boat charter Miami — sporty open cruiser for groups"
-      }
-    ],
-    "internal_links": [
-      "apple-touch-icon.png",
-      "blog.html",
-      "favicon-16x16.png",
-      "favicon-32x32.png",
-      "gallery.html",
-      "https://miamiyachtcollective.com/maxum.html",
       "index.html"
     ]
   },
