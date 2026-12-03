@@ -10,6 +10,7 @@ build_site.py; this script only removes their legacy source files once the new f
 """
 import html as H
 import json, re, subprocess, sys
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -20,11 +21,21 @@ import chrome
 FLEET_BY_NAME = {b["name"]: b for b in FLEET}
 
 WRITE = "--write" in sys.argv
-TODAY = "2026-10-28"  # sitemap lastmod of pages not listed in LASTMOD
-# sitemap lastmod of pages whose content changed after the migration
-LASTMOD = {k: "2026-12-01" for k in (
-    "miami-yacht-rental-prices", "about", "art-basel-yacht-charter-miami", "fiesta-en-yate-miami", "alquiler-de-yates-miami",
-    "yacht-rental-miami-beach", "bachelor-party-yacht-miami", "party-boat-rental-miami", "proposal-yacht-charter-miami")}
+
+
+def page_lastmod(old):
+    """Sitemap lastmod from the last commit that touched the page file.
+
+    A page with uncommitted edits uses today's date so the value matches the
+    commit that is about to land. Git history is the source, not a fixed stamp.
+    """
+    rel = PAGES[old]["file"]
+    status = subprocess.run(["git", "status", "--porcelain", "--", rel], cwd=REPO, capture_output=True, text=True)
+    if status.stdout.strip():
+        return date.today().isoformat()
+    log = subprocess.run(["git", "log", "-1", "--format=%cs", "--", rel], cwd=REPO, capture_output=True, text=True)
+    day = (log.stdout or "").strip()
+    return day or date.today().isoformat()
 
 # pages that build_site.py rebuilds entirely (legacy file is removed, not transformed)
 REBUILT = {"yacht", "booking", "404"} | {b["old"] for b in FLEET}
@@ -493,7 +504,7 @@ def write_sitemap():
             continue
         seen.add(old)
         u = ia.abs_url(old)
-        out.append(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{LASTMOD.get(old, TODAY)}</lastmod>")
+        out.append(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{page_lastmod(old)}</lastmod>")
         if u in alts:
             for code, uu in alts[u].items():
                 out.append(f'    <xhtml:link rel="alternate" hreflang="{code}" href="{uu}"/>')

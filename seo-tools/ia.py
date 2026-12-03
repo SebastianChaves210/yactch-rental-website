@@ -309,7 +309,7 @@ DESCRIPTIONS = {
     "new-years-eve-yacht-miami": 'Ring in the new year on a private yacht in Miami: your group only, captain and crew included, the same price as any night, from $1,000 for 4 hours.',
     "spring-break-yacht-miami": 'Private spring break yacht parties in Miami, including Miami Music Week and Ultra weekend, March 22 to 28, 2027. Your own boat with crew, from $1,000.',
     "miami-grand-prix-yacht-charter": 'Private yacht charters for Miami Grand Prix weekend in early May: your own yacht with captain and crew on Biscayne Bay, at regular prices from $1,000.',
-    "miami-yacht-rental-prices": 'Real 2026 Miami yacht rental prices: 8 private yachts from $1,000 to $5,000 for 4 hours, captain and crew always included. Compare every boat, get a quote.',
+    "miami-yacht-rental-prices": 'How much a Miami yacht rental costs in 2026: from $1,000 to $5,000 for 4 hours, captain and crew included. Compare every yacht and ask for a quote.',
     "boat-rental-miami": 'Rent a boat in Miami with a licensed captain and crew included: jet boats, sport boats and yachts from 25 to 85 feet, from $1,000 for 4 hours.',
     "boating-license-miami-boat-rental": 'Florida has no boating license, but anyone born in 1988 or later needs a Boating Safety Education ID Card to drive. With a captain, guests need nothing.',
     "what-to-bring-yacht-charter-miami": 'The packing list for a Miami yacht charter: what to wear, which sunscreen to use, what shoes work on deck and what to leave at the dock.',
