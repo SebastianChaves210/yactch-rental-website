@@ -128,6 +128,26 @@ body .myc-cta-buttons a {
   text-shadow: 0 2px 24px rgba(8, 21, 36, 0.45);
 }
 
+/* The hero headline is the mobile LCP element. Webflow's load animation
+   (action a-32) starts it at opacity 0 until webflow.js runs. Keep the
+   settled design painted on the first frame. */
+.home-hero-title,
+.home-hero-button {
+  opacity: 1 !important;
+  -webkit-transform: none !important;
+  transform: none !important;
+}
+
+.home-hero-title-block > h1.myc-h1-kicker {
+  color: var(--white);
+  margin: 0 0 0.9em;
+  text-shadow: 0 2px 24px rgba(8, 21, 36, 0.45);
+}
+
+.home-hero-title-block > .home-hero-title {
+  margin: 0;
+}
+
 .scroll-down-link {
   font-size: 0.75rem;
   letter-spacing: 0.22em;
