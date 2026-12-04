@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import ia
 from ia import PAGES, FLEET, SITE, REPO, rewrite_links, wa_for, og_card
 import chrome
+from occasions import SLUGS as OCCASION_SLUGS
 
 FLEET_BY_NAME = {b["name"]: b for b in FLEET}
 
@@ -38,7 +39,7 @@ def page_lastmod(old):
     return day or date.today().isoformat()
 
 # pages that build_site.py rebuilds entirely (legacy file is removed, not transformed)
-REBUILT = {"yacht", "booking", "404"} | {b["old"] for b in FLEET}
+REBUILT = {"yacht", "booking", "404"} | {b["old"] for b in FLEET} | set(OCCASION_SLUGS)
 # generated pages with no legacy source
 NEW = {k for k, p in PAGES.items() if p["new"]}
 # legacy files left untouched (template artifacts, redirected away)
@@ -272,7 +273,20 @@ def patch_contact(s):
     return s
 
 
-PATCHES = {"index": patch_index_headings, "services": patch_services, "guides": patch_guides_hub, "about": patch_about_headings, "contact": patch_contact}
+def patch_prices(s):
+    """Keep the /prices ItemList on the three published offers. The visible fleet table is separate."""
+    block = chrome.jsonld(ia.published_offer_itemlist())
+
+    def repl(m):
+        if '"@type": "ItemList"' in m.group(0) or '"@type":"ItemList"' in m.group(0):
+            return block
+        return m.group(0)
+
+    return re.sub(r'<script type="application/ld\+json">.*?</script>', repl, s, flags=re.S)
+
+
+PATCHES = {"index": patch_index_headings, "services": patch_services, "guides": patch_guides_hub, "about": patch_about_headings, "contact": patch_contact,
+           "miami-yacht-rental-prices": patch_prices}
 
 GUIDE_FOR = {"destinations": "miami-sandbar-guide", "events": "best-time-yacht-charter-miami", "celebrations": "what-to-bring-yacht-charter-miami",
              "romance": "best-time-yacht-charter-miami", "groups": "what-to-bring-yacht-charter-miami", "days": "boating-license-miami-boat-rental"}
@@ -326,6 +340,13 @@ def patch_landing(old, s):
 
 def patch_guide(old, s):
     """Every guide links to at least 2 yachts and 2 experiences with descriptive anchors."""
+    if old == "miami-sandbar-guide" and "/destinations/haulover-sandbar-boat-party-miami" not in s:
+        s = s.replace(
+            "<h2>Haulover Sandbar</h2>\n",
+            "<h2>Haulover Sandbar</h2>\n"
+            '<p>To book a boat for this spot, see the <a href="/destinations/haulover-sandbar-boat-party-miami">Haulover sandbar boat party</a>. The charter still boards at the Miami River dock, not at Haulover Park.</p>\n',
+            1,
+        )
     m = RELATED_RE.search(s)
     if not m:
         return s

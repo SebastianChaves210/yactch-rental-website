@@ -156,17 +156,32 @@ def yacht_page(b):
         "Children's life jackets on board",
         "Booking and service in English and Spanish",
     ]
+    if old in ia.PUBLISHED_OFFERS:
+        included.insert(1, "Fuel, taxes and fees")
     if old == "isabella":
         included.append("Ice on board")
     if old == "empire":
         included.insert(1, "Jacuzzi on board")
     inc_html = "\n".join(f"<li>{esc(i)}</li>" for i in included)
     extra_note = ""
+    confirm = " Confirm the all-in total for your date when you book."
+    fuel_todo = "<!-- TODO(owner): list what is not included (fuel, gratuity, dockage, water toys) once confirmed -->"
+    duration_html = f'''<option value="4 hours">4 hours — {price}</option>
+                    <option value="longer than 4 hours (please quote)">Longer charter — ask for a quote</option>'''
     if old == "azimut-lchaim":
         extra_note = " The inflatable slide and water toys shown in the gallery are available at an additional cost."
-
-    if old == "isabella":
-        extra_note = " Jet skis are $150 extra."
+    if old in ia.PUBLISHED_OFFERS:
+        extra_note = " A 2 hour or 3 hour trip is the same price. Jet skis are $150 extra on regular dates."
+        if old == "isabella":
+            extra_note += " Ice is on board and guests may bring alcohol."
+        confirm = ""
+        fuel_todo = ""
+        duration_html = (
+            f'<option value="4 hours" selected>4 hours, {price}</option>\n'
+            f'                    <option value="2 hours (same price as 4 hours)">2 hours, same price</option>\n'
+            f'                    <option value="3 hours (same price as 4 hours)">3 hours, same price</option>\n'
+            f'                    <option value="longer than 4 hours (please quote)">Longer charter, ask for a quote</option>'
+        )
 
     # --- specs
     specs = [("Length", f"{b['length']} ft"), ("Type", b["type"]), ("Guests", "Based on your needs"),
@@ -207,7 +222,7 @@ def yacht_page(b):
         "image": [SITE + "/" + g["src"] for g in gallery[:6]],
         "provider": {"@type": "LocalBusiness", "@id": SITE + "/#business"},
         "areaServed": [{"@type": "City", "name": "Miami"}, {"@type": "City", "name": "Miami Beach"}, {"@type": "Place", "name": "Biscayne Bay"}],
-        "availableChannel": {"@type": "ServiceChannel", "servicePhone": {"@type": "ContactPoint", "telephone": "+1-787-664-5040", "contactType": "reservations"}, "serviceUrl": abs_url(old)},
+        "availableChannel": {"@type": "ServiceChannel", "servicePhone": {"@type": "ContactPoint", "telephone": ia.PHONE_SCHEMA, "contactType": "reservations"}, "serviceUrl": abs_url(old)},
         "offers": {"@type": "Offer", "name": f"4-hour {name} charter", "price": str(b["price"]), "priceCurrency": "USD",
                    "priceSpecification": {"@type": "UnitPriceSpecification", "price": str(b["price"]), "priceCurrency": "USD", "unitText": "4 hours",
                                           "referenceQuantity": {"@type": "QuantitativeValue", "value": 4, "unitCode": "HUR"}},
@@ -257,8 +272,8 @@ def yacht_page(b):
             <ul class="myc-check">
 {inc_html}
             </ul>
-            <p class="myc-note">The rate is the same on every date of the year, including holidays and event weeks.{extra_note} Confirm the all-in total for your date when you book.</p>
-            <!-- TODO(owner): list what is not included (fuel, gratuity, dockage, water toys) once confirmed -->
+            <p class="myc-note">The rate is the same on every date of the year, including holidays and event weeks.{extra_note}{confirm}</p>
+            {fuel_todo}
           </section>
           <section id="specifications">
             <h2>Specifications</h2>
@@ -304,8 +319,7 @@ def yacht_page(b):
                 <div><label for="w-guests">Guests</label><input type="number" id="w-guests" name="guests" min="1" inputmode="numeric" placeholder="8" required></div>
                 <div><label for="w-duration">Duration</label>
                   <select id="w-duration" name="duration">
-                    <option value="4 hours">4 hours — {price}</option>
-                    <option value="longer than 4 hours (please quote)">Longer charter — ask for a quote</option>
+                    {duration_html}
                   </select>
                 </div>
               </div>
@@ -433,6 +447,7 @@ def fleet_hub():
 # =============================================================================== tiles for hubs
 TILE_IMG = {
     "sandbar-yacht-charter-miami": ("photos/yamaha-255xd-25/easyfowey-9-800.webp", "Boat anchored at a Miami sandbar on a private charter"),
+    "haulover-sandbar-boat-party-miami": ("photos/50-isabella/isabella50-07-800.webp", "View over the bow of the 50' Isabella toward downtown Miami"),
     "star-island-boat-tour-miami": ("photos/azimut-lchaim-65/4-800.webp", "Azimut L'chaim cruising past Fisher Island"),
     "yacht-rental-miami-beach": ("photos/azimut-lchaim-65/60_AZI_WEB-13-800.webp", "Bow sunpad of the Azimut L'chaim facing downtown Miami"),
     "south-beach-yacht-rental": ("photos/50-isabella/isabella50-01-800.webp", "Aerial view of the 50' Isabella with guests on the flybridge"),
@@ -457,12 +472,13 @@ def tile(slug, kicker, title, text):
 def destinations_hub():
     old = "destinations"
     title = "Yacht Charter Destinations in Miami | Miami Yacht Collective"
-    desc = "Sandbar days, Star Island, Miami Beach, South Beach and Brickell: where a private 4-hour yacht charter from the Miami River goes, crew included."
+    desc = "Haulover, Nixon's sandbar, Star Island, Miami Beach, South Beach and Brickell. Private charters leave the Miami River dock."
     check_lengths(title, desc)
     trail = section_crumb(old)
     tiles = "\n".join([
         tile("sandbar-yacht-charter-miami", "Swim stop", "Sandbar charters", "Anchor in waist-deep turquoise water at Nixon&rsquo;s Sandbar off Key Biscayne, or push on to the stilt houses of Stiltsville."),
-        tile("star-island-boat-tour-miami", "Sightseeing", "Star Island boat tours", "The celebrity homes of Star, Palm and Hibiscus Islands from your own yacht, not a tour boat with a microphone."),
+        tile("haulover-sandbar-boat-party-miami", "North bay", "Haulover sandbar", "A private boat day at the north end of the bay. You still board at the Miami River dock, not at Haulover Park."),
+        tile("star-island-boat-tour-miami", "Sightseeing", "Star Island boat tours", "The celebrity homes of Star, Palm and Hibiscus from your own yacht. A 2 hour or 3 hour loop is the same price as 4 hours."),
         tile("yacht-rental-miami-beach", "Staying in", "Miami Beach", "Fifteen minutes from the beach to the dock, then straight out past the Venetian Islands and the skyline."),
         tile("south-beach-yacht-rental", "Staying in", "South Beach", "Fisher Island and Government Cut sit right off the causeway. The islands are the first thing you see."),
         tile("yacht-rental-brickell", "Staying in", "Brickell &amp; Downtown", "Ten minutes from the towers to the river. The charter starts in the middle of the city and leaves it behind."),
@@ -472,6 +488,7 @@ def destinations_hub():
         ("Where can the yacht take us in four hours?", "Classic routes cover Biscayne Bay, the Star Island and Fisher Island mansions, swim stops at Nixon's Sandbar, day trips to Stiltsville and sunset skyline cruises. Your captain shapes the route around your group."),
         ("Can you take us to Stiltsville?", "Yes. Stiltsville sits on the flats at the edge of Biscayne Bay inside Biscayne National Park. Tell us when you book and we'll plan a charter long enough to include it."),
         ("Can you pick us up in Miami Beach or Brickell?", "Every charter boards at our Miami River dock, which is about 10 minutes from Brickell and 15 from Miami Beach. The location pages explain the easiest way to reach it from each neighborhood."),
+        ("Can you take us to Haulover Sandbar?", "Yes. Haulover is at the north end of Biscayne Bay, just inside Haulover Inlet beside Haulover Park. It is its own day from the Miami River dock, not a pickup at Haulover Park, and not a stop combined with Nixon's. The sand is at its best around low tide."),
     ]
     body = f'''
       {hero(old, "Where a Miami Yacht Charter Can Take You", "Every charter leaves one dock on the Miami River and reaches the whole bay in four hours: the celebrity islands, the sandbar, the skyline and the open water past Fisher Island. Pick the place and we&rsquo;ll match the boat.",
@@ -496,6 +513,7 @@ def destinations_hub():
             <li><span class="t">Far end</span><strong>Stiltsville</strong><p>Wooden houses standing on the flats at the edge of the bay inside Biscayne National Park, with the skyline on the horizon behind you.</p></li>
           </ol>
           <p>Comparing the swim spots? The <a href="/guides/miami-sandbar-guide">Miami sandbar guide</a> covers Nixon&rsquo;s, Haulover and Stiltsville side by side, and <a href="/guides/best-time-yacht-charter-miami">the best time to charter</a> covers seasons, sunset times and weekday versus weekend.</p>
+          <p>Haulover is the north-bay day, at the opposite end of the bay from Nixon&rsquo;s. The <a href="/destinations/haulover-sandbar-boat-party-miami">Haulover sandbar boat party</a> boards at the same Miami River dock. It is its own charter, not a stop on a south-bay trip.</p>
         </div>
       </section>
       <section class="myc-section">
@@ -848,3 +866,6 @@ if __name__ == "__main__":
         book_page()
     if want("404"):
         not_found_page()
+    if want("occasions"):
+        import occasions
+        occasions.build_all()

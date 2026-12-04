@@ -10,6 +10,7 @@ import json, re, sys, html as H
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from pages_spec import PAGES, BOATS, BOATS_ES, BOATS_PT, P, SITE
+from occasions import SLUGS as OCCASION_SLUGS
 
 REPO = Path(sys.argv[1])
 TEMPLATE = (Path(__file__).parent / "landing-legacy-template.html").read_text(encoding="utf-8")
@@ -213,8 +214,11 @@ def build(page):
 
 wa = {}
 for page in PAGES:
+    wa[page["slug"]] = page["wa"]
+    if page["slug"] in OCCASION_SLUGS:
+        print("skip", page["slug"], "(built by seo-tools/occasions.py)")
+        continue
     out = REPO / (page["slug"] + ".html")
     out.write_text(build(page), encoding="utf-8")
-    wa[page["slug"]] = page["wa"]
     print("wrote", out.name, len(out.read_text(encoding="utf-8")))
 (Path(__file__).parent / "wa_new_pages.json").write_text(json.dumps(wa, ensure_ascii=False, indent=1))
