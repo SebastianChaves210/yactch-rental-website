@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Content spec for the Oct 2026 tourist landing pages. Facts: owner-confirmed only."""
+"""Content spec for the Oct 2026 tourist landing pages. Facts: owner-confirmed only.
+
+The occasion slugs in seo-tools/occasions.py are rebuilt by build_site.py.
+generate_pages.py skips them so this spec cannot put the old copy back.
+"""
 
 SITE = "https://miamiyachtcollective.com/"
 

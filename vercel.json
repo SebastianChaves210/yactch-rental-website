@@ -598,6 +598,16 @@
       "statusCode": 301
     },
     {
+      "source": "/haulover-sandbar-boat-party-miami.html",
+      "destination": "/destinations/haulover-sandbar-boat-party-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/haulover-sandbar-boat-party-miami",
+      "destination": "/destinations/haulover-sandbar-boat-party-miami",
+      "statusCode": 301
+    },
+    {
       "source": "/star-island-boat-tour-miami.html",
       "destination": "/destinations/star-island-boat-tour-miami",
       "statusCode": 301
@@ -978,6 +988,11 @@
       "statusCode": 301
     },
     {
+      "source": "/destinations/haulover-sandbar-boat-party-miami.html",
+      "destination": "/destinations/haulover-sandbar-boat-party-miami",
+      "statusCode": 301
+    },
+    {
       "source": "/destinations/star-island-boat-tour-miami.html",
       "destination": "/destinations/star-island-boat-tour-miami",
       "statusCode": 301
@@ -1236,6 +1251,10 @@
     {
       "source": "/destinations/sandbar-yacht-charter-miami",
       "destination": "/destinations/sandbar-yacht-charter-miami.html"
+    },
+    {
+      "source": "/destinations/haulover-sandbar-boat-party-miami",
+      "destination": "/destinations/haulover-sandbar-boat-party-miami.html"
     },
     {
       "source": "/destinations/star-island-boat-tour-miami",

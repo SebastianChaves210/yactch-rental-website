@@ -51,10 +51,10 @@ The site itself is in good shape. What holds traffic back now is that the domain
 - [ ] **Send real specs for each boat**: make, model, year, cabins, bathrooms and anything notable on board. Boat pages describe only what the photos show until then.
 - [ ] **Create TripAdvisor, Yelp, Bing Places and Apple Business Connect listings** with the exact same name, address and phone: Miami Yacht Collective / 668 NW N River Dr / (787) 664-5040.
 - [ ] **Get a few local links.** Miami event planners, wedding and bachelorette blogs, hotel concierge pages and the marina. Five to ten would be a large change for a domain this new.
-- [ ] **Confirm what is included**: BYOB, fuel, ice, speakers, towels, catering, gratuity, cancellation and late-arrival policy. The site avoids all of these because they were never confirmed. Adding them to the pages and FAQs is a quick follow-up.
-- [ ] **Do you run charters to Haulover Sandbar?** If yes, a Haulover page is worth building. Today the sandbar guide only describes it.
+- [ ] **Confirm what is included on the other five yachts**: speakers, towels, catering, gratuity, cancellation and late-arrival policy. Confirmed 2026-12-03 for the 50' Isabella, the 75' Aicon and the 85' Empire II only: fuel, taxes and fees are in the rate, and a 2 hour or 3 hour trip is the same price. Ice and guests bringing alcohol are still confirmed only on the 50' Isabella.
+- [x] **Haulover Sandbar page.** Live at `/destinations/haulover-sandbar-boat-party-miami`. Boarding stays the Miami River dock. Do not add a Haulover pickup.
 - [ ] **Replace the party photos with your own.** The images in `photos/party/` came from Pinterest and Instagram.
-- [ ] **Set up a business-domain email** such as book@miamiyachtcollective.com. The site and AI assistants currently cite sebastian@mcaiconsulting.com.
+- [ ] **Set up a business-domain email.** `seo-tools/ia.py` holds `EMAIL_BRANDED` and does not publish it. The site still cites sebastian@mcaiconsulting.com until that inbox is confirmed.
 
 ## In 3 to 4 weeks
 

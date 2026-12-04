@@ -6,7 +6,7 @@ Every function returns an HTML string with final (clean) URLs and root-absolute 
 """
 import html as H
 import json
-from ia import (FLEET, PAGES, EXPERIENCES, DESTINATIONS, EVENTS, GUIDES, SITE, TEL, PHONE_DISPLAY, EMAIL,
+from ia import (FLEET, PAGES, EXPERIENCES, DESTINATIONS, EVENTS, GUIDES, SITE, TEL, PHONE_DISPLAY, PHONE_SCHEMA, EMAIL,
                 ADDRESS_LINE, ADDRESS_CITY, MAPS_URL, INSTAGRAM, LOGO, YEAR, wa_for, wa_url, url_of, lang_target,
                 price_str, section_crumb)
 
@@ -54,20 +54,20 @@ T = {
 EXP_LABELS = {
     "en": {"birthday-yacht-party-miami": "Birthday", "bachelorette-yacht-party-miami": "Bachelorette", "bachelor-party-yacht-miami": "Bachelor",
            "proposal-yacht-charter-miami": "Proposal", "corporate-yacht-charter-miami": "Corporate", "wedding-yacht-charter-miami": "Wedding",
-           "private-sunset-cruise-miami": "Sunset Cruise", "yacht-party-miami": "Yacht Party"},
+           "private-sunset-cruise-miami": "Sunset Cruise", "yacht-party-miami": "Yacht Party", "party-boat-rental-miami": "Party Boat"},
     "es": {"birthday-yacht-party-miami": "Cumpleaños", "bachelorette-yacht-party-miami": "Despedida de soltera", "bachelor-party-yacht-miami": "Despedida de soltero",
            "proposal-yacht-charter-miami": "Pedida de mano", "corporate-yacht-charter-miami": "Empresas", "wedding-yacht-charter-miami": "Bodas",
-           "private-sunset-cruise-miami": "Paseo al atardecer", "yacht-party-miami": "Fiesta en yate"},
+           "private-sunset-cruise-miami": "Paseo al atardecer", "yacht-party-miami": "Fiesta en yate", "party-boat-rental-miami": "Barco de fiesta"},
     "pt-BR": {"birthday-yacht-party-miami": "Aniversário", "bachelorette-yacht-party-miami": "Despedida de solteira", "bachelor-party-yacht-miami": "Despedida de solteiro",
            "proposal-yacht-charter-miami": "Pedido de casamento", "corporate-yacht-charter-miami": "Corporativo", "wedding-yacht-charter-miami": "Casamento",
-           "private-sunset-cruise-miami": "Pôr do sol", "yacht-party-miami": "Festa em iate"},
+           "private-sunset-cruise-miami": "Pôr do sol", "yacht-party-miami": "Festa em iate", "party-boat-rental-miami": "Barco de festa"},
 }
 DEST_LABELS = {
-    "en": {"sandbar-yacht-charter-miami": "Sandbar", "star-island-boat-tour-miami": "Star Island", "yacht-rental-miami-beach": "Miami Beach",
+    "en": {"sandbar-yacht-charter-miami": "Sandbar", "haulover-sandbar-boat-party-miami": "Haulover", "star-island-boat-tour-miami": "Star Island", "yacht-rental-miami-beach": "Miami Beach",
            "south-beach-yacht-rental": "South Beach", "yacht-rental-brickell": "Brickell"},
-    "es": {"sandbar-yacht-charter-miami": "Sandbar", "star-island-boat-tour-miami": "Star Island", "yacht-rental-miami-beach": "Miami Beach",
+    "es": {"sandbar-yacht-charter-miami": "Sandbar", "haulover-sandbar-boat-party-miami": "Haulover", "star-island-boat-tour-miami": "Star Island", "yacht-rental-miami-beach": "Miami Beach",
            "south-beach-yacht-rental": "South Beach", "yacht-rental-brickell": "Brickell"},
-    "pt-BR": {"sandbar-yacht-charter-miami": "Sandbar", "star-island-boat-tour-miami": "Star Island", "yacht-rental-miami-beach": "Miami Beach",
+    "pt-BR": {"sandbar-yacht-charter-miami": "Sandbar", "haulover-sandbar-boat-party-miami": "Haulover", "star-island-boat-tour-miami": "Star Island", "yacht-rental-miami-beach": "Miami Beach",
            "south-beach-yacht-rental": "South Beach", "yacht-rental-brickell": "Brickell"},
 }
 # the Spanish page yacht-party-miami has a true translation; everything else in ES/PT menus links to the English page
@@ -284,7 +284,7 @@ def footer(old, lang="en"):
             <a href="{TEL}">{PHONE_DISPLAY}</a>
             <a href="{wa}" target="_blank" rel="noopener">WhatsApp</a>
             <a href="mailto:{EMAIL}">{EMAIL}</a>
-            <!-- TODO(owner): a branded @miamiyachtcollective.com address is recommended over the current one -->
+            <!-- TODO(owner): do not replace this mailto until the branded mailbox constant in seo-tools/ia.py is confirmed live -->
             <a href="{MAPS_URL}" target="_blank" rel="noopener" class="myc-footer-reviews">{ICON_STAR}{t["reviews"]}</a>
           </address>
         </div>
@@ -444,12 +444,12 @@ def org_jsonld(include_business=True, website=False):
     """Site-wide Organization (+ LocalBusiness unless the page already defines it, + WebSite on the home page)."""
     graph = [
             {"@type": "Organization", "@id": SITE + "/#organization", "name": "Miami Yacht Collective", "url": SITE + "/",
-             "logo": SITE + "/images/main-boat-logo-transparent.png", "telephone": "+1-787-664-5040", "email": EMAIL,
+             "logo": SITE + "/images/main-boat-logo-transparent.png", "telephone": PHONE_SCHEMA, "email": EMAIL,
              "sameAs": [INSTAGRAM, MAPS_URL],
-             "contactPoint": {"@type": "ContactPoint", "telephone": "+1-787-664-5040", "contactType": "reservations",
+             "contactPoint": {"@type": "ContactPoint", "telephone": PHONE_SCHEMA, "contactType": "reservations",
                               "availableLanguage": ["English", "Spanish"], "areaServed": "US"}},
             {"@type": "LocalBusiness", "@id": SITE + "/#business", "name": "Miami Yacht Collective", "url": SITE + "/",
-             "image": SITE + "/images/main-boat-logo-transparent.png", "telephone": "+1-787-664-5040", "email": EMAIL,
+             "image": SITE + "/images/main-boat-logo-transparent.png", "telephone": PHONE_SCHEMA, "email": EMAIL,
              "priceRange": "$1,000 - $5,000", "parentOrganization": {"@id": SITE + "/#organization"},
              "address": {"@type": "PostalAddress", "streetAddress": ADDRESS_LINE, "addressLocality": "Miami", "addressRegion": "FL",
                          "postalCode": "33136", "addressCountry": "US"},

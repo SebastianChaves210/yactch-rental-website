@@ -4,6 +4,12 @@ Running log so future sessions build on this instead of repeating it. One lesson
 
 ---
 
+## 2026-12-04 (occasion pages, three offers)
+
+Owner approval from Dec 3: the occasion pages publish only the 50' Isabella at $1,500, the 75' Aicon at $3,500 and the 85' Empire II at $5,000. On those three, the 4 hour rate includes captain, crew, fuel, taxes and fees, and a 2 hour or 3 hour trip is the same price. Jet skis are $150 extra on regular dates. Ice and guests bringing alcohol stay confirmed only on the 50' Isabella. Copy lives in `seo-tools/occasions.py` (called from `build_site.py`). `generate_pages.py` skips those slugs. The `/prices` ItemList is rewritten to the same three offers by `patch_prices` in `ia_migrate.py`; the visible table still lists the other five yachts. `EMAIL_BRANDED` in `seo-tools/ia.py` is the intended mailbox and must not be rendered. The live email stays `sebastian@mcaiconsulting.com`.
+
+---
+
 ## 2026-11-04 session (Claude, content/perf review pass — branch `ia-overhaul-2026-10`, not committed)
 
 ### Summary
@@ -113,7 +119,7 @@ Domain registered 2026-03-04. Vercel Web Analytics showed 53 to 177 unique visit
 - **Titles are now short on purpose.** This reverses the July note that 77 to 91 character titles were deliberate. Keep them at 60 or fewer.
 - **Superseded:** the July note "any new content must say max 13 guests" is void. Numeric guest counts are forbidden (see CLAUDE.md).
 - **`boat-rental-miami.html` exists despite the July finding that the head term is marketplace-walled.** It was built at the owner's request to cover the long tail ("with captain", small-boat prices). Do not expect it to rank for the head term.
-- **No Haulover sales page.** The owner has not confirmed charters go there. The sandbar guide describes Haulover without offering it.
+- **Haulover has a page (2026-12-04).** `/destinations/haulover-sandbar-boat-party-miami` offers the north-bay day. Boarding is still 668 NW N River Dr. Do not claim a pickup at Haulover Park, and do not combine it with Nixon's on one charter. The sandbar guide still describes the geography.
 - **Location pages are not pickup pages.** Miami Beach and Brickell pages describe travel to the Miami River dock only.
 - **`party-boat-rental-miami.html` overlaps `yacht-party-miami.html`.** It is aimed at smaller boats and the "private, not ticketed" angle, and the two link to each other. Watch Search Console for the two competing on the same queries.
 - **Acgua Alberti's page shows Deep Blue's photos.** Its gallery srcs are `photos/deep-blue-90/*`; only `photos/legacy/acgua-alberti.avif` is its own. No "On board" section was written for it.
