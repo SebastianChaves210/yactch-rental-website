@@ -717,7 +717,7 @@ def legal_page(old, title, h1, desc, sections):
           <p><em>Last updated: 2026-10-28 (draft)</em></p>
 {sec}
           <h2>Contact</h2>
-          <p>Questions about this policy: call or WhatsApp <a href="{TEL}">{PHONE_DISPLAY}</a> or email <a href="mailto:{ia.EMAIL}">{ia.EMAIL}</a>. <!-- TODO(owner): replace with a branded @miamiyachtcollective.com address --></p>
+          <p>Questions about this policy: call or WhatsApp <a href="{TEL}">{PHONE_DISPLAY}</a> or email <a href="mailto:{ia.EMAIL}">{ia.EMAIL}</a>.</p>
         </div>
       </section>
 '''

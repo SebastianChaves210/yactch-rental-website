@@ -24,12 +24,9 @@ PHONE_DISPLAY = "(787) 664-5040"
 TEL = "tel:+17876645040"
 WA_NUMBER = "17876645040"
 PHONE_SCHEMA = "+1-787-664-5040"  # the only published number, E.164, used in Organization and LocalBusiness
-# Published on the site, in schema, in llms.txt and in the legal drafts. Do not swap this
-# for EMAIL_BRANDED until the owner confirms that mailbox is live.
-EMAIL = "sebastian@mcaiconsulting.com"
-# TODO(owner): intended branded mailbox. Do not publish this address. Do not render it
-# in HTML, schema, llms.txt, or the footer. The published contact stays EMAIL.
+# Public contact address. Published in the footer, schema, llms.txt and the legal drafts.
 EMAIL_BRANDED = "info@miamiyachtcollective.com"
+EMAIL = EMAIL_BRANDED
 ADDRESS_LINE = "668 NW N River Dr"
 ADDRESS_CITY = "Miami, FL 33136"
 MAPS_URL = "https://maps.app.goo.gl/7bYMugMBFHaZruoW8"

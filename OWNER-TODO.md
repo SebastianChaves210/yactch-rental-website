@@ -8,7 +8,7 @@ The site was restructured on branch `ia-overhaul-2026-10` (not pushed, not live)
 - [ ] **Is the 55' Azimut still in the fleet?** The page is live at `/yachts/55-azimut` with one photo. Say the word and it comes out of the fleet, the menus, the schema and the sitemap in one run.
 - [ ] **Approve the three legal drafts** at `/privacy-policy`, `/terms` and `/cancellation-policy`. They are marked "DRAFT – owner to review", are `noindex`, and are not in the sitemap. The bracketed items need your real terms: deposit amount and when the balance is due, accepted payment methods, the cancellation tiers (days and percentages), the weather/rescheduling rule, late-arrival grace period, alcohol policy and minimum age, data retention period, and any other tracking tools you use. Once approved I remove `noindex` and add them to the sitemap.
 - [ ] **Which add-ons do you actually offer?** `/add-ons` lists only what is confirmed (jet skis at $150 extra, Jacuzzi on the 85' Empire II, L'chaim slide and water toys at extra cost). Candidates to confirm with prices: catering, decorations, photographer, DJ or sound, extra hours, towels and ice. Sub-pages are created only for confirmed services; the page is `noindex` until then.
-- [ ] **Branded email address.** The footer, the schema, the legal drafts and `llms.txt` still cite `sebastian@mcaiconsulting.com`. A `@miamiyachtcollective.com` address (for example `book@`) is recommended; give me the address and it changes everywhere in one run.
+- [x] **Branded email address.** The footer, the schema, the legal drafts and `llms.txt` use `info@miamiyachtcollective.com` (`EMAIL_BRANDED` in `seo-tools/ia.py`).
 - [ ] **Reviews.** No reviews page or ratings were created because there is no verified source. Send real guest reviews or your Google Business Profile URL and `/reviews`, a reviews block on the homepage and yacht pages, and the footer link go in. The four homepage testimonials (Ariana Del Toro, Jake Holloway, Sofia Castaneda, Ethan Calloway) predate this work: confirm they are real guests or they should come down.
 
 ### Facts missing from the yacht pages (every yacht shows "ask us" until supplied)
@@ -54,7 +54,7 @@ The site itself is in good shape. What holds traffic back now is that the domain
 - [ ] **Confirm what is included on the other five yachts**: speakers, towels, catering, gratuity, cancellation and late-arrival policy. Confirmed 2026-12-03 for the 50' Isabella, the 75' Aicon and the 85' Empire II only: fuel, taxes and fees are in the rate, and a 2 hour or 3 hour trip is the same price. Ice and guests bringing alcohol are still confirmed only on the 50' Isabella.
 - [x] **Haulover Sandbar page.** Live at `/destinations/haulover-sandbar-boat-party-miami`. Boarding stays the Miami River dock. Do not add a Haulover pickup.
 - [ ] **Replace the party photos with your own.** The images in `photos/party/` came from Pinterest and Instagram.
-- [ ] **Set up a business-domain email.** `seo-tools/ia.py` holds `EMAIL_BRANDED` and does not publish it. The site still cites sebastian@mcaiconsulting.com until that inbox is confirmed.
+- [x] **Business-domain email.** The site publishes `info@miamiyachtcollective.com`.
 
 ## In 3 to 4 weeks
 

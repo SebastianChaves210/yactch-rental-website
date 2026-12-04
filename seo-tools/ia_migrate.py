@@ -60,6 +60,15 @@ REVIEWS_RE = re.compile(r'[ \t]*<section class="myc-reviews".*?</section>\n', re
 LEAD_RE = re.compile(r'[ \t]*<section class="myc-section myc-section-ivory myc-lead-section".*?</section>\n', re.S)
 
 
+def apply_public_email(s):
+    """Keep published mailto links and schema email fields on ia.EMAIL."""
+    email = ia.EMAIL
+    s = re.sub(r'("email"\s*:\s*")[^"]*(")', lambda m: m.group(1) + email + m.group(2), s)
+    s = re.sub(r'mailto:[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+', 'mailto:' + email, s)
+    s = re.sub(r'>[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+<', '>' + email + '<', s)
+    return s
+
+
 def refresh_cards(s, lang):
     """Re-render every fleet-card block from chrome.card() so label/price/photo edits propagate to migrated pages."""
     def rerender(m):
@@ -166,6 +175,7 @@ def transform(old, s):
     s = refresh_cards(s, lang)
     # jQuery / webflow.js are only needed after parse: defer them (they keep their relative order)
     s = WEBFLOW_SYNC_RE.sub(r'<script defer src="\1"', s)
+    s = apply_public_email(s)
     return s
 
 
@@ -540,6 +550,7 @@ def write_sitemap():
 def write_llms():
     s = (REPO / "llms.txt").read_text(encoding="utf-8")
     s = rewrite_links(s)
+    s = re.sub(r"(?m)^- Email:.*$", f"- Email: {ia.EMAIL}", s)
     s = s.replace("- Fleet listing: https://miamiyachtcollective.com/yachts",
                   "- Fleet listing (filter by size and budget): https://miamiyachtcollective.com/yachts")
     if "/destinations" not in s:

@@ -284,7 +284,6 @@ def footer(old, lang="en"):
             <a href="{TEL}">{PHONE_DISPLAY}</a>
             <a href="{wa}" target="_blank" rel="noopener">WhatsApp</a>
             <a href="mailto:{EMAIL}">{EMAIL}</a>
-            <!-- TODO(owner): do not replace this mailto until the branded mailbox constant in seo-tools/ia.py is confirmed live -->
             <a href="{MAPS_URL}" target="_blank" rel="noopener" class="myc-footer-reviews">{ICON_STAR}{t["reviews"]}</a>
           </address>
         </div>
