@@ -350,11 +350,11 @@ DESCRIPTIONS = {
     "yacht-rental-miami-beach": 'Staying in Miami Beach? Private yacht charters board 15 minutes away on the Miami River and cruise Star Island, Fisher Island and the skyline. From $1,000.',
     "south-beach-yacht-rental": 'Staying in South Beach? Private yacht rentals board 15 minutes away on the Miami River and cruise Star Island, Fisher Island and the skyline. From $1,000.',
     "yacht-rental-brickell": 'Private yacht charters 10 minutes from Brickell: board on the Miami River and cruise past the skyline into Biscayne Bay, crew included. From $1,000.',
-    "art-basel-yacht-charter-miami": 'A private yacht for Art Basel week, Dec 4–6, 2026, at the same price as any other week: from $1,000 for 4 hours with captain and crew. Call or WhatsApp 24/7.',
-    "new-years-eve-yacht-miami": 'Ring in the new year on a private yacht in Miami: your group only, captain and crew included, the same price as any night, from $1,000 for 4 hours.',
+    "art-basel-yacht-charter-miami": 'A private yacht for Art Basel week, Dec 4 to 6, 2026, at our regular prices: from $1,000 for 4 hours with captain and crew. Call or WhatsApp 24/7.',
+    "new-years-eve-yacht-miami": 'Ring in the new year on a private yacht in Miami, your group only, captain and crew included. New Year\'s prices: 75\' Aicon $8,000, 85\' Empire II $12,000.',
     "spring-break-yacht-miami": 'Private spring break yacht parties in Miami, including Miami Music Week and Ultra weekend, March 22 to 28, 2027. Your own boat with crew, from $1,000.',
     "miami-grand-prix-yacht-charter": 'Private yacht charters for Miami Grand Prix weekend in early May: your own yacht with captain and crew on Biscayne Bay, at regular prices from $1,000.',
-    "miami-yacht-rental-prices": 'How much a Miami yacht rental costs in 2026: from $1,000 to $5,000 for 4 hours, captain and crew included. Compare every yacht and ask for a quote.',
+    "miami-yacht-rental-prices": 'How much does it cost to rent a yacht in Miami? $1,500 to $5,000 for 4 hours with captain, crew, fuel, taxes and fees included. See every price.',
     "boat-rental-miami": 'Rent a boat in Miami with a licensed captain and crew included: jet boats, sport boats and yachts from 25 to 85 feet, from $1,000 for 4 hours.',
     "boating-license-miami-boat-rental": 'Florida has no boating license, but anyone born in 1988 or later needs a Boating Safety Education ID Card to drive. With a captain, guests need nothing.',
     "what-to-bring-yacht-charter-miami": 'The packing list for a Miami yacht charter: what to wear, which sunscreen to use, what shoes work on deck and what to leave at the dock.',
@@ -364,7 +364,7 @@ DESCRIPTIONS = {
     "fiesta-en-yate-miami": 'Fiesta en yate privado en Miami: cumpleaños, despedidas, quinceañeras y celebraciones. El yate completo para su grupo, capitán incluido, desde $1,000.',
     "aluguel-de-iate-em-miami": 'Aluguel de iate e lancha em Miami com capitão e tripulação inclusos. 8 embarcações de 25 a 85 pés, passeios privativos de 4 horas, a partir de $1,000.',
 }
-OWNER_LENGTH = {"art-basel-yacht-charter-miami"}  # 157 characters, text supplied by the owner (2026-12-01)
+OWNER_LENGTH = set()  # no page may exceed 155 characters; the Art Basel text was shortened on 2026-12-03
 for _k, _v in DESCRIPTIONS.items():
     assert len(_v) <= 155 or _k in OWNER_LENGTH, (_k, len(_v))
 

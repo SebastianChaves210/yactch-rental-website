@@ -62,7 +62,7 @@ PAGES = {
     "404": ("hero", "Miami Yacht Collective", "Private yacht rentals in Miami", "From $1,000 / 4 hours  ·  " + STD),
     # ---- 2026-10-28 information architecture: hubs, FAQ, add-ons, legal drafts ----
     "destinations": ("lchaim-fisher", "Destinations", "Where a Miami yacht charter goes", "Sandbar  ·  Star Island  ·  Miami Beach  ·  Brickell"),
-    "events": ("empire-deck", "Miami event weeks", "Same prices every week of the year", "Art Basel  ·  New Year’s Eve  ·  Spring break  ·  Grand Prix"),
+    "events": ("empire-deck", "Miami event weeks", "One clear price for every event week", "Art Basel  ·  New Year’s Eve  ·  Spring break  ·  Grand Prix"),
     "faq": ("lchaim-bow", "FAQ", "Miami yacht charter questions, answered", "From $1,000 / 4 hours  ·  " + STD),
     "add-ons": ("50-isabella", "Add-ons", "Extras for your charter", "Jet ski  ·  Jacuzzi  ·  Water toys  ·  " + STD),
     "privacy-policy": ("hero", "Miami Yacht Collective", "Privacy Policy", STD),

@@ -165,6 +165,12 @@ def yacht_page(b):
     inc_html = "\n".join(f"<li>{esc(i)}</li>" for i in included)
     extra_note = ""
     confirm = " Confirm the all-in total for your date when you book."
+    if old == "aicon":
+        holiday = " New Year's Eve and New Year's Day are $8,000, with jet skis included."
+    elif old == "empire":
+        holiday = " New Year's Eve and New Year's Day are $12,000, with jet skis included."
+    else:
+        holiday = " New Year's Eve and New Year's Day are priced separately, so ask for the holiday rate."
     fuel_todo = "<!-- TODO(owner): list what is not included (fuel, gratuity, dockage, water toys) once confirmed -->"
     duration_html = f'''<option value="4 hours">4 hours — {price}</option>
                     <option value="longer than 4 hours (please quote)">Longer charter — ask for a quote</option>'''
@@ -272,7 +278,7 @@ def yacht_page(b):
             <ul class="myc-check">
 {inc_html}
             </ul>
-            <p class="myc-note">The rate is the same on every date of the year, including holidays and event weeks.{extra_note}{confirm}</p>
+            <p class="myc-note">The rate is the same on every regular date of the year, including event weeks.{holiday}{extra_note}{confirm}</p>
             {fuel_todo}
           </section>
           <section id="specifications">
@@ -538,23 +544,23 @@ def destinations_hub():
 def events_hub():
     old = "events"
     title = "Miami Event Week Yacht Charters | Miami Yacht Collective"
-    desc = "Art Basel, New Year's Eve, spring break and Grand Prix weekend: private yacht charters in Miami at the same prices as any other week, crew included."
+    desc = "Art Basel, spring break and Grand Prix weekend at regular prices. New Year's Eve is priced separately: 75' Aicon $8,000, 85' Empire II $12,000."
     check_lengths(title, desc)
     trail = section_crumb(old)
     tiles = "\n".join([
-        tile("art-basel-yacht-charter-miami", "December 4&ndash;6, 2026", "Art Basel week", "Client hospitality and sunset escapes fifteen minutes from the Convention Center, on your own yacht."),
-        tile("new-years-eve-yacht-miami", "December 31", "New Year&rsquo;s Eve", "Your own yacht instead of a ticketed party boat. No holiday surcharge."),
+        tile("art-basel-yacht-charter-miami", "December 4 to 6, 2026", "Art Basel week", "Client hospitality and sunset escapes fifteen minutes from the Convention Center, on your own yacht."),
+        tile("new-years-eve-yacht-miami", "December 31", "New Year&rsquo;s Eve", "Your own yacht instead of a ticketed party boat. New Year's prices start at $8,000."),
         tile("spring-break-yacht-miami", "March 2027", "Spring break &amp; Music Week", "Miami Music Week and Ultra weekend with your group&rsquo;s own boat and a sandbar stop."),
         tile("miami-grand-prix-yacht-charter", "Early May", "Grand Prix weekend", "A private 4-hour charter between the sessions, at regular prices."),
     ])
     faq = [
-        ("Do prices go up during event weeks?", "No. Our prices are the same every week of the year, including Art Basel, New Year's Eve, spring break, Miami Music Week, Ultra and Grand Prix weekend: from $1,000 for 4 hours with captain and crew included."),
+        ("Do prices go up during event weeks?", "Not for Art Basel, spring break, Miami Music Week, Ultra or Grand Prix weekend. Those weeks use our regular prices, from $1,000 for 4 hours with captain and crew included. New Year's Eve and New Year's Day are priced separately: $8,000 for the 75' Aicon and $12,000 for the 85' Empire II, with jet skis included."),
         ("How long is an event-week charter?", "Every charter is 4 hours. You choose whether that window is an afternoon on the bay, a sunset run or a night cruise."),
         ("When should we book for a big week?", "Early. The big weekends are the first dates of the year to fill, and the larger yachts go first. Call or WhatsApp as soon as you have the date and we'll hold the boat."),
     ]
     body = f'''
-      {hero(old, "Yacht Charters for Miami&rsquo;s Big Weeks", "The weeks the whole world comes to Miami are the best weeks to be on the water, away from the crowds and the lines. We run the same prices every week of the year. Each page has the dates and how a 4-hour charter fits around them.",
-            [("Prices", "Same every week"), ("From", "$1,000 / 4 hrs"), ("Charter", "4 hours, private"), ("Booking", "Call or WhatsApp, 24/7")], "Hold a date")}
+      {hero(old, "Yacht Charters for Miami&rsquo;s Big Weeks", "The weeks the whole world comes to Miami are the best weeks to be on the water, away from the crowds and the lines. Art Basel, spring break and Grand Prix weekend use our regular prices. New Year's Eve and New Year's Day are priced separately. Each page has the dates and how a 4-hour charter fits around them.",
+            [("Prices", "Regular, except New Year's"), ("From", "$1,000 / 4 hrs"), ("Charter", "4 hours, private"), ("Booking", "Call or WhatsApp, 24/7")], "Hold a date")}
       <section class="myc-section myc-on-light">
         <div class="myc-wrap">
           <div class="myc-section-head"><h2>Event weeks</h2><p>Dates need a yearly refresh; the current ones are on each page.</p></div>
@@ -594,7 +600,7 @@ def faq_page():
             ("What's included in the price?", "Every charter includes the yacht, a licensed USCG captain and professional crew. You never drive the boat yourself, and nobody in your group needs a boating license."),
             ("Why do prices differ so much between yachts?", "Size and vessel class drive the rate. A higher price buys more deck space, more luxury and features like the Empire II's jacuzzi, not more people."),
             ("Are there hidden fees or platform markups?", "You book direct with us by phone or WhatsApp — no marketplace platform fees and no broker markup. Confirm the all-in total for your date when you book."),
-            ("Do prices go up on holidays or event weeks?", "No. Our prices are the same on every date of the year, including New Year's Eve, Art Basel, spring break, Miami Music Week, Ultra and Grand Prix weekend."),
+            ("Do prices go up on holidays or event weeks?", "Not for event weeks. Our prices are the same on regular dates, including Art Basel, spring break, Miami Music Week, Ultra and Grand Prix weekend. New Year's Eve and New Year's Day are priced separately: $8,000 for the 75' Aicon and $12,000 for the 85' Empire II, with jet skis included. Ask for a quote on the 50' Isabella."),
             ("Can I book 6 or 8 hours?", "Every listed price is for a 4-hour charter. Longer days are quoted on request — tell us what you have in mind when you call or message. <!-- TODO(owner): publish 6h/8h rates when confirmed -->"),
         ]),
         ("booking", "Booking", [
@@ -672,7 +678,7 @@ def addons_page():
             <li>4 hours on the water from the Miami River dock</li>
             <li>Children&rsquo;s life jackets on board</li>
             <li>Service in English and Spanish</li>
-            <li>The same price on every date of the year</li>
+            <li>The same price on every regular date of the year</li>
           </ul>
           <h2>Built into specific yachts</h2>
           <ul>

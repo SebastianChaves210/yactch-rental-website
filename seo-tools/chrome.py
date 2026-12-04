@@ -486,7 +486,10 @@ def breadcrumb_html(trail, lang="en"):
 def card(b, lang="en", heading="h3", show_blurb=True):
     t = T[lang]
     src, w, h = b["card"]
-    meta = f'{b["length"]} ft &middot; {b["type"]}' + (f' &middot; {b["feature"]}' if b.get("feature") else "")
+    feature = (b.get("feature") or "").strip()
+    meta = f'{b["length"]} ft &middot; {b["type"]}'
+    if feature and feature.lower() != (b.get("type") or "").strip().lower():
+        meta += f' &middot; {feature}'
     name = NAMES.get(lang, {}).get(b["old"], b["name"])
     blurb = f'<p class="myc-card-blurb">{esc(b["blurb"])}</p>' if show_blurb and lang == "en" else ""
     return f'''<article class="myc-card" data-yacht="{esc(b["name"])}" data-length="{b["length"]}" data-price="{b["price"]}" data-feature="{esc((b.get("feature") or "").lower())}">
