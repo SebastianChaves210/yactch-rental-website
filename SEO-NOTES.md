@@ -6,7 +6,7 @@ Running log so future sessions build on this instead of repeating it. One lesson
 
 ## 2026-12-04 (occasion pages, three offers)
 
-Owner approval from Dec 3: the occasion pages publish only the 50' Isabella at $1,500, the 75' Aicon at $3,500 and the 85' Empire II at $5,000. On those three, the 4 hour rate includes captain, crew, fuel, taxes and fees, and a 2 hour or 3 hour trip is the same price. Jet skis are $150 extra on regular dates. Ice and guests bringing alcohol stay confirmed only on the 50' Isabella. Copy lives in `seo-tools/occasions.py` (called from `build_site.py`). `generate_pages.py` skips those slugs. The `/prices` ItemList is rewritten to the same three offers by `patch_prices` in `ia_migrate.py`; the visible table still lists the other five yachts. `EMAIL_BRANDED` in `seo-tools/ia.py` is the intended mailbox and must not be rendered. The live email stays `sebastian@mcaiconsulting.com`.
+Owner approval from Dec 3: the occasion pages publish only the 50' Isabella at $1,500, the 75' Aicon at $3,500 and the 85' Empire II at $5,000. On those three, the 4 hour rate includes captain, crew, fuel, taxes and fees, and a 2 hour or 3 hour trip is the same price. Jet skis are $150 extra on regular dates. Ice and guests bringing alcohol stay confirmed only on the 50' Isabella. Copy lives in `seo-tools/occasions.py` (called from `build_site.py`). `generate_pages.py` skips those slugs. The `/prices` ItemList is rewritten to the same three offers by `patch_prices` in `ia_migrate.py`; the visible table still lists the other five yachts. The public address is `info@miamiyachtcollective.com` (`EMAIL = EMAIL_BRANDED` in `seo-tools/ia.py`), published in the footer, schema, and llms.txt.
 
 ---
 
