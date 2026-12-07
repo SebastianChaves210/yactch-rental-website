@@ -1,9 +1,11 @@
 User-agent: *
 Allow: /
 
-# Block Webflow template artifacts that should not be indexed
-Disallow: /search.html
-Disallow: /search
+# Block Webflow template artifacts that should not be indexed.
+# /search is allowed: the page is noindex, and Google has to fetch it to see that.
+# /pay/ is allowed: old /pay/<boat> URLs 301 to public yacht pages, and Google
+# has to crawl them to follow the redirect. Live pay pages stay noindex via
+# their meta robots tag and an X-Robots-Tag header.
 Disallow: /detail_category.html
 Disallow: /detail_guest.html
 Disallow: /detail_length.html
@@ -18,9 +20,6 @@ Disallow: /401.html
 Disallow: /401
 Disallow: /logo-preview.html
 Disallow: /logo-preview
-
-# Private customer payment pages (sent 1:1, never indexed)
-Disallow: /pay/
 
 # AI crawlers (allowed for citation/discoverability; same exclusions as above)
 User-agent: GPTBot
@@ -31,9 +30,11 @@ User-agent: ClaudeBot
 User-agent: Google-Extended
 Allow: /
 
-# Block Webflow template artifacts that should not be indexed
-Disallow: /search.html
-Disallow: /search
+# Block Webflow template artifacts that should not be indexed.
+# /search is allowed: the page is noindex, and Google has to fetch it to see that.
+# /pay/ is allowed: old /pay/<boat> URLs 301 to public yacht pages, and Google
+# has to crawl them to follow the redirect. Live pay pages stay noindex via
+# their meta robots tag and an X-Robots-Tag header.
 Disallow: /detail_category.html
 Disallow: /detail_guest.html
 Disallow: /detail_length.html
@@ -48,8 +49,5 @@ Disallow: /401.html
 Disallow: /401
 Disallow: /logo-preview.html
 Disallow: /logo-preview
-
-# Private customer payment pages (sent 1:1, never indexed)
-Disallow: /pay/
 
 Sitemap: https://miamiyachtcollective.com/sitemap.xml

@@ -29,6 +29,24 @@
           "value": "public, max-age=604800, stale-while-revalidate=86400"
         }
       ]
+    },
+    {
+      "source": "/pay/:name(axopar-brabus|azimut-lchaim|yamaha-255xd|anvera|azimut)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/pay",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ],
   "redirects": [
@@ -1351,14 +1369,6 @@
     {
       "source": "/cancellation-policy",
       "destination": "/cancellation-policy.html"
-    },
-    {
-      "source": "/404",
-      "destination": "/404.html"
-    },
-    {
-      "source": "/401",
-      "destination": "/401.html"
     },
     {
       "source": "/search",
