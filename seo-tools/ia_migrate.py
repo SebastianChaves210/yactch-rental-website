@@ -24,6 +24,11 @@ FLEET_BY_NAME = {b["name"]: b for b in FLEET}
 WRITE = "--write" in sys.argv
 
 
+# Experiences hub lastmod was bumped on 2026-12-07 for a Search Console recrawl
+# without a content edit. A later commit that touches the file still wins.
+EXPERIENCES_LASTMOD_FLOOR = "2026-12-07"
+
+
 def page_lastmod(old):
     """Sitemap lastmod from the last commit that touched the page file.
 
@@ -33,10 +38,13 @@ def page_lastmod(old):
     rel = PAGES[old]["file"]
     status = subprocess.run(["git", "status", "--porcelain", "--", rel], cwd=REPO, capture_output=True, text=True)
     if status.stdout.strip():
-        return date.today().isoformat()
-    log = subprocess.run(["git", "log", "-1", "--format=%cs", "--", rel], cwd=REPO, capture_output=True, text=True)
-    day = (log.stdout or "").strip()
-    return day or date.today().isoformat()
+        day = date.today().isoformat()
+    else:
+        log = subprocess.run(["git", "log", "-1", "--format=%cs", "--", rel], cwd=REPO, capture_output=True, text=True)
+        day = (log.stdout or "").strip() or date.today().isoformat()
+    if old == "services":
+        day = max(day, EXPERIENCES_LASTMOD_FLOOR)
+    return day
 
 # pages that build_site.py rebuilds entirely (legacy file is removed, not transformed)
 REBUILT = {"yacht", "booking", "404"} | {b["old"] for b in FLEET} | set(OCCASION_SLUGS)
@@ -392,7 +400,14 @@ def write_vercel():
     def add(src, dst, code=301):
         r.append({"source": src, "destination": dst, "statusCode": code})
     def serve(url, file):
-        """Clean URL -> .html file on disk (internal rewrite), and the file's own .html URL -> clean URL (one 301)."""
+        """Clean URL -> .html file on disk (internal rewrite), and the file's own .html URL -> clean URL (one 301).
+
+        /404 and /401 are not rewritten. A rewrite would serve the file with
+        HTTP 200. /404 must miss the filesystem so Vercel serves 404.html as
+        the not-found page (status 404). vercel.json cannot attach a 401
+        status to a static file, so /401 is left unmatched and returns 404
+        as well. The existing .html -> clean 301s are unchanged.
+        """
         have = {x["source"] for x in r}
         sources = ["/" + file]
         if file.endswith("index.html"):
@@ -402,7 +417,7 @@ def write_vercel():
         for src in sources:
             if src not in have and src != url:
                 add(src, url)
-        if url != "/":
+        if url not in ("/", "/404", "/401"):
             rewrites.append({"source": url, "destination": "/" + file})
     # Webflow template artifacts (both spellings) and legacy aliases
     add("/utility/:path*", "/")
@@ -452,21 +467,93 @@ def write_vercel():
     assert len(sources) == len(set(sources)), "duplicate redirect source"
     assert not {x["destination"] for x in r} & set(sources), "redirect chain"
     assert not {x["source"] for x in rewrites} & set(sources), "a served URL is also a redirect source"
-    assert {x["destination"] for x in r} <= {x["source"] for x in rewrites} | {"/"}, "redirect to a URL that is not served"
+    # /404 and /401 are intentional non-200s. Their .html URLs still 301 to the clean path.
+    assert {x["destination"] for x in r} <= {x["source"] for x in rewrites} | {"/", "/404", "/401"}, "redirect to a URL that is not served"
     vj["cleanUrls"] = False
     vj["trailingSlash"] = False
     vj["redirects"] = r
     vj["rewrites"] = rewrites
+    vj["headers"] = pay_noindex_headers(vj.get("headers", []), set(sources))
     return json.dumps(vj, indent=2, ensure_ascii=False) + "\n"
+
+
+def pay_noindex_headers(headers, redirect_sources):
+    """X-Robots-Tag: noindex on live /pay pages only.
+
+    A blanket /pay/(.*) rule would also match the old payment URLs that 301
+    to public yacht pages. Those redirect responses stay free of this header.
+    The .html spelling of a live pay page is a 301 to the clean URL, so it is
+    excluded too. /pay itself (the index) is included; it is not a redirect.
+    """
+    kept = []
+    for rule in headers:
+        src = rule.get("source", "")
+        marks_pay = src == "/pay" or src.startswith("/pay/") or src.startswith("/pay:")
+        if marks_pay and any(h.get("key", "").lower() == "x-robots-tag" for h in rule.get("headers", [])):
+            continue
+        kept.append(rule)
+    names = []
+    for f in sorted((REPO / "pay").glob("*.html")):
+        if f.name == "index.html":
+            continue
+        if f"/pay/{f.stem}" in redirect_sources:
+            continue
+        names.append(f.stem)
+    names.sort(key=len, reverse=True)
+    if names:
+        kept.append({
+            "source": "/pay/:name(" + "|".join(names) + ")",
+            "headers": [{"key": "X-Robots-Tag", "value": "noindex"}],
+        })
+    if "/pay" not in redirect_sources and (REPO / "pay" / "index.html").is_file():
+        kept.append({
+            "source": "/pay",
+            "headers": [{"key": "X-Robots-Tag", "value": "noindex"}],
+        })
+    return kept
+
+
+def fix_pay_canonicals():
+    """Point live pay-page canonicals at the clean URL.
+
+    /pay/<boat>.html 301s to /pay/<boat>. A canonical that names the .html
+    URL points at a redirect that points back, which Search Console reports
+    as a canonical loop. noindex is left as it is. Customer-facing copy
+    buttons are not changed.
+    """
+    changed = []
+    for f in sorted((REPO / "pay").glob("*.html")):
+        if f.name == "index.html":
+            continue
+        clean = f"https://miamiyachtcollective.com/pay/{f.stem}"
+        s = f.read_text(encoding="utf-8")
+        n = re.sub(
+            r'(<link rel="canonical" href=")https://miamiyachtcollective\.com/pay/' + re.escape(f.stem) + r'\.html(")',
+            r"\1" + clean + r"\2",
+            s,
+            count=1,
+        )
+        n = re.sub(
+            r'(<meta property="og:url" content=")https://miamiyachtcollective\.com/pay/' + re.escape(f.stem) + r'\.html(")',
+            r"\1" + clean + r"\2",
+            n,
+            count=1,
+        )
+        if n != s:
+            f.write_text(n, encoding="utf-8")
+            changed.append(f.name)
+    return changed
 
 
 def write_robots():
     return """User-agent: *
 Allow: /
 
-# Block Webflow template artifacts that should not be indexed
-Disallow: /search.html
-Disallow: /search
+# Block Webflow template artifacts that should not be indexed.
+# /search is allowed: the page is noindex, and Google has to fetch it to see that.
+# /pay/ is allowed: old /pay/<boat> URLs 301 to public yacht pages, and Google
+# has to crawl them to follow the redirect. Live pay pages stay noindex via
+# their meta robots tag and an X-Robots-Tag header.
 Disallow: /detail_category.html
 Disallow: /detail_guest.html
 Disallow: /detail_length.html
@@ -481,9 +568,6 @@ Disallow: /401.html
 Disallow: /401
 Disallow: /logo-preview.html
 Disallow: /logo-preview
-
-# Private customer payment pages (sent 1:1, never indexed)
-Disallow: /pay/
 
 # AI crawlers (allowed for citation/discoverability; same exclusions as above)
 User-agent: GPTBot
@@ -494,9 +578,11 @@ User-agent: ClaudeBot
 User-agent: Google-Extended
 Allow: /
 
-# Block Webflow template artifacts that should not be indexed
-Disallow: /search.html
-Disallow: /search
+# Block Webflow template artifacts that should not be indexed.
+# /search is allowed: the page is noindex, and Google has to fetch it to see that.
+# /pay/ is allowed: old /pay/<boat> URLs 301 to public yacht pages, and Google
+# has to crawl them to follow the redirect. Live pay pages stay noindex via
+# their meta robots tag and an X-Robots-Tag header.
 Disallow: /detail_category.html
 Disallow: /detail_guest.html
 Disallow: /detail_length.html
@@ -511,9 +597,6 @@ Disallow: /401.html
 Disallow: /401
 Disallow: /logo-preview.html
 Disallow: /logo-preview
-
-# Private customer payment pages (sent 1:1, never indexed)
-Disallow: /pay/
 
 Sitemap: https://miamiyachtcollective.com/sitemap.xml
 """
@@ -602,6 +685,9 @@ def main():
                 sh("git", "rm", "-q", f"{old}.html")
     # 4. config + text files
     if WRITE:
+        pay_fixed = fix_pay_canonicals()
+        if pay_fixed:
+            report.append("pay      canonicals -> clean URL: " + ", ".join(pay_fixed))
         (REPO / "vercel.json").write_text(write_vercel(), encoding="utf-8")
         (REPO / "robots.txt").write_text(write_robots(), encoding="utf-8")
         (REPO / "llms.txt").write_text(write_llms(), encoding="utf-8")

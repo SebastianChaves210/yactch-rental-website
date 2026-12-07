@@ -61,6 +61,10 @@ for r in CFG.get("redirects", []):
 
 
 REWRITES = [(compile_source(r["source"]), r["destination"]) for r in CFG.get("rewrites", [])]
+# Response headers from vercel.json. Applied to the request path, including
+# redirects, the same way Vercel does. Used so a local check can see
+# X-Robots-Tag on the live pay pages and confirm it is absent on the 301s.
+HEADER_RULES = [(compile_source(h["source"]), h.get("headers", [])) for h in CFG.get("headers", [])]
 
 
 def apply_redirects(path):
@@ -81,10 +85,17 @@ class Handler(SimpleHTTPRequestHandler):
     def log_message(self, fmt, *args):
         sys.stderr.write("%s %s\n" % (self.command, fmt % args))
 
-    def redirect(self, location, code):
+    def apply_configured_headers(self, path):
+        for rx, hs in HEADER_RULES:
+            if rx.match(path):
+                for h in hs:
+                    self.send_header(h["key"], h["value"])
+
+    def redirect(self, location, code, path):
         self.send_response(code)
         self.send_header("Location", location)
         self.send_header("Content-Length", "0")
+        self.apply_configured_headers(path)
         self.end_headers()
 
     def do_HEAD(self):
@@ -99,14 +110,14 @@ class Handler(SimpleHTTPRequestHandler):
             new = path[:-5]
             if new.endswith("/index"):
                 new = new[:-5] or "/"
-            return self.redirect((new or "/") + qs, 308)
+            return self.redirect((new or "/") + qs, 308, path)
         # 2. trailingSlash: false -> strip
         if TRAILING is False and path != "/" and path.endswith("/"):
-            return self.redirect(path.rstrip("/") + qs, 308)
+            return self.redirect(path.rstrip("/") + qs, 308, path)
         # 3. vercel.json redirects
         dest, code = apply_redirects(path)
         if dest:
-            return self.redirect(dest + qs, code)
+            return self.redirect(dest + qs, code, path)
         # 4. filesystem
         fs = ROOT / path.lstrip("/")
         candidates = []
@@ -118,15 +129,15 @@ class Handler(SimpleHTTPRequestHandler):
             candidates.append(ROOT / (path.lstrip("/") + ".html"))
         for c in candidates:
             if c.is_file():
-                return self.send_file(c, 200, head)
+                return self.send_file(c, 200, head, path)
         # 5. rewrites
         for rx, dest in REWRITES:
             if rx.match(path) and (ROOT / dest.lstrip("/")).is_file():
-                return self.send_file(ROOT / dest.lstrip("/"), 200, head)
+                return self.send_file(ROOT / dest.lstrip("/"), 200, head, path)
         # 6. 404
-        return self.send_file(ROOT / "404.html", 404, head)
+        return self.send_file(ROOT / "404.html", 404, head, path)
 
-    def send_file(self, file, status, head=False):
+    def send_file(self, file, status, head=False, path="/"):
         data = file.read_bytes()
         ctype = mimetypes.guess_type(str(file))[0] or "application/octet-stream"
         if ctype.startswith("text/") or ctype in ("application/json", "application/manifest+json"):
@@ -135,6 +146,7 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
+        self.apply_configured_headers(path)
         self.end_headers()
         if not head:
             self.wfile.write(data)
