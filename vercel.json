@@ -31,11 +31,11 @@
       ]
     },
     {
-      "source": "/pay/:name(axopar-brabus|azimut-lchaim|yamaha-255xd|anvera|azimut)",
+      "source": "/pay/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
-          "value": "noindex"
+          "value": "noindex, nofollow"
         }
       ]
     },
@@ -44,7 +44,7 @@
       "headers": [
         {
           "key": "X-Robots-Tag",
-          "value": "noindex"
+          "value": "noindex, nofollow"
         }
       ]
     }

@@ -3,9 +3,26 @@ Allow: /
 
 # Block Webflow template artifacts that should not be indexed.
 # /search is allowed: the page is noindex, and Google has to fetch it to see that.
-# /pay/ is allowed: old /pay/<boat> URLs 301 to public yacht pages, and Google
-# has to crawl them to follow the redirect. Live pay pages stay noindex via
-# their meta robots tag and an X-Robots-Tag header.
+# Disallow: /pay/ keeps the live payment pages out of the crawl.
+# Allow each old /pay URL that 301s to a public yacht page, including the
+# .html and deposit spellings, so Google can follow that redirect.
+Allow: /pay/acgua-alberti.html
+Allow: /pay/acgua-alberti
+Allow: /pay/acgua-alberti-deposit-1000.html
+Allow: /pay/acgua-alberti-deposit-1000
+Allow: /pay/deep-blue.html
+Allow: /pay/deep-blue
+Allow: /pay/deep-blue-deposit-1000.html
+Allow: /pay/deep-blue-deposit-1000
+Allow: /pay/isabella.html
+Allow: /pay/isabella
+Allow: /pay/maxum.html
+Allow: /pay/maxum
+Allow: /pay/ferretti.html
+Allow: /pay/ferretti
+Allow: /pay/aicon-75.html
+Allow: /pay/aicon-75
+Disallow: /pay/
 Disallow: /detail_category.html
 Disallow: /detail_guest.html
 Disallow: /detail_length.html
@@ -32,9 +49,26 @@ Allow: /
 
 # Block Webflow template artifacts that should not be indexed.
 # /search is allowed: the page is noindex, and Google has to fetch it to see that.
-# /pay/ is allowed: old /pay/<boat> URLs 301 to public yacht pages, and Google
-# has to crawl them to follow the redirect. Live pay pages stay noindex via
-# their meta robots tag and an X-Robots-Tag header.
+# Disallow: /pay/ keeps the live payment pages out of the crawl.
+# Allow each old /pay URL that 301s to a public yacht page, including the
+# .html and deposit spellings, so Google can follow that redirect.
+Allow: /pay/acgua-alberti.html
+Allow: /pay/acgua-alberti
+Allow: /pay/acgua-alberti-deposit-1000.html
+Allow: /pay/acgua-alberti-deposit-1000
+Allow: /pay/deep-blue.html
+Allow: /pay/deep-blue
+Allow: /pay/deep-blue-deposit-1000.html
+Allow: /pay/deep-blue-deposit-1000
+Allow: /pay/isabella.html
+Allow: /pay/isabella
+Allow: /pay/maxum.html
+Allow: /pay/maxum
+Allow: /pay/ferretti.html
+Allow: /pay/ferretti
+Allow: /pay/aicon-75.html
+Allow: /pay/aicon-75
+Disallow: /pay/
 Disallow: /detail_category.html
 Disallow: /detail_guest.html
 Disallow: /detail_length.html

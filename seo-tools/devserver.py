@@ -62,8 +62,7 @@ for r in CFG.get("redirects", []):
 
 REWRITES = [(compile_source(r["source"]), r["destination"]) for r in CFG.get("rewrites", [])]
 # Response headers from vercel.json. Applied to the request path, including
-# redirects, the same way Vercel does. Used so a local check can see
-# X-Robots-Tag on the live pay pages and confirm it is absent on the 301s.
+# redirects, the same way Vercel does. /pay/(.*) carries X-Robots-Tag.
 HEADER_RULES = [(compile_source(h["source"]), h.get("headers", [])) for h in CFG.get("headers", [])]
 
 
