@@ -381,7 +381,7 @@ def fleet_hub():
     check_lengths(title, desc)
     trail = section_crumb(old)
     faq = [
-        ("How much does it cost to rent a yacht in Miami?", "Our private charters start at $1,000 for 4 hours on the 25' Yamaha 255XD, and the 50' Isabella is $1,500. Mid-size 55–62 ft yachts run $1,600–$1,700 for 4 hours, the 65' Azimut L'chaim is $3,000, the 75' Aicon is $3,500, and the 85' Empire II with Jacuzzi is $5,000 for 4 hours, captain and crew always included. See the <a href=\"/prices\">full price guide</a>."),
+        ("How much does it cost to rent a yacht in Miami?", "The three yachts we feature are $1,500 for the 50' Isabella, $3,500 for the 75' Aicon and $5,000 for the 85' Empire II, for 4 hours, with captain, crew, fuel, taxes and fees included. A 2 hour or 3 hour trip is the same price as 4 hours."),
         ("What's included in the price?", "Every charter includes the yacht, a licensed captain and professional crew. You never drive the boat yourself, and nobody in your group needs a boating license."),
         ("Which yacht is right for my group?", "Small, fast groups take the 25' Yamaha 255XD or the 28' Axopar Brabus. Birthdays and bachelorettes usually land on the 50' Isabella or the 55' Azimut. Milestone celebrations and client days go to the 62' Anvera, the 65' Azimut L'chaim and the 75' Aicon, and once-only events to the 85' Empire II. Tell us the occasion and we'll match the boat."),
         ("Where do charters depart from?", f"From our dock at {DOCK_LONG}. From there you cruise down the river into Biscayne Bay."),
@@ -391,7 +391,7 @@ def fleet_hub():
         for b in FLEET)
     body = f'''
       {hero(old, "Yachts &amp; Boats for Rent in Miami", "Eight private yachts and boats from 25 to 85 feet, every one with a licensed captain and crew included. Filter by size, budget or feature, compare them side by side, then book by phone or WhatsApp.",
-            [("Fleet", "8 yachts, 25&rsquo;&ndash;85&rsquo;"), ("From", "$1,000 / 4 hrs"), ("Included", "Captain &amp; crew"), ("Departs", "Miami River")], "Ask which yacht fits")}
+            [("Fleet", "8 yachts, 25&rsquo;&ndash;85&rsquo;"), ("From", "$1,500 / 4 hrs"), ("Included", "Captain &amp; crew"), ("Departs", "Miami River")], "Ask which yacht fits")}
       <section class="myc-section myc-on-light">
         <div class="myc-wrap">
           <div class="myc-filters" aria-label="Filter the fleet">
@@ -498,7 +498,7 @@ def destinations_hub():
     ]
     body = f'''
       {hero(old, "Where a Miami Yacht Charter Can Take You", "Every charter leaves one dock on the Miami River and reaches the whole bay in four hours: the celebrity islands, the sandbar, the skyline and the open water past Fisher Island. Pick the place and we&rsquo;ll match the boat.",
-            [("Departure", "Miami River dock"), ("Reach", "Biscayne Bay to Stiltsville"), ("From", "$1,000 / 4 hrs"), ("Booking", "Call or WhatsApp, 24/7")], "Plan the route")}
+            [("Departure", "Miami River dock"), ("Reach", "Biscayne Bay to Stiltsville"), ("From", "$1,500 / 4 hrs"), ("Booking", "Call or WhatsApp, 24/7")], "Plan the route")}
       <section class="myc-section myc-on-light">
         <div class="myc-wrap">
           <div class="myc-section-head"><h2>Destinations</h2><p>Each page covers the route, the best boats for it and what the day looks like hour by hour.</p></div>
@@ -554,13 +554,13 @@ def events_hub():
         tile("miami-grand-prix-yacht-charter", "Early May", "Grand Prix weekend", "A private 4-hour charter between the sessions, at regular prices."),
     ])
     faq = [
-        ("Do prices go up during event weeks?", "Not for Art Basel, spring break, Miami Music Week, Ultra or Grand Prix weekend. Those weeks use our regular prices, from $1,000 for 4 hours with captain and crew included. New Year's Eve and New Year's Day are priced separately: $8,000 for the 75' Aicon and $12,000 for the 85' Empire II, with jet skis included."),
+        ("Do prices go up during event weeks?", "Not for Art Basel, spring break, Miami Music Week, Ultra or Grand Prix weekend. Those weeks use our regular prices, from $1,500 for 4 hours with captain and crew included. New Year's Eve and New Year's Day are priced separately: $8,000 for the 75' Aicon and $12,000 for the 85' Empire II, with jet skis included."),
         ("How long is an event-week charter?", "Every charter is 4 hours. You choose whether that window is an afternoon on the bay, a sunset run or a night cruise."),
         ("When should we book for a big week?", "Early. The big weekends are the first dates of the year to fill, and the larger yachts go first. Call or WhatsApp as soon as you have the date and we'll hold the boat."),
     ]
     body = f'''
       {hero(old, "Yacht Charters for Miami&rsquo;s Big Weeks", "The weeks the whole world comes to Miami are the best weeks to be on the water, away from the crowds and the lines. Art Basel, spring break and Grand Prix weekend use our regular prices. New Year's Eve and New Year's Day are priced separately. Each page has the dates and how a 4-hour charter fits around them.",
-            [("Prices", "Regular, except New Year's"), ("From", "$1,000 / 4 hrs"), ("Charter", "4 hours, private"), ("Booking", "Call or WhatsApp, 24/7")], "Hold a date")}
+            [("Prices", "Regular, except New Year's"), ("From", "$1,500 / 4 hrs"), ("Charter", "4 hours, private"), ("Booking", "Call or WhatsApp, 24/7")], "Hold a date")}
       <section class="myc-section myc-on-light">
         <div class="myc-wrap">
           <div class="myc-section-head"><h2>Event weeks</h2><p>Dates need a yearly refresh; the current ones are on each page.</p></div>
@@ -596,7 +596,7 @@ def faq_page():
     trail = section_crumb(old)
     groups = [
         ("pricing", "Prices and what&rsquo;s included", [
-            ("How much does it cost to rent a yacht in Miami?", "Our private charters start at $1,000 for 4 hours on the 25' Yamaha 255XD, and the 50' Isabella is $1,500. Mid-size 55–62 ft yachts run $1,600–$1,700 for 4 hours, the 65' Azimut L'chaim is $3,000, the 75' Aicon is $3,500, and the 85' Empire II is $5,000 for 4 hours, captain and crew always included. See the <a href=\"/prices\">full price guide</a>."),
+            ("How much does it cost to rent a yacht in Miami?", "The three yachts we feature are $1,500 for the 50' Isabella, $3,500 for the 75' Aicon and $5,000 for the 85' Empire II, for 4 hours, with captain, crew, fuel, taxes and fees included. A 2 hour or 3 hour trip is the same price as 4 hours."),
             ("What's included in the price?", "Every charter includes the yacht, a licensed USCG captain and professional crew. You never drive the boat yourself, and nobody in your group needs a boating license."),
             ("Why do prices differ so much between yachts?", "Size and vessel class drive the rate. A higher price buys more deck space, more luxury and features like the Empire II's jacuzzi, not more people."),
             ("Are there hidden fees or platform markups?", "You book direct with us by phone or WhatsApp — no marketplace platform fees and no broker markup. Confirm the all-in total for your date when you book."),
@@ -642,7 +642,7 @@ def faq_page():
         sections.append(f'<section class="myc-faq-group" id="{key}">\n<h2>{heading}</h2>\n{items}\n</section>')
     body = f'''
       {hero(old, "Frequently Asked Questions", "Everything we get asked before a booking, answered plainly. If your question isn&rsquo;t here, one call or WhatsApp message gets it answered 24/7.",
-            [("Charters", "4 hours, private"), ("From", "$1,000 / 4 hrs"), ("Included", "Captain &amp; crew"), ("Departs", "Miami River")], "Ask a question")}
+            [("Charters", "4 hours, private"), ("From", "$1,500 / 4 hrs"), ("Included", "Captain &amp; crew"), ("Departs", "Miami River")], "Ask a question")}
       <section class="myc-section myc-on-light">
         <div class="myc-wrap myc-prose" style="max-width:860px">
           <ul class="myc-toc myc-chips">
@@ -781,7 +781,7 @@ def book_page():
           <p class="myc-lede">Booking is direct. No portals, no third-party fees. Tell us the yacht, the date and the group and we confirm by WhatsApp or phone &mdash; most charters in under 10 minutes.</p>
           <ul class="myc-stats">
             <li><span class="k">Lines open</span><span class="v">24 hours, 7 days</span></li>
-            <li><span class="k">From</span><span class="v">$1,000 / 4 h</span></li>
+            <li><span class="k">From</span><span class="v">$1,500 / 4 h</span></li>
             <li><span class="k">Included</span><span class="v">Captain &amp; crew</span></li>
             <li><span class="k">Departs</span><span class="v">Miami River dock</span></li>
           </ul>

@@ -121,7 +121,7 @@ Every page must include the booking modal markup and JS inline. It's not in an e
 
 ## Repricing checklist
 
-Prices appear in: `FLEET` in `seo-tools/ia.py` (drives the header dropdown, footer, cards, yacht pages, hubs and `/book`), `seo-tools/fleet_content.json` (yacht copy, FAQ, titles), `DESCRIPTIONS` in `ia.py`, `index.html`, `prices.html`, every experience/destination/event page (tables and FAQ), the guides that quote "from $1,000", `experiences/index.html`, `contact.html`, `about.html`, `faq.html`, `llms.txt`, the share cards (`make_og.py` facts) and `stripe-payment-links/catalog.json`. After editing the data run `build_site.py` and `ia_migrate.py --write`, then grep for the old figure before calling a reprice done.
+Prices appear in: `FLEET` in `seo-tools/ia.py` (drives the header dropdown, footer, cards, yacht pages, hubs and `/book`), `seo-tools/fleet_content.json` (yacht copy, FAQ, titles), `DESCRIPTIONS` in `ia.py`, `index.html`, `prices.html`, every experience/destination/event page (tables and FAQ), the guides that quote "from $1,500", `experiences/index.html`, `contact.html`, `about.html`, `faq.html`, `llms.txt`, the share cards (`make_og.py` facts) and `stripe-payment-links/catalog.json`. After editing the data run `build_site.py` and `ia_migrate.py --write`, then grep for the old figure before calling a reprice done.
 
 ## Image Path Gotcha
 
