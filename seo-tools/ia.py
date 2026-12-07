@@ -351,7 +351,7 @@ DESCRIPTIONS = {
     "south-beach-yacht-rental": 'Staying in South Beach? Private yacht rentals board 15 minutes away on the Miami River and cruise Star Island, Fisher Island and the skyline. From $1,000.',
     "yacht-rental-brickell": 'Private yacht charters 10 minutes from Brickell: board on the Miami River and cruise past the skyline into Biscayne Bay, crew included. From $1,000.',
     "art-basel-yacht-charter-miami": 'A private yacht for Art Basel week, Dec 4 to 6, 2026, at our regular prices: from $1,000 for 4 hours with captain and crew. Call or WhatsApp 24/7.',
-    "new-years-eve-yacht-miami": 'Ring in the new year on a private yacht in Miami, your group only, captain and crew included. New Year\'s prices: 75\' Aicon $8,000, 85\' Empire II $12,000.',
+    "new-years-eve-yacht-miami": "Private NYE yacht party Miami, Dec 31, 2026. 4 hours, captain included. Fireworks from Bayfront Park and Miami Beach. Aicon $8,000, Empire II $12,000.",
     "spring-break-yacht-miami": 'Private spring break yacht parties in Miami, including Miami Music Week and Ultra weekend, March 22 to 28, 2027. Your own boat with crew, from $1,000.',
     "miami-grand-prix-yacht-charter": 'Private yacht charters for Miami Grand Prix weekend in early May: your own yacht with captain and crew on Biscayne Bay, at regular prices from $1,000.',
     "miami-yacht-rental-prices": 'How much does it cost to rent a yacht in Miami? $1,500 to $5,000 for 4 hours with captain, crew, fuel, taxes and fees included. See every price.',
