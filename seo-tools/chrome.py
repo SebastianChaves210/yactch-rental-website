@@ -257,6 +257,10 @@ def header(old, lang="en"):
 
 def footer(old, lang="en"):
     t = T[lang]
+    # This page publishes New Year's rates from $8,000. The sitewide line quotes the regular-date rate.
+    if old == "new-years-eve-yacht-miami" and lang == "en":
+        t = dict(t)
+        t["footer_p"] = "Call or WhatsApp with your date and group size. Captain and crew included."
     wa = wa_for(old)
     fleet = "\n".join(f'<li><a href="{url_of(b["old"])}">{esc(NAMES.get(lang, {}).get(b["old"], b["name"]))}</a></li>' for b in FLEET)
     exp = "\n".join(f'<li><a href="{_exp_href(s, lang)}">{esc(l)}</a></li>' for s, l in EXP_LABELS[lang].items())
