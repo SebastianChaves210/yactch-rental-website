@@ -439,14 +439,9 @@ def write_vercel():
     }
     for src, tgt in legacy.items():
         add(src + ".html", PAGES[tgt]["url"]); add(src, PAGES[tgt]["url"])
-    add("/pay/acgua-alberti.html", "/yachts/85-empire"); add("/pay/acgua-alberti", "/yachts/85-empire")
-    add("/pay/acgua-alberti-deposit-1000.html", "/yachts/85-empire"); add("/pay/acgua-alberti-deposit-1000", "/yachts/85-empire")
-    add("/pay/deep-blue.html", "/yachts/85-empire"); add("/pay/deep-blue", "/yachts/85-empire")
-    add("/pay/deep-blue-deposit-1000.html", "/yachts/85-empire"); add("/pay/deep-blue-deposit-1000", "/yachts/85-empire")
-    add("/pay/isabella.html", "/yachts/50-isabella"); add("/pay/isabella", "/yachts/50-isabella")
-    add("/pay/maxum.html", "/yachts/50-isabella"); add("/pay/maxum", "/yachts/50-isabella")
-    add("/pay/ferretti.html", "/yachts/75-aicon"); add("/pay/ferretti", "/yachts/75-aicon")
-    add("/pay/aicon-75.html", "/yachts/75-aicon"); add("/pay/aicon-75", "/yachts/75-aicon")
+    # These /pay/ URLs 301 to a public yacht page. robots.txt Allows each one.
+    for src, dst in PAY_PUBLIC_301:
+        add(src, dst)
     # every page: old .html and old extensionless slug -> final URL
     for old, p in PAGES.items():
         if p["new"] or old in ("index", "404"):
@@ -477,13 +472,35 @@ def write_vercel():
     return json.dumps(vj, indent=2, ensure_ascii=False) + "\n"
 
 
-def pay_noindex_headers(headers, redirect_sources):
-    """X-Robots-Tag: noindex on live /pay pages only.
+# Old /pay/ URLs that 301 to a public yacht page. Each path, including the
+# .html spelling and the deposit variants, is an Allow in robots.txt.
+# Disallow: /pay/ still covers the live payment pages.
+PAY_PUBLIC_301 = (
+    ("/pay/acgua-alberti.html", "/yachts/85-empire"),
+    ("/pay/acgua-alberti", "/yachts/85-empire"),
+    ("/pay/acgua-alberti-deposit-1000.html", "/yachts/85-empire"),
+    ("/pay/acgua-alberti-deposit-1000", "/yachts/85-empire"),
+    ("/pay/deep-blue.html", "/yachts/85-empire"),
+    ("/pay/deep-blue", "/yachts/85-empire"),
+    ("/pay/deep-blue-deposit-1000.html", "/yachts/85-empire"),
+    ("/pay/deep-blue-deposit-1000", "/yachts/85-empire"),
+    ("/pay/isabella.html", "/yachts/50-isabella"),
+    ("/pay/isabella", "/yachts/50-isabella"),
+    ("/pay/maxum.html", "/yachts/50-isabella"),
+    ("/pay/maxum", "/yachts/50-isabella"),
+    ("/pay/ferretti.html", "/yachts/75-aicon"),
+    ("/pay/ferretti", "/yachts/75-aicon"),
+    ("/pay/aicon-75.html", "/yachts/75-aicon"),
+    ("/pay/aicon-75", "/yachts/75-aicon"),
+)
 
-    A blanket /pay/(.*) rule would also match the old payment URLs that 301
-    to public yacht pages. Those redirect responses stay free of this header.
-    The .html spelling of a live pay page is a 301 to the clean URL, so it is
-    excluded too. /pay itself (the index) is included; it is not a redirect.
+
+def pay_noindex_headers(headers, redirect_sources):
+    """X-Robots-Tag: noindex, nofollow on every /pay/ response.
+
+    Source /pay/(.*) matches live pay pages and the old payment URLs that 301
+    to public yacht pages. Google can still crawl those 301s because robots.txt
+    Allows each one. /pay itself is a separate rule: /pay/(.*) requires the slash.
     """
     kept = []
     for rule in headers:
@@ -492,23 +509,14 @@ def pay_noindex_headers(headers, redirect_sources):
         if marks_pay and any(h.get("key", "").lower() == "x-robots-tag" for h in rule.get("headers", [])):
             continue
         kept.append(rule)
-    names = []
-    for f in sorted((REPO / "pay").glob("*.html")):
-        if f.name == "index.html":
-            continue
-        if f"/pay/{f.stem}" in redirect_sources:
-            continue
-        names.append(f.stem)
-    names.sort(key=len, reverse=True)
-    if names:
-        kept.append({
-            "source": "/pay/:name(" + "|".join(names) + ")",
-            "headers": [{"key": "X-Robots-Tag", "value": "noindex"}],
-        })
+    kept.append({
+        "source": "/pay/(.*)",
+        "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}],
+    })
     if "/pay" not in redirect_sources and (REPO / "pay" / "index.html").is_file():
         kept.append({
             "source": "/pay",
-            "headers": [{"key": "X-Robots-Tag", "value": "noindex"}],
+            "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}],
         })
     return kept
 
@@ -546,14 +554,15 @@ def fix_pay_canonicals():
 
 
 def write_robots():
-    return """User-agent: *
-Allow: /
+    allows = "".join(f"Allow: {src}\n" for src, _dst in PAY_PUBLIC_301)
+    rules = f"""Allow: /
 
 # Block Webflow template artifacts that should not be indexed.
 # /search is allowed: the page is noindex, and Google has to fetch it to see that.
-# /pay/ is allowed: old /pay/<boat> URLs 301 to public yacht pages, and Google
-# has to crawl them to follow the redirect. Live pay pages stay noindex via
-# their meta robots tag and an X-Robots-Tag header.
+# Disallow: /pay/ keeps the live payment pages out of the crawl.
+# Allow each old /pay URL that 301s to a public yacht page, including the
+# .html and deposit spellings, so Google can follow that redirect.
+{allows}Disallow: /pay/
 Disallow: /detail_category.html
 Disallow: /detail_guest.html
 Disallow: /detail_length.html
@@ -568,38 +577,20 @@ Disallow: /401.html
 Disallow: /401
 Disallow: /logo-preview.html
 Disallow: /logo-preview
-
-# AI crawlers (allowed for citation/discoverability; same exclusions as above)
-User-agent: GPTBot
-User-agent: OAI-SearchBot
-User-agent: ChatGPT-User
-User-agent: PerplexityBot
-User-agent: ClaudeBot
-User-agent: Google-Extended
-Allow: /
-
-# Block Webflow template artifacts that should not be indexed.
-# /search is allowed: the page is noindex, and Google has to fetch it to see that.
-# /pay/ is allowed: old /pay/<boat> URLs 301 to public yacht pages, and Google
-# has to crawl them to follow the redirect. Live pay pages stay noindex via
-# their meta robots tag and an X-Robots-Tag header.
-Disallow: /detail_category.html
-Disallow: /detail_guest.html
-Disallow: /detail_length.html
-Disallow: /detail_locations.html
-Disallow: /detail_price.html
-Disallow: /detail_services.html
-Disallow: /detail_type.html
-Disallow: /detail_yacht.html
-Disallow: /detail_
-Disallow: /utility/
-Disallow: /401.html
-Disallow: /401
-Disallow: /logo-preview.html
-Disallow: /logo-preview
-
-Sitemap: https://miamiyachtcollective.com/sitemap.xml
 """
+    return (
+        "User-agent: *\n"
+        + rules
+        + "\n# AI crawlers (allowed for citation/discoverability; same exclusions as above)\n"
+        + "User-agent: GPTBot\n"
+        + "User-agent: OAI-SearchBot\n"
+        + "User-agent: ChatGPT-User\n"
+        + "User-agent: PerplexityBot\n"
+        + "User-agent: ClaudeBot\n"
+        + "User-agent: Google-Extended\n"
+        + rules
+        + "\nSitemap: https://miamiyachtcollective.com/sitemap.xml\n"
+    )
 
 
 def write_sitemap():
