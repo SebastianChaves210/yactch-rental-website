@@ -289,7 +289,7 @@ def build_all(only=None):
             <li><span class="t">Water</span><strong>A swim stop, if you want one</strong><p>Nixon's Sandbar is the usual stop: shallow water off Key Biscayne, next to the boat. Say so when you book and the captain plans the tide.</p></li>
             <li><span class="t">Back</span><strong>The same dock</strong><p>The charter ends where it started. A 2 hour or 3 hour trip is the same price as 4 hours if you want a shorter day.</p></li>
           </ol>
-          <p>For a celebration with a cake and a route built around one person, see <a href="/experiences/birthday-yacht-party-miami">birthday yacht parties</a>. This page is the private boat itself.</p>
+          <p>For a celebration with a cake and a route built around one person, see <a href="/experiences/birthday-yacht-party-miami">birthday yacht parties</a>. This page is the private boat itself. For the party written up on its own, see a <a href="/experiences/yacht-party-miami">yacht party in Miami</a>.</p>
         """,
         faq=_core_faq(
             "How much is a party boat rental in Miami?",
@@ -419,7 +419,7 @@ def build_all(only=None):
 
     pages.append(dict(
         old="birthday-yacht-party-miami",
-        title="Birthday Yacht Party Miami | Private from $1,500",
+        title="Birthday Yacht Rental Miami | Private Party from $1,500",
         desc="Birthday yacht party in Miami on a private yacht with captain and crew. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours.",
         service="Birthday yacht party in Miami",
         image=GALLERY["birthday"][0][0],
@@ -439,6 +439,8 @@ def build_all(only=None):
             <li><span class="t">Swim</span><strong>Nixon's Sandbar</strong><p>The close sandbar off Key Biscayne. The captain times it around the tide. Children are welcome and children's life jackets are on board.</p></li>
             <li><span class="t">Back</span><strong>Same dock</strong><p>The charter ends on the river. If you wanted a party boat rather than a birthday plan, the <a href="/experiences/party-boat-rental-miami">party boat page</a> is the same three yachts.</p></li>
           </ol>
+          <h2>Birthday yacht rental in Miami: how the 4 hours go</h2>
+          <p>The charter leaves the Miami River, runs past downtown and Star Island, and stops at Nixon's Sandbar for a swim. If the birthday person prefers the sunset, the hours move to that light instead of the sandbar.</p>
         """,
         faq=_core_faq(
             "How much is a birthday yacht party in Miami?",
@@ -446,7 +448,9 @@ def build_all(only=None):
             "Each rate is for 4 hours and includes the captain, crew, fuel, taxes and fees. "
             "A 2 hour or 3 hour trip is the same price.",
             [("Can we bring a cake and decorations?",
-              "Tell us what you want to bring when you book and we will say what fits on the yacht you choose. We do not set out a catering package.")],
+              "Tell us what you want to bring when you book and we will say what fits on the yacht you choose. We do not set out a catering package."),
+             ("How much is a yacht rental for a birthday party in Miami?",
+              "The 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000 for 4 hours, with the captain, crew, fuel, taxes and fees included.")],
         ),
         chips=[home, prices, ("/experiences/party-boat-rental-miami", "Party boats"),
                ("/experiences/bachelorette-yacht-party-miami", "Bachelorette parties"),
