@@ -215,6 +215,9 @@ def build(page):
 wa = {}
 for page in PAGES:
     wa[page["slug"]] = page["wa"]
+    if page["slug"] == "yacht-photoshoot-miami":
+        print("skip", page["slug"], "(film register, not regenerated)")
+        continue
     if page["slug"] in OCCASION_SLUGS:
         print("skip", page["slug"], "(built by seo-tools/occasions.py)")
         continue

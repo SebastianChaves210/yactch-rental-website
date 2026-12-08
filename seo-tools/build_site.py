@@ -357,7 +357,7 @@ def yacht_page(b):
       </section>
       <section class="myc-section">
         <div class="myc-wrap">
-          {cta_band(f"Check the {esc(short)}&rsquo;s availability", f"One call or WhatsApp message &mdash; captain and crew included, from {price} for 4 hours.", old)}
+          {cta_band(f"Check the {esc(short)}&rsquo;s availability", f"One call or WhatsApp message: captain and crew included, from {price} for 4 hours.", old)}
         </div>
       </section>
 '''
@@ -383,7 +383,7 @@ def fleet_hub():
         for b in FLEET)
     body = f'''
       {hero(old, "Yachts &amp; Boats for Rent in Miami", "Eight private yachts and boats from 25 to 85 feet, every one with a licensed captain and crew included. Filter by size, budget or feature, compare them side by side, then book by phone or WhatsApp.",
-            [("Fleet", "8 yachts, 25&rsquo;&ndash;85&rsquo;"), ("From", "$1,500 / 4 hrs"), ("Included", "Captain &amp; crew"), ("Departs", "Miami River")], "Ask which yacht fits")}
+            [("Fleet", "8 yachts, 25&rsquo; to 85&rsquo;"), ("From", "$1,500 / 4 hrs"), ("Included", "Captain &amp; crew"), ("Departs", "Miami River")], "Ask which yacht fits")}
       <section class="myc-section myc-on-light">
         <div class="myc-wrap">
           <div class="myc-filters" aria-label="Filter the fleet">
@@ -391,14 +391,14 @@ def fleet_hub():
               <legend>Size</legend>
               <button type="button" class="myc-filter" data-group="size" data-value="all" aria-pressed="true">All sizes</button>
               <button type="button" class="myc-filter" data-group="size" data-value="small" aria-pressed="false">Day boats under 40&rsquo;</button>
-              <button type="button" class="myc-filter" data-group="size" data-value="mid" aria-pressed="false">Yachts 40&rsquo;&ndash;69&rsquo;</button>
+              <button type="button" class="myc-filter" data-group="size" data-value="mid" aria-pressed="false">Yachts 40&rsquo; to 69&rsquo;</button>
               <button type="button" class="myc-filter" data-group="size" data-value="large" aria-pressed="false">Superyachts 70&rsquo;+</button>
             </fieldset>
             <fieldset>
               <legend>Budget for 4 hours</legend>
               <button type="button" class="myc-filter" data-group="budget" data-value="all" aria-pressed="true">Any budget</button>
               <button type="button" class="myc-filter" data-group="budget" data-value="b1" aria-pressed="false">Under $1,500</button>
-              <button type="button" class="myc-filter" data-group="budget" data-value="b2" aria-pressed="false">$1,500&ndash;$3,000</button>
+              <button type="button" class="myc-filter" data-group="budget" data-value="b2" aria-pressed="false">$1,500 to $3,000</button>
               <button type="button" class="myc-filter" data-group="budget" data-value="b3" aria-pressed="false">$3,000+</button>
             </fieldset>
             <fieldset>
@@ -434,7 +434,7 @@ def fleet_hub():
           <p><strong>When the occasion matters.</strong> The <a href="/yachts/65-azimut-lchaim">65' Azimut L'chaim</a> at $3,000 and the <a href="/yachts/75-aicon">75' Aicon</a> at $3,500 give a group real yacht presence. The <a href="/yachts/85-empire">85' Empire II with Jacuzzi</a> is the headline boat for corporate events, big birthdays and once-only celebrations.</p>
           <p>Not sure? Tell us the date, the group and the occasion on <a href="{wa_for(old)}" target="_blank" rel="noopener">WhatsApp</a> or by phone and we'll recommend the boat. Browse by occasion on the <a href="/experiences">experiences</a> pages or by where you want to go on the <a href="/destinations">destinations</a> pages.</p>
           {faq_block(faq)}
-          {cta_band("Not sure which yacht? Ask us.", "Call or WhatsApp with your date and group size &mdash; we check live availability and match the boat to the occasion, 24/7.", old)}
+          {cta_band("Not sure which yacht? Ask us.", "Call or WhatsApp with your date and group size. We check live availability and match the boat to the occasion, 24/7.", old)}
         </div>
       </section>
 '''
@@ -504,7 +504,7 @@ def destinations_hub():
           <h2>The route, from the dock out</h2>
           <ol class="myc-timeline">
             <li><span class="t">Start</span><strong>The Miami River</strong><p>Board at {DOCK_LONG}. The first ten minutes run under the bridges and past the Brickell towers.</p></li>
-            <li><span class="t">Bay</span><strong>Biscayne Bay and the skyline</strong><p>The river opens into the bay with downtown Miami and Brickell behind you &mdash; the view every photo of Miami is trying to get.</p></li>
+            <li><span class="t">Bay</span><strong>Biscayne Bay and the skyline</strong><p>The river opens into the bay with downtown Miami and Brickell behind you: the view every photo of Miami is trying to get.</p></li>
             <li><span class="t">Islands</span><strong>Star, Palm, Hibiscus and the Venetian Islands</strong><p>Waterfront estates behind guarded gates, best seen exactly the way we see them: from the water, at a slow pace.</p></li>
             <li><span class="t">Cut</span><strong>Fisher Island and Government Cut</strong><p>The private island at the mouth of the shipping channel, reachable only by boat or ferry, with South Beach across the water.</p></li>
             <li><span class="t">Swim</span><strong>Nixon&rsquo;s Sandbar</strong><p>A shallow stretch off Key Biscayne where you stand in the water beside the boat. The stop on almost every party and birthday charter we run.</p></li>
@@ -524,7 +524,7 @@ def destinations_hub():
         <div class="myc-wrap myc-prose">
           {faq_block(faq)}
           <p>Planning a celebration around the route? Start with <a href="/experiences/birthday-yacht-party-miami">birthday yacht parties</a> or <a href="/experiences/private-sunset-cruise-miami">private sunset cruises</a>, or see <a href="/experiences">all experiences</a>.</p>
-          {cta_band("Tell us where you want to go", "Call or WhatsApp with your date and group size &mdash; we&rsquo;ll match the yacht and the route, 24/7.", old)}
+          {cta_band("Tell us where you want to go", "Call or WhatsApp with your date and group size. We&rsquo;ll match the yacht and the route, 24/7.", old)}
         </div>
       </section>
 '''
@@ -571,7 +571,7 @@ def events_hub():
         <div class="myc-wrap myc-prose">
           {faq_block(faq)}
           <p>Hosting clients? See <a href="/experiences/corporate-yacht-charter-miami">corporate yacht charters</a>. Celebrating? See <a href="/experiences/yacht-party-miami">private yacht parties</a>. And for timing, seasons and sunset hours, read <a href="/guides/best-time-yacht-charter-miami">the best time for a yacht charter in Miami</a>.</p>
-          {cta_band("Book the big weekend early", "Call or WhatsApp with your dates &mdash; we check live availability and hold the yacht the same day.", old)}
+          {cta_band("Book the big weekend early", "Call or WhatsApp with your dates. We check live availability and hold the yacht the same day.", old)}
         </div>
       </section>
 '''
@@ -641,7 +641,7 @@ def faq_page():
           </ul>
 {chr(10).join(sections)}
           <p>Still deciding? Compare the <a href="/yachts">fleet</a>, read the <a href="/prices">price guide</a> or browse the <a href="/guides">planning guides</a>.</p>
-          {cta_band("Ask us anything", "Call or WhatsApp &mdash; a real person answers 24/7 and most charters are confirmed in under 10 minutes.", old)}
+          {cta_band("Ask us anything", "Call or WhatsApp. A real person answers 24/7 and most charters are confirmed in under 10 minutes.", old)}
         </div>
       </section>
 '''
@@ -675,7 +675,7 @@ def addons_page():
           <ul>
             <li><a href="/yachts/50-isabella">50' Isabella</a>: ice on board, and guests may bring alcohol.</li>
             <li><a href="/yachts/85-empire">85' Empire II with Jacuzzi</a>, the only yacht in the fleet with a jacuzzi on board.</li>
-            <li><a href="/yachts/65-azimut-lchaim">65' Azimut L'chaim</a> &mdash; an inflatable slide and water toys are available at an additional cost.</li>
+            <li><a href="/yachts/65-azimut-lchaim">65' Azimut L'chaim</a>: an inflatable slide and water toys are available at an additional cost.</li>
           </ul>
           <h2>Jet skis</h2>
           <p>Jet skis are $150 extra. Ask for one when you book.</p>
@@ -684,7 +684,7 @@ def addons_page():
           <!-- TODO(owner): confirm which add-ons MYC actually offers (catering, decorations, photographer, DJ/sound, water toys, towels, ice)
                and their prices. Sub-pages are created only for confirmed services. This page is noindex until then. -->
           <p>Occasion first? Browse <a href="/experiences">all experiences</a>; boat first? Compare the <a href="/yachts">fleet</a> and the <a href="/prices">prices</a>.</p>
-          {cta_band("Tell us what you have in mind", "Call or WhatsApp with your date, group size and the extras you&rsquo;re thinking about &mdash; we answer 24/7.", old)}
+          {cta_band("Tell us what you have in mind", "Call or WhatsApp with your date, group size and the extras you&rsquo;re thinking about. We answer 24/7.", old)}
         </div>
       </section>
 '''
@@ -693,7 +693,7 @@ def addons_page():
 
 
 # =============================================================================== legal drafts
-DRAFT = '<p class="myc-draft"><strong>DRAFT &ndash; owner to review.</strong> This page is a template written on 2026-10-28 and is not yet published to search engines. Bracketed items need the owner&rsquo;s confirmation before it goes live.</p>'
+DRAFT = '<p class="myc-draft"><strong>DRAFT: owner to review.</strong> This page is a template written on 2026-10-28 and is not yet published to search engines. Bracketed items need the owner&rsquo;s confirmation before it goes live.</p>'
 
 
 def legal_page(old, title, h1, desc, sections):
@@ -769,7 +769,7 @@ def book_page():
         <div class="myc-wrap">
           {breadcrumb_html(trail)}
           <h1>Book your escape</h1>
-          <p class="myc-lede">Booking is direct. No portals, no third-party fees. Tell us the yacht, the date and the group and we confirm by WhatsApp or phone &mdash; most charters in under 10 minutes.</p>
+          <p class="myc-lede">Booking is direct. No portals, no third-party fees. Tell us the yacht, the date and the group and we confirm by WhatsApp or phone: most charters in under 10 minutes.</p>
           <ul class="myc-stats">
             <li><span class="k">Lines open</span><span class="v">24 hours, 7 days</span></li>
             <li><span class="k">From</span><span class="v">$1,500 / 4 h</span></li>
@@ -784,8 +784,8 @@ def book_page():
             <h2>How booking works</h2>
             <div class="myc-steps">
               <div class="myc-step"><div class="num">Step 1</div><h3>Call or WhatsApp</h3><p>Tell us your date, group size and the occasion. We answer 24/7 and check live availability while you&rsquo;re on the line.</p></div>
-              <div class="myc-step"><div class="num">Step 2</div><h3>We match the yacht</h3><p>We recommend the right boat from our 8-vessel fleet for your group and budget &mdash; no platforms, no broker markup.</p></div>
-              <div class="myc-step"><div class="num">Step 3</div><h3>Step aboard</h3><p>Meet us at our Miami River dock &mdash; about 10 minutes from Brickell and 15 from Miami Beach &mdash; and your captain takes it from there.</p></div>
+              <div class="myc-step"><div class="num">Step 2</div><h3>We match the yacht</h3><p>We recommend the right boat from our 8-vessel fleet for your group and budget: no platforms, no broker markup.</p></div>
+              <div class="myc-step"><div class="num">Step 3</div><h3>Step aboard</h3><p>Meet us at our Miami River dock, about 10 minutes from Brickell and 15 from Miami Beach, and your captain takes it from there.</p></div>
             </div>
           </section>
           <section id="fleet">

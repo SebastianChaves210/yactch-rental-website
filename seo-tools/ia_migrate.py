@@ -124,6 +124,9 @@ def strip_hub_crumb(s, old):
 
 def transform(old, s):
     """Apply the new chrome + final URLs to a legacy page. Returns the new document."""
+    # Film register. Leave the published page byte-for-byte, including its JSON-LD.
+    if old in chrome.SAME_AS_SKIP:
+        return s
     lang = lang_of(s)
     yacht = ia.FLEET_BY_OLD.get(old)
     already = 'class="myc-header"' in s
@@ -168,7 +171,8 @@ def transform(old, s):
     s = re.sub(r'<a([^>]*?)href="#"([^>]*?)data-modal', lambda m: f'<a{m.group(1)}href="{wa}"{m.group(2)}data-modal', s)
     s = re.sub(r'<a([^>]*?)data-modal([^>]*?)href="#"', lambda m: f'<a{m.group(1)}data-modal{m.group(2)}href="{wa}"', s)
     # --- site-wide Organization (+ LocalBusiness unless the page already defines it, + WebSite on the home page)
-    if "/#organization" not in s:
+    # The photoshoot page keeps its published JSON-LD. Do not stamp MAPS_CID onto it.
+    if "/#organization" not in s and old not in chrome.SAME_AS_SKIP:
         defines_business = '"streetAddress"' in s
         s = s.replace("</head>", chrome.org_jsonld(include_business=not defines_business, website=(old == "index")) + "\n</head>", 1)
     s = strip_hub_crumb(s, old)
@@ -190,15 +194,15 @@ def transform(old, s):
 # ---------------------------------------------------------------- page-specific patches (idempotent)
 STEPS_HTML = """<div class="myc-steps">
   <div class="myc-step"><div class="num">Step 1</div><h3>Call or WhatsApp</h3><p>Tell us your date, group size and the occasion. We answer 24/7 and check live availability while you&rsquo;re on the line.</p></div>
-  <div class="myc-step"><div class="num">Step 2</div><h3>We match the yacht</h3><p>We recommend the right boat from our 8-vessel fleet for your group and budget &mdash; no platforms, no broker markup.</p></div>
-  <div class="myc-step"><div class="num">Step 3</div><h3>Step aboard</h3><p>Meet us at our Miami River dock &mdash; about 10 minutes from Brickell and 15 from Miami Beach &mdash; and your captain takes it from there.</p></div>
+  <div class="myc-step"><div class="num">Step 2</div><h3>We match the yacht</h3><p>We recommend the right boat from our 8-vessel fleet for your group and budget: no platforms, no broker markup.</p></div>
+  <div class="myc-step"><div class="num">Step 3</div><h3>Step aboard</h3><p>Meet us at our Miami River dock, about 10 minutes from Brickell and 15 from Miami Beach, and your captain takes it from there.</p></div>
 </div>"""
 
 
 def patch_index(s):
     if 'href="/destinations"' not in s:
         s = s.replace('<h2>Explore the Fleet &amp; Experiences</h2>',
-                      '<h2>Explore the Fleet &amp; Experiences</h2>\n          <p>Choose by place on the <a href="/destinations">destinations</a> pages &mdash; the sandbar, Star Island, Miami Beach, South Beach and Brickell &mdash; or by date on the <a href="/events">Miami event weeks</a> pages. Questions first? The <a href="/faq">FAQ</a> answers the ones we hear most, and <a href="/book">booking</a> takes one message.</p>', 1)
+                      '<h2>Explore the Fleet &amp; Experiences</h2>\n          <p>Choose by place on the <a href="/destinations">destinations</a> pages, the sandbar, Star Island, Miami Beach, South Beach and Brickell, or by date on the <a href="/events">Miami event weeks</a> pages. Questions first? The <a href="/faq">FAQ</a> answers the ones we hear most, and <a href="/book">booking</a> takes one message.</p>', 1)
     if "TODO(owner): reviews" not in s:
         s = s.replace('<section class="testimonial-section">', '<!-- TODO(owner): reviews: the testimonials below predate this rebuild; confirm they are real guests, or replace with Google reviews / a Google Business Profile link. Never fabricate reviews or ratings. -->\n      <section class="testimonial-section">', 1)
     # Google reviews (verbatim, from chrome.REVIEWS) right after the fleet grid; re-rendered on every run
@@ -215,7 +219,7 @@ def patch_services(s):
     events_p = ('<h2 id="events">Miami events on a yacht</h2>\n'
                 '<p>The big weeks on the Miami calendar are the best weeks to be on the water. Art Basel, spring break and Grand Prix weekend use our regular prices. New Year\'s Eve and New Year\'s Day are priced separately. Each page below has the dates and how a 4-hour charter fits around them, or see <a href="/events">all event weeks</a>.</p>')
     s = s.replace('<h2 id="events">Miami events on a yacht</h2>\n<p>The big weeks on the Miami calendar are the best weeks to be on the water, and we charge the same prices every week of the year. Each page below has the dates and how a 4-hour charter fits around them.</p>', events_p, 1)
-    s = s.replace('<h2 id="events">Miami events on a yacht</h2>\n<p>The big weeks on the Miami calendar are the best weeks to be on the water, and we charge the same prices every week of the year. Each page below has the dates and how a 4-hour charter fits around them &mdash; or see <a href="/events">all event weeks</a>.</p>', events_p, 1)
+    s = s.replace('<h2 id="events">Miami events on a yacht</h2>\n<p>The big weeks on the Miami calendar are the best weeks to be on the water, and we charge the same prices every week of the year. Each page below has the dates and how a 4-hour charter fits around them, or see <a href="/events">all event weeks</a>.</p>', events_p, 1)
     return s
 
 
@@ -277,7 +281,7 @@ def contact_lead_section():
             '        <div class="myc-wrap">\n'
             '          <div class="myc-lead">\n'
             '            <h2 id="myc-lead-h">Send us your date</h2>\n'
-            '            <p class="myc-lead-p">Four details and we reply by WhatsApp or phone &mdash; usually in minutes &mdash; with the yachts available for your group.</p>\n'
+            '            <p class="myc-lead-p">Four details and we reply by WhatsApp or phone, usually in minutes, with the yachts available for your group.</p>\n'
             '            ' + chrome.lead_form("contact", prefix="c", page="Contact", template=CONTACT_TPL).replace("\n", "\n            ") + '\n'
             '          </div>\n'
             '        </div>\n'

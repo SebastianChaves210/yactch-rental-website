@@ -7,7 +7,7 @@ Every function returns an HTML string with final (clean) URLs and root-absolute 
 import html as H
 import json
 from ia import (FLEET, PAGES, EXPERIENCES, DESTINATIONS, EVENTS, GUIDES, SITE, TEL, PHONE_DISPLAY, PHONE_SCHEMA, EMAIL,
-                ADDRESS_LINE, ADDRESS_CITY, MAPS_URL, INSTAGRAM, LOGO, YEAR, wa_for, wa_url, url_of, lang_target,
+                ADDRESS_LINE, ADDRESS_CITY, MAPS_URL, MAPS_CID, INSTAGRAM, LOGO, YEAR, wa_for, wa_url, url_of, lang_target,
                 price_str, section_crumb)
 
 # ---------------------------------------------------------------- labels per language
@@ -446,12 +446,17 @@ def jsonld(obj):
     return '<script type="application/ld+json">\n' + json.dumps(obj, indent=1, ensure_ascii=False) + '\n</script>'
 
 
-def org_jsonld(include_business=True, website=False):
+# Film register. Published JSON-LD on this page is left alone, including the Maps short link.
+SAME_AS_SKIP = frozenset({"yacht-photoshoot-miami"})
+
+
+def org_jsonld(include_business=True, website=False, old=None):
     """Site-wide Organization (+ LocalBusiness unless the page already defines it, + WebSite on the home page)."""
+    maps = MAPS_URL if old in SAME_AS_SKIP else MAPS_CID
     graph = [
             {"@type": "Organization", "@id": SITE + "/#organization", "name": "Miami Yacht Collective", "url": SITE + "/",
              "logo": SITE + "/images/main-boat-logo-transparent.png", "telephone": PHONE_SCHEMA, "email": EMAIL,
-             "sameAs": [INSTAGRAM, MAPS_URL],
+             "sameAs": [INSTAGRAM, maps],
              "contactPoint": {"@type": "ContactPoint", "telephone": PHONE_SCHEMA, "contactType": "reservations",
                               "availableLanguage": ["English", "Spanish"], "areaServed": "US"}},
             {"@type": "LocalBusiness", "@id": SITE + "/#business", "name": "Miami Yacht Collective", "url": SITE + "/",
@@ -460,7 +465,7 @@ def org_jsonld(include_business=True, website=False):
              "address": {"@type": "PostalAddress", "streetAddress": ADDRESS_LINE, "addressLocality": "Miami", "addressRegion": "FL",
                          "postalCode": "33136", "addressCountry": "US"},
              "geo": {"@type": "GeoCoordinates", "latitude": 25.7802006, "longitude": -80.2090659},
-             "sameAs": [INSTAGRAM, MAPS_URL],
+             "sameAs": [INSTAGRAM, maps],
              "openingHoursSpecification": {"@type": "OpeningHoursSpecification",
                                            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
                                            "opens": "00:00", "closes": "23:59"}},
