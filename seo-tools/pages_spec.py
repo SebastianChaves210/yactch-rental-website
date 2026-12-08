@@ -73,18 +73,18 @@ P = {
 
 STEPS_EN = """<div class="myc-steps">
   <div class="myc-step"><div class="num">Step 1</div><h3>Call or WhatsApp</h3><p>Tell us your date, group size and the occasion. We answer 24/7 and check live availability while you&rsquo;re on the line.</p></div>
-  <div class="myc-step"><div class="num">Step 2</div><h3>We match the yacht</h3><p>We recommend the right boat from our 8-vessel fleet for your group and budget &mdash; no platforms, no broker markup.</p></div>
-  <div class="myc-step"><div class="num">Step 3</div><h3>Step aboard</h3><p>Meet us at our Miami River dock &mdash; about 10 minutes from Brickell and 15 from Miami Beach &mdash; and your captain takes it from there.</p></div>
+  <div class="myc-step"><div class="num">Step 2</div><h3>We match the yacht</h3><p>We recommend the right boat from our 8-vessel fleet for your group and budget: no platforms, no broker markup.</p></div>
+  <div class="myc-step"><div class="num">Step 3</div><h3>Step aboard</h3><p>Meet us at our Miami River dock, about 10 minutes from Brickell and 15 from Miami Beach, and your captain takes it from there.</p></div>
 </div>"""
 STEPS_ES = """<div class="myc-steps">
   <div class="myc-step"><div class="num">Paso 1</div><h3>Llame o escriba por WhatsApp</h3><p>Díganos la fecha, cuántos son y la ocasión. Atendemos 24/7 en español y revisamos la disponibilidad real mientras hablamos.</p></div>
-  <div class="myc-step"><div class="num">Paso 2</div><h3>Elegimos el yate</h3><p>Le recomendamos el barco ideal de nuestra flota de 8 embarcaciones según su grupo y presupuesto &mdash; sin plataformas ni comisiones de intermediarios.</p></div>
-  <div class="myc-step"><div class="num">Paso 3</div><h3>Suba a bordo</h3><p>Nos vemos en nuestro muelle del río Miami &mdash; a unos 10 minutos de Brickell y 15 de Miami Beach &mdash; y su capitán se encarga del resto.</p></div>
+  <div class="myc-step"><div class="num">Paso 2</div><h3>Elegimos el yate</h3><p>Le recomendamos el barco ideal de nuestra flota de 8 embarcaciones según su grupo y presupuesto: sin plataformas ni comisiones de intermediarios.</p></div>
+  <div class="myc-step"><div class="num">Paso 3</div><h3>Suba a bordo</h3><p>Nos vemos en nuestro muelle del río Miami, a unos 10 minutos de Brickell y 15 de Miami Beach, y su capitán se encarga del resto.</p></div>
 </div>"""
 STEPS_PT = """<div class="myc-steps">
   <div class="myc-step"><div class="num">Passo 1</div><h3>Ligue ou mande WhatsApp</h3><p>Diga a data, quantas pessoas e a ocasião. Atendemos 24 horas, em inglês e espanhol, e conferimos a disponibilidade na hora.</p></div>
-  <div class="myc-step"><div class="num">Passo 2</div><h3>Escolhemos o iate</h3><p>Indicamos o barco certo da nossa frota de 8 embarcações para o seu grupo e orçamento &mdash; sem plataformas nem comissão de intermediários.</p></div>
-  <div class="myc-step"><div class="num">Passo 3</div><h3>Embarque</h3><p>Encontro no nosso píer no Miami River &mdash; cerca de 10 minutos de Brickell e 15 de Miami Beach &mdash; e o capitão cuida do resto.</p></div>
+  <div class="myc-step"><div class="num">Passo 2</div><h3>Escolhemos o iate</h3><p>Indicamos o barco certo da nossa frota de 8 embarcações para o seu grupo e orçamento: sem plataformas nem comissão de intermediários.</p></div>
+  <div class="myc-step"><div class="num">Passo 3</div><h3>Embarque</h3><p>Encontro no nosso píer no Miami River, cerca de 10 minutos de Brickell e 15 de Miami Beach, e o capitão cuida do resto.</p></div>
 </div>"""
 
 PAGES = []
@@ -97,7 +97,7 @@ PAGES.append(dict(
     desc="A private Star Island boat tour in Miami: cruise past the celebrity homes of Star, Palm and Hibiscus Islands and the Millionaire's Row waterfront on your own yacht. Captain and crew included, from $1,500 for 4 hours.",
     h1="Private Star Island Boat Tour in Miami",
     crumb="Star Island Boat Tour",
-    lede="See the celebrity mansions of Star Island, Palm Island and Hibiscus Island from your own private yacht &mdash; no ticket line, no crowd, no shared deck. Captain and crew included, from $1,500 for 4 hours.",
+    lede="See the celebrity mansions of Star Island, Palm Island and Hibiscus Island from your own private yacht: no ticket line, no crowd, no shared deck. Captain and crew included, from $1,500 for 4 hours.",
     facts=[("Starting at", "$1,500 / 4 hrs"), ("Route", "Star Island, Fisher Island &amp; the skyline"), ("Booking", "Call or WhatsApp, 24/7")],
     og=P["lchaim_fisher"][0],
     wa="Hi! I'd like to book a private Star Island boat tour in Miami. My date:",
@@ -156,7 +156,7 @@ PAGES.append(dict(
     desc="Staying in South Beach? Private yacht and boat rentals board 15 minutes away on the Miami River and cruise Star Island, Fisher Island and the skyline. Captain and crew included, from $1,500 for 4 hours.",
     h1="Yacht Rental for South Beach",
     crumb="South Beach",
-    lede="Private yachts and boats for South Beach visitors &mdash; board on the Miami River about 15 minutes from Ocean Drive, cruise past Star Island and Fisher Island, and be back for dinner. Captain and crew included, from $1,500 for 4 hours.",
+    lede="Private yachts and boats for South Beach visitors: board on the Miami River about 15 minutes from Ocean Drive, cruise past Star Island and Fisher Island, and be back for dinner. Captain and crew included, from $1,500 for 4 hours.",
     facts=[("Starting at", "$1,500 / 4 hrs"), ("From South Beach", "About 15 minutes to the dock"), ("Booking", "Call or WhatsApp, 24/7")],
     og=P["isabella_aerial"][0],
     wa="Hi! I'm staying in South Beach and I'd like to rent a yacht. My date:",

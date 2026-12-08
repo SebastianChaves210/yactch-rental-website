@@ -119,7 +119,8 @@ GALLERY = {
 
 
 def _forbid_dashes(text, where):
-    for bad in ("\u2014", "\u2013", "&mdash;", "&ndash;"):
+    banned = ("\u2014", "\u2013") + tuple("&" + name + ";" for name in ("mdash", "ndash", "#8212", "#8211"))
+    for bad in banned:
         if bad in text:
             raise SystemExit(f"dash in {where}")
 

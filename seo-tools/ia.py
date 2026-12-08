@@ -29,7 +29,8 @@ EMAIL_BRANDED = "info@miamiyachtcollective.com"
 EMAIL = EMAIL_BRANDED
 ADDRESS_LINE = "668 NW N River Dr"
 ADDRESS_CITY = "Miami, FL 33136"
-MAPS_URL = "https://maps.app.goo.gl/7bYMugMBFHaZruoW8"
+MAPS_URL = "https://maps.app.goo.gl/7bYMugMBFHaZruoW8"  # footer, reviews and departure links
+MAPS_CID = "https://www.google.com/maps?cid=936319882929736271"  # Organization and LocalBusiness sameAs
 INSTAGRAM = "https://www.instagram.com/miamiyachtcollective/"
 LOGO = "/images/main-boat-logo-420.webp"
 LOGO_PNG = "/images/main-boat-logo-transparent.png"
