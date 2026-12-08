@@ -631,11 +631,11 @@ def build_all(only=None):
           </ol>
           <h2>The route of a Star Island boat tour</h2>
           <p>A Star Island boat tour with us starts at our Miami River dock at 668 NW North River Dr. From there the yacht heads down the Miami River, under the downtown bridges and out past Brickell Key, with the Brickell towers on both sides. At the mouth of the river, PortMiami and the cruise ships docked there come into view as the boat reaches Biscayne Bay.</p>
-          <p>Out on the bay, the captain takes you past Palm Island and Hibiscus Island to Star Island, which sits just east of those two, south of the MacArthur Causeway. The boat moves slowly along the channels in front of the waterfront houses, so you can look from your own deck. If you would like Fisher Island too, the captain can add it. Then it is back up the river to the same dock. The captain picks the exact line for the day's conditions.</p>
+          <p>Out on the bay, the captain takes you past Palm Island and Hibiscus Island to Star Island, which sits just east of those two, north of the MacArthur Causeway. The boat moves slowly along the channels in front of the waterfront houses, so you can look from your own deck. If you would like Fisher Island too, the captain can add it. Then it is back up the river to the same dock. The captain picks the exact line for the day's conditions.</p>
           <h2>What you pass on the way</h2>
           <ul>
 <li><strong>Star Island:</strong> A man-made island in Biscayne Bay, in the city of Miami Beach. It was built by dredging sand from the bay and completed in 1922, and it is a gated island, so the water is the way to see the houses on it.</li>
-<li><strong>Palm Island and Hibiscus Island:</strong> Star Island's two neighbors to the west, just south of the MacArthur Causeway, lined with waterfront homes.</li>
+<li><strong>Palm Island and Hibiscus Island:</strong> Star Island's two neighbors to the west, just north of the MacArthur Causeway, lined with waterfront homes.</li>
 <li><strong>Millionaire's Row:</strong> The nickname that Miami sightseeing cruises use for the run of island mansions around Star, Palm and Hibiscus Islands.</li>
 <li><strong>PortMiami:</strong> The cruise and cargo port on an island in central Biscayne Bay, between downtown Miami and Miami Beach. Ships reach it through Government Cut, and the route out of the Miami River passes the port and its docked ships.</li>
 <li><strong>Fisher Island:</strong> A private residential island east of PortMiami, on the south side of Government Cut. There is no road to it, so it is reached by ferry.</li>
