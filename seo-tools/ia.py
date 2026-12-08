@@ -320,7 +320,7 @@ def wa_for(old):
 
 # ---------------------------------------------------------------- meta descriptions (<=155 chars, applied sitewide 2026-10-28)
 DESCRIPTIONS = {
-    "index": "Private yacht charters from the Miami River, captain and crew included. The best yacht deals in Miami: 50' Isabella $1,500 for 4 hours. Book by call or text.",
+    "index": "Private yacht charters from the Miami River, captain and crew included. Best yacht deals in Miami: 50' Isabella $1,500 for 4 hours. Book by call or text.",
     "yacht": 'The full Miami Yacht Collective fleet: 8 private yachts and boats, 25 to 85 ft, from $1,500 for 4 hours with captain and crew. Compare and book direct.',
     "services": 'Private yacht experiences in Miami: parties, birthdays, bachelorettes, sunset cruises, sandbar days and corporate events. Crew included, from $1,500.',
     "about": 'A small, hand-picked yacht charter fleet departing the Miami River. Direct to the captain, no platforms, no booking fees. Call or WhatsApp to book.',
