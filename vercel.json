@@ -976,6 +976,11 @@
       "statusCode": 301
     },
     {
+      "source": "/experiences/wedding-reception-yacht-miami.html",
+      "destination": "/experiences/wedding-reception-yacht-miami",
+      "statusCode": 301
+    },
+    {
       "source": "/experiences/private-sunset-cruise-miami.html",
       "destination": "/experiences/private-sunset-cruise-miami",
       "statusCode": 301
@@ -1245,6 +1250,10 @@
     {
       "source": "/experiences/wedding-yacht-charter-miami",
       "destination": "/experiences/wedding-yacht-charter-miami.html"
+    },
+    {
+      "source": "/experiences/wedding-reception-yacht-miami",
+      "destination": "/experiences/wedding-reception-yacht-miami.html"
     },
     {
       "source": "/experiences/private-sunset-cruise-miami",

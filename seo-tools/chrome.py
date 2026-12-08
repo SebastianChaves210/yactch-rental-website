@@ -54,12 +54,15 @@ T = {
 EXP_LABELS = {
     "en": {"birthday-yacht-party-miami": "Birthday", "bachelorette-yacht-party-miami": "Bachelorette", "bachelor-party-yacht-miami": "Bachelor",
            "proposal-yacht-charter-miami": "Proposal", "corporate-yacht-charter-miami": "Corporate", "wedding-yacht-charter-miami": "Wedding",
+           "wedding-reception-yacht-miami": "Reception",
            "private-sunset-cruise-miami": "Sunset Cruise", "yacht-party-miami": "Yacht Party", "party-boat-rental-miami": "Party Boat"},
     "es": {"birthday-yacht-party-miami": "Cumpleaños", "bachelorette-yacht-party-miami": "Despedida de soltera", "bachelor-party-yacht-miami": "Despedida de soltero",
            "proposal-yacht-charter-miami": "Pedida de mano", "corporate-yacht-charter-miami": "Empresas", "wedding-yacht-charter-miami": "Bodas",
+           "wedding-reception-yacht-miami": "Recepción",
            "private-sunset-cruise-miami": "Paseo al atardecer", "yacht-party-miami": "Fiesta en yate", "party-boat-rental-miami": "Barco de fiesta"},
     "pt-BR": {"birthday-yacht-party-miami": "Aniversário", "bachelorette-yacht-party-miami": "Despedida de solteira", "bachelor-party-yacht-miami": "Despedida de solteiro",
            "proposal-yacht-charter-miami": "Pedido de casamento", "corporate-yacht-charter-miami": "Corporativo", "wedding-yacht-charter-miami": "Casamento",
+           "wedding-reception-yacht-miami": "Recepção",
            "private-sunset-cruise-miami": "Pôr do sol", "yacht-party-miami": "Festa em iate", "party-boat-rental-miami": "Barco de festa"},
 }
 DEST_LABELS = {
