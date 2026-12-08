@@ -599,7 +599,7 @@ def faq_page():
             ("Do prices go up on holidays or event weeks?", "Not for event weeks. Our prices are the same on regular dates, including Art Basel, spring break, Miami Music Week, Ultra and Grand Prix weekend. New Year's Eve and New Year's Day are priced separately: $8,000 for the 75' Aicon and $12,000 for the 85' Empire II, with jet skis included. Ask for a quote on the 50' Isabella."),
         ]),
         ("booking", "Booking", [
-            ("How do I book?", f"Call or WhatsApp {PHONE_DISPLAY} — we answer 24/7 and most charters are confirmed in under 10 minutes. No web forms, no platform fees, no broker markup."),
+            ("How do I book?", f"Call or WhatsApp {PHONE_DISPLAY}. We answer 24/7 and most charters are confirmed in under 10 minutes. No platform fees, no broker markup."),
             ("How far ahead should we book?", "Call or WhatsApp as soon as you have a date. We check live availability while you're on the line and can hold the yacht the same day. Weekends, sunset slots and event weeks fill first."),
             ("How do I get an exact quote?", f"Call or WhatsApp {PHONE_DISPLAY} with your date, group size and how many hours you want. We quote on the spot, 24/7."),
             ("Do you speak Spanish?", "Yes. We book and run charters in English and Spanish. Nobody on the team speaks Portuguese, but our <a href=\"/aluguel-de-iate-em-miami\" lang=\"pt-BR\">Portuguese page</a> explains how to book in English or Spanish."),
