@@ -371,6 +371,46 @@
       "statusCode": 301
     },
     {
+      "source": "/pay/yamaha-255xd.html",
+      "destination": "/prices",
+      "statusCode": 301
+    },
+    {
+      "source": "/pay/yamaha-255xd.html/",
+      "destination": "/prices",
+      "statusCode": 301
+    },
+    {
+      "source": "/pay/yamaha-255xd",
+      "destination": "/prices",
+      "statusCode": 301
+    },
+    {
+      "source": "/pay/yamaha-255xd/",
+      "destination": "/prices",
+      "statusCode": 301
+    },
+    {
+      "source": "/pay/axopar-brabus.html",
+      "destination": "/prices",
+      "statusCode": 301
+    },
+    {
+      "source": "/pay/axopar-brabus.html/",
+      "destination": "/prices",
+      "statusCode": 301
+    },
+    {
+      "source": "/pay/axopar-brabus",
+      "destination": "/prices",
+      "statusCode": 301
+    },
+    {
+      "source": "/pay/axopar-brabus/",
+      "destination": "/prices",
+      "statusCode": 301
+    },
+    {
       "source": "/yacht.html",
       "destination": "/yachts",
       "statusCode": 301
@@ -1116,11 +1156,6 @@
       "statusCode": 301
     },
     {
-      "source": "/pay/axopar-brabus.html",
-      "destination": "/pay/axopar-brabus",
-      "statusCode": 301
-    },
-    {
       "source": "/pay/azimut-lchaim.html",
       "destination": "/pay/azimut-lchaim",
       "statusCode": 301
@@ -1143,11 +1178,6 @@
     {
       "source": "/pay.html",
       "destination": "/pay",
-      "statusCode": 301
-    },
-    {
-      "source": "/pay/yamaha-255xd.html",
-      "destination": "/pay/yamaha-255xd",
       "statusCode": 301
     }
   ],
@@ -1379,10 +1409,6 @@
       "destination": "/pay/anvera.html"
     },
     {
-      "source": "/pay/axopar-brabus",
-      "destination": "/pay/axopar-brabus.html"
-    },
-    {
       "source": "/pay/azimut-lchaim",
       "destination": "/pay/azimut-lchaim.html"
     },
@@ -1393,10 +1419,6 @@
     {
       "source": "/pay",
       "destination": "/pay/index.html"
-    },
-    {
-      "source": "/pay/yamaha-255xd",
-      "destination": "/pay/yamaha-255xd.html"
     }
   ]
 }

@@ -439,7 +439,7 @@ def write_vercel():
     }
     for src, tgt in legacy.items():
         add(src + ".html", PAGES[tgt]["url"]); add(src, PAGES[tgt]["url"])
-    # These /pay/ URLs 301 to a public yacht page. robots.txt Allows each one.
+    # Retired /pay/ URLs 301 to a public page. robots.txt Allows each one.
     for src, dst in PAY_PUBLIC_301:
         add(src, dst)
     # every page: old .html and old extensionless slug -> final URL
@@ -472,9 +472,13 @@ def write_vercel():
     return json.dumps(vj, indent=2, ensure_ascii=False) + "\n"
 
 
-# Old /pay/ URLs that 301 to a public yacht page. Each path, including the
-# .html spelling and the deposit variants, is an Allow in robots.txt.
-# Disallow: /pay/ still covers the live payment pages.
+# Old /pay/ URLs that 301 to a public page. Each path, including the
+# .html spelling, the trailing slash, and the deposit variants, is an Allow
+# in robots.txt. Disallow: /pay/ still covers the live payment pages.
+#
+# The 25' Yamaha and 28' Axopar pay pages were removed because their Stripe
+# links still charge $1,000 and $1,200, under the $1,500 floor. Every spelling
+# 301s to /prices. The yacht pages stay up and book through WhatsApp.
 PAY_PUBLIC_301 = (
     ("/pay/acgua-alberti.html", "/yachts/85-empire"),
     ("/pay/acgua-alberti", "/yachts/85-empire"),
@@ -492,6 +496,14 @@ PAY_PUBLIC_301 = (
     ("/pay/ferretti", "/yachts/75-aicon"),
     ("/pay/aicon-75.html", "/yachts/75-aicon"),
     ("/pay/aicon-75", "/yachts/75-aicon"),
+    ("/pay/yamaha-255xd.html", "/prices"),
+    ("/pay/yamaha-255xd.html/", "/prices"),
+    ("/pay/yamaha-255xd", "/prices"),
+    ("/pay/yamaha-255xd/", "/prices"),
+    ("/pay/axopar-brabus.html", "/prices"),
+    ("/pay/axopar-brabus.html/", "/prices"),
+    ("/pay/axopar-brabus", "/prices"),
+    ("/pay/axopar-brabus/", "/prices"),
 )
 
 
@@ -560,8 +572,8 @@ def write_robots():
 # Block Webflow template artifacts that should not be indexed.
 # /search is allowed: the page is noindex, and Google has to fetch it to see that.
 # Disallow: /pay/ keeps the live payment pages out of the crawl.
-# Allow each old /pay URL that 301s to a public yacht page, including the
-# .html and deposit spellings, so Google can follow that redirect.
+# Allow each old /pay URL that 301s to a public page, including the
+# .html, trailing-slash and deposit spellings, so Google can follow that redirect.
 {allows}Disallow: /pay/
 Disallow: /detail_category.html
 Disallow: /detail_guest.html

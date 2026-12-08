@@ -4,8 +4,8 @@ Allow: /
 # Block Webflow template artifacts that should not be indexed.
 # /search is allowed: the page is noindex, and Google has to fetch it to see that.
 # Disallow: /pay/ keeps the live payment pages out of the crawl.
-# Allow each old /pay URL that 301s to a public yacht page, including the
-# .html and deposit spellings, so Google can follow that redirect.
+# Allow each old /pay URL that 301s to a public page, including the
+# .html, trailing-slash and deposit spellings, so Google can follow that redirect.
 Allow: /pay/acgua-alberti.html
 Allow: /pay/acgua-alberti
 Allow: /pay/acgua-alberti-deposit-1000.html
@@ -22,6 +22,14 @@ Allow: /pay/ferretti.html
 Allow: /pay/ferretti
 Allow: /pay/aicon-75.html
 Allow: /pay/aicon-75
+Allow: /pay/yamaha-255xd.html
+Allow: /pay/yamaha-255xd.html/
+Allow: /pay/yamaha-255xd
+Allow: /pay/yamaha-255xd/
+Allow: /pay/axopar-brabus.html
+Allow: /pay/axopar-brabus.html/
+Allow: /pay/axopar-brabus
+Allow: /pay/axopar-brabus/
 Disallow: /pay/
 Disallow: /detail_category.html
 Disallow: /detail_guest.html
@@ -50,8 +58,8 @@ Allow: /
 # Block Webflow template artifacts that should not be indexed.
 # /search is allowed: the page is noindex, and Google has to fetch it to see that.
 # Disallow: /pay/ keeps the live payment pages out of the crawl.
-# Allow each old /pay URL that 301s to a public yacht page, including the
-# .html and deposit spellings, so Google can follow that redirect.
+# Allow each old /pay URL that 301s to a public page, including the
+# .html, trailing-slash and deposit spellings, so Google can follow that redirect.
 Allow: /pay/acgua-alberti.html
 Allow: /pay/acgua-alberti
 Allow: /pay/acgua-alberti-deposit-1000.html
@@ -68,6 +76,14 @@ Allow: /pay/ferretti.html
 Allow: /pay/ferretti
 Allow: /pay/aicon-75.html
 Allow: /pay/aicon-75
+Allow: /pay/yamaha-255xd.html
+Allow: /pay/yamaha-255xd.html/
+Allow: /pay/yamaha-255xd
+Allow: /pay/yamaha-255xd/
+Allow: /pay/axopar-brabus.html
+Allow: /pay/axopar-brabus.html/
+Allow: /pay/axopar-brabus
+Allow: /pay/axopar-brabus/
 Disallow: /pay/
 Disallow: /detail_category.html
 Disallow: /detail_guest.html
