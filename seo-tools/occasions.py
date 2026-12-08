@@ -459,8 +459,8 @@ def build_all(only=None):
 
     pages.append(dict(
         old="wedding-yacht-charter-miami",
-        title="Wedding Yacht Rentals Miami | From $1,500",
-        desc="Wedding yacht rentals in Miami, private charter. Ceremonies on board welcome. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours.",
+        title="Wedding Yacht Rental Miami | Private Charter From $1,500",
+        desc="Private wedding yacht charters in Miami with captain and crew included. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours.",
         service="Wedding yacht rentals in Miami",
         service_type="Wedding yacht charter in Miami",
         image=GALLERY["wedding"][0][0],
@@ -607,8 +607,8 @@ def build_all(only=None):
 
     pages.append(dict(
         old="star-island-boat-tour-miami",
-        title="Star Island Celebrity Homes Boat Tour | Miami",
-        desc="Private Star Island boat tour of the celebrity homes. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for a 4 hour private charter.",
+        title="Private Star Island Boat Tour Miami | From $1,500",
+        desc="See the Star Island celebrity homes from your own private yacht. Captain and crew included, leaving from the Miami River. Isabella $1,500 for 4 hours.",
         service="Star Island celebrity homes boat tour",
         image=GALLERY["star"][0][0],
         og_alt="View from the bow of the 50' Isabella on a Star Island boat tour",
@@ -661,8 +661,8 @@ def build_all(only=None):
 
     pages.append(dict(
         old="bachelorette-yacht-party-miami",
-        title="Bachelorette Yacht Party Miami | From $1,500",
-        desc="Bachelorette yacht party in Miami on a private yacht. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000. Jet skis are $150 extra.",
+        title="Bachelorette Yacht Party Miami | Private From $1,500",
+        desc="Private bachelorette yacht party in Miami. Your own boat with captain and crew: 50' Isabella $1,500, 75' Aicon $3,500 for 4 hours. Jet skis $150 extra.",
         service="Bachelorette yacht party in Miami",
         image=GALLERY["bachelorette"][0][0],
         og_alt="Flybridge lounge of the 50' Isabella for a bachelorette yacht party",
