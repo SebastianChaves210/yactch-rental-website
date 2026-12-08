@@ -124,6 +124,9 @@ def strip_hub_crumb(s, old):
 
 def transform(old, s):
     """Apply the new chrome + final URLs to a legacy page. Returns the new document."""
+    # Film register. Leave the published page byte-for-byte, including its JSON-LD.
+    if old in chrome.SAME_AS_SKIP:
+        return s
     lang = lang_of(s)
     yacht = ia.FLEET_BY_OLD.get(old)
     already = 'class="myc-header"' in s
@@ -168,7 +171,8 @@ def transform(old, s):
     s = re.sub(r'<a([^>]*?)href="#"([^>]*?)data-modal', lambda m: f'<a{m.group(1)}href="{wa}"{m.group(2)}data-modal', s)
     s = re.sub(r'<a([^>]*?)data-modal([^>]*?)href="#"', lambda m: f'<a{m.group(1)}data-modal{m.group(2)}href="{wa}"', s)
     # --- site-wide Organization (+ LocalBusiness unless the page already defines it, + WebSite on the home page)
-    if "/#organization" not in s:
+    # The photoshoot page keeps its published JSON-LD. Do not stamp MAPS_CID onto it.
+    if "/#organization" not in s and old not in chrome.SAME_AS_SKIP:
         defines_business = '"streetAddress"' in s
         s = s.replace("</head>", chrome.org_jsonld(include_business=not defines_business, website=(old == "index")) + "\n</head>", 1)
     s = strip_hub_crumb(s, old)
