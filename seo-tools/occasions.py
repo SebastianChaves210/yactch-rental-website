@@ -626,7 +626,7 @@ def build_all(only=None):
           <ol class="myc-timeline">
             <li><span class="t">Board</span><strong>Miami River dock</strong><p>668 NW North River Dr, Miami, FL 33136. About 10 minutes from Brickell and about 15 from Miami Beach.</p></li>
             <li><span class="t">Islands</span><strong>Star, Palm and Hibiscus</strong><p>Waterfront houses behind the seawalls, seen from your own deck. The captain points homes out. Ask if you want a name. We do not publish a list of who lives where.</p></li>
-            <li><span class="t">Optional</span><strong>Fisher Island and the skyline</strong><p>Worth it on the longer charter. The shipping channel and South Beach sit across the water.</p></li>
+            <li><span class="t">Optional</span><strong>Fisher Island and the skyline</strong><p>Worth taking the full 4 hours for. The shipping channel and South Beach sit across the water.</p></li>
             <li><span class="t">Back</span><strong>The same dock</strong><p>A sunset timing works well on this route. See <a href="/experiences/private-sunset-cruise-miami">private sunset cruises</a> if the light matters more than the houses.</p></li>
           </ol>
         """,
