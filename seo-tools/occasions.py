@@ -629,6 +629,21 @@ def build_all(only=None):
             <li><span class="t">Optional</span><strong>Fisher Island and the skyline</strong><p>Worth taking the full 4 hours for. The shipping channel and South Beach sit across the water.</p></li>
             <li><span class="t">Back</span><strong>The same dock</strong><p>A sunset timing works well on this route. See <a href="/experiences/private-sunset-cruise-miami">private sunset cruises</a> if the light matters more than the houses.</p></li>
           </ol>
+          <h2>The route of a Star Island boat tour</h2>
+          <p>A Star Island boat tour with us starts at our Miami River dock at 668 NW North River Dr. From there the yacht heads down the Miami River, under the downtown bridges and out past Brickell Key, with the Brickell towers on both sides. At the mouth of the river, PortMiami and the cruise ships docked there come into view as the boat reaches Biscayne Bay.</p>
+          <p>Out on the bay, the captain takes you past Palm Island and Hibiscus Island to Star Island, which sits just east of those two, north of the MacArthur Causeway. The boat moves slowly along the channels in front of the waterfront houses, so you can look from your own deck. If you would like Fisher Island too, the captain can add it. Then it is back up the river to the same dock. The captain picks the exact line for the day's conditions.</p>
+          <h2>What you pass on the way</h2>
+          <ul>
+<li><strong>Star Island:</strong> A man-made island in Biscayne Bay, in the city of Miami Beach. It was built by dredging sand from the bay and completed in 1922, and it is a gated island, so the water is the way to see the houses on it.</li>
+<li><strong>Palm Island and Hibiscus Island:</strong> Star Island's two neighbors to the west, just north of the MacArthur Causeway, lined with waterfront homes.</li>
+<li><strong>Millionaire's Row:</strong> The nickname that Miami sightseeing cruises use for the run of island mansions around Star, Palm and Hibiscus Islands.</li>
+<li><strong>PortMiami:</strong> The cruise and cargo port on an island in central Biscayne Bay, between downtown Miami and Miami Beach. Ships reach it through Government Cut, and the route out of the Miami River passes the port and its docked ships.</li>
+<li><strong>Fisher Island:</strong> A private residential island east of PortMiami, on the south side of Government Cut. There is no road to it, so it is reached by ferry.</li>
+<li><strong>The Miami skyline:</strong> The downtown and Brickell towers, seen from the river on the way out and from the bay.</li>
+          </ul>
+          <h2>Best time for a Star Island boat tour</h2>
+          <p>Late afternoon into sunset is a good time for this route, because the low sun lights up the houses and the skyline. Sunset in Miami runs from about 5:30 pm in early December to about 8:15 pm in late June, so tell us your date and we will suggest a boarding time. For a sunset on this water, see our <a href="/experiences/private-sunset-cruise-miami">private sunset cruises</a>.</p>
+          <p>By season, mid-October to mid-May is South Florida's dry season, with cooler, less humid days and less rain. From May 15 to October 15 is the wet season, when afternoon showers and thunderstorms are common, so a morning charter is the safer bet in those months. Your captain makes the call on conditions on the day. For a month by month guide, read <a href="/guides/best-time-yacht-charter-miami">the best time for a Miami yacht charter</a>.</p>
         """,
         faq=_core_faq(
             "How much is a Star Island celebrity homes boat tour?",
@@ -636,7 +651,11 @@ def build_all(only=None):
             "Each rate is for 4 hours and includes the captain, crew, fuel, taxes and fees. "
             "A 2 hour or 3 hour celebrity homes loop is the same price.",
             [("Is this a guided tour with commentary?",
-              "It is a private charter, not a scripted tour. Your captain knows the bay and the islands and is happy to point things out along the way. There is no microphone script and no shared tour boat.")],
+              "It is a private charter, not a scripted tour. Your captain knows the bay and the islands and is happy to point things out along the way. There is no microphone script and no shared tour boat."),
+             ("What will we see on a Star Island boat tour?",
+              "The waterfront homes on Star Island, Palm Island and Hibiscus Island, seen from the channels in front of them. On the way out of the Miami River you pass Brickell Key and PortMiami with its cruise ships, and the captain can add Fisher Island if you want it. The downtown and Brickell skyline is in view from the river and the bay. You see everything from your own yacht, and the charter does not go ashore or dock at Star Island."),
+             ("What is the best time for a Star Island boat tour?",
+              "Late afternoon into sunset is a good time, because the low sun lights up the houses and the skyline. Sunset in Miami is about 5:30 pm in early December and about 8:15 pm in late June. Mid-October to mid-May is the dry season. In the wet season, May 15 to October 15, mornings are the safer bet because afternoon thunderstorms are common.")],
         ),
         chips=[home, prices, ("/experiences/private-sunset-cruise-miami", "Sunset cruises"),
                ("/destinations/sandbar-yacht-charter-miami", "Nixon's sandbar"),
