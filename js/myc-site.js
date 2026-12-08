@@ -228,6 +228,17 @@
         link_url: url,
         yacht_name: yacht && /^\d{2}' /.test(yacht.value) ? yacht.value : undefined  // fleet names only, not "right yacht for my group"
       }, form);
+      // /book only, after validation and the WhatsApp/email send above. Beacon because a blocked
+      // popup navigates this tab to WhatsApp on the next line; the guard keeps a missing gtag from throwing.
+      if (form.getAttribute('data-page') === 'Book' && typeof gtag === 'function') {
+        try {
+          gtag('event', 'generate_lead', {
+            form_name: 'book',
+            page_location: location.href,
+            transport_type: 'beacon'
+          });
+        } catch (err) { /* analytics must not block the booking */ }
+      }
       if (!win) location.href = url;
     });
   });
