@@ -172,8 +172,7 @@ def yacht_page(b):
     else:
         holiday = " New Year's Eve and New Year's Day are priced separately, so ask for the holiday rate."
     fuel_todo = "<!-- TODO(owner): list what is not included (fuel, gratuity, dockage, water toys) once confirmed -->"
-    duration_html = f'''<option value="4 hours">4 hours — {price}</option>
-                    <option value="longer than 4 hours (please quote)">Longer charter — ask for a quote</option>'''
+    duration_html = f'''<option value="4 hours">4 hours — {price}</option>'''
     if old == "azimut-lchaim":
         extra_note = " The inflatable slide and water toys shown in the gallery are available at an additional cost."
     if old in ia.PUBLISHED_OFFERS:
@@ -185,8 +184,7 @@ def yacht_page(b):
         duration_html = (
             f'<option value="4 hours" selected>4 hours, {price}</option>\n'
             f'                    <option value="2 hours (same price as 4 hours)">2 hours, same price</option>\n'
-            f'                    <option value="3 hours (same price as 4 hours)">3 hours, same price</option>\n'
-            f'                    <option value="longer than 4 hours (please quote)">Longer charter, ask for a quote</option>'
+            f'                    <option value="3 hours (same price as 4 hours)">3 hours, same price</option>'
         )
 
     # --- specs
@@ -272,8 +270,6 @@ def yacht_page(b):
             <div class="myc-tiers is-single">
               <div class="myc-tier is-main"><span class="d">4 hours</span><span class="p">{price}</span><span class="n">Private charter, captain and crew included</span></div>
             </div>
-            <p class="myc-tier-more">Longer charters available, ask for a quote.</p>
-            <!-- TODO(owner): only the 4-hour rate exists today; add 6-hour / 8-hour tiers here once the rates are confirmed -->
             <h3>What the price includes</h3>
             <ul class="myc-check">
 {inc_html}
@@ -601,7 +597,6 @@ def faq_page():
             ("Why do prices differ so much between yachts?", "Size and vessel class drive the rate. A higher price buys more deck space, more luxury and features like the Empire II's jacuzzi, not more people."),
             ("Are there hidden fees or platform markups?", "You book direct with us by phone or WhatsApp — no marketplace platform fees and no broker markup. Confirm the all-in total for your date when you book."),
             ("Do prices go up on holidays or event weeks?", "Not for event weeks. Our prices are the same on regular dates, including Art Basel, spring break, Miami Music Week, Ultra and Grand Prix weekend. New Year's Eve and New Year's Day are priced separately: $8,000 for the 75' Aicon and $12,000 for the 85' Empire II, with jet skis included. Ask for a quote on the 50' Isabella."),
-            ("Can I book 6 or 8 hours?", "Every listed price is for a 4-hour charter. Longer days are quoted on request — tell us what you have in mind when you call or message. <!-- TODO(owner): publish 6h/8h rates when confirmed -->"),
         ]),
         ("booking", "Booking", [
             ("How do I book?", f"Call or WhatsApp {PHONE_DISPLAY} — we answer 24/7 and most charters are confirmed in under 10 minutes. No web forms, no platform fees, no broker markup."),
@@ -613,7 +608,7 @@ def faq_page():
         ("day", "The day on the water", [
             ("Where do charters depart from?", f"From our dock at {DOCK_LONG}, with easy parking and no marina crowds."),
             ("Where can the yacht take us?", "Classic routes cover Biscayne Bay, the Star Island and Fisher Island mansions, swim stops at Nixon's Sandbar, day trips to Stiltsville and sunset skyline cruises. Your captain shapes the route around your group. See the <a href=\"/destinations\">destinations</a> pages."),
-            ("How long is a charter?", "Every charter is 4 hours, which covers a skyline cruise, the islands loop, a swim stop and a sunset finish if you book the late slot."),
+            ("How long is a charter?", "Every charter is 4 hours, which covers a skyline cruise, the islands loop, a swim stop and a sunset finish if you book the late slot. On the 50' Isabella, the 75' Aicon and the 85' Empire II, a 2 hour or 3 hour trip costs the same as 4 hours."),
             ("What should I bring and wear?", "Light clothes with a swimsuit underneath, polarized sunglasses and a hat that fits tight. Wear soft-soled shoes to the dock and expect to go barefoot on board. Use lotion sunscreen rather than spray, which makes decks slippery. Full list in <a href=\"/guides/what-to-bring-yacht-charter-miami\">what to bring on a yacht charter</a>."),
             ("Is the water rough?", "Charters run on Biscayne Bay, which is sheltered from the open ocean by Miami Beach and Key Biscayne. The captain picks the route for the day's conditions."),
             ("What happens if the weather turns?", "Your captain makes the call on the day based on the forecast and conditions on the bay. Ask us about rescheduling terms when you book. <!-- TODO(owner): confirm the weather / rescheduling policy -->"),
@@ -689,8 +684,8 @@ def addons_page():
           <h2>Jet skis</h2>
           <p>Jet skis are $150 extra. Ask for one when you book.</p>
           <h2>Have something specific in mind?</h2>
-          <p>Decorations for a birthday, a photographer for a proposal, a longer day, a particular start time &mdash; tell us what you&rsquo;re planning when you call or message and we&rsquo;ll tell you what we can arrange on the yacht you&rsquo;ve chosen and what it costs. We would rather answer honestly than list things on a page.</p>
-          <!-- TODO(owner): confirm which add-ons MYC actually offers (catering, decorations, photographer, DJ/sound, water toys, extra hours, towels, ice)
+          <p>Decorations for a birthday, a photographer for a proposal, or a particular start time. Tell us what you&rsquo;re planning when you call or message and we&rsquo;ll tell you what we can arrange on the yacht you&rsquo;ve chosen and what it costs. We would rather answer honestly than list things on a page.</p>
+          <!-- TODO(owner): confirm which add-ons MYC actually offers (catering, decorations, photographer, DJ/sound, water toys, towels, ice)
                and their prices. Sub-pages are created only for confirmed services. This page is noindex until then. -->
           <p>Occasion first? Browse <a href="/experiences">all experiences</a>; boat first? Compare the <a href="/yachts">fleet</a> and the <a href="/prices">prices</a>.</p>
           {cta_band("Tell us what you have in mind", "Call or WhatsApp with your date, group size and the extras you&rsquo;re thinking about &mdash; we answer 24/7.", old)}
