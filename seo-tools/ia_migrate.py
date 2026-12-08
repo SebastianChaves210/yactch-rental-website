@@ -200,7 +200,7 @@ def patch_index(s):
         s = s.replace('<h2>Explore the Fleet &amp; Experiences</h2>',
                       '<h2>Explore the Fleet &amp; Experiences</h2>\n          <p>Choose by place on the <a href="/destinations">destinations</a> pages &mdash; the sandbar, Star Island, Miami Beach, South Beach and Brickell &mdash; or by date on the <a href="/events">Miami event weeks</a> pages. Questions first? The <a href="/faq">FAQ</a> answers the ones we hear most, and <a href="/book">booking</a> takes one message.</p>', 1)
     if "TODO(owner): reviews" not in s:
-        s = s.replace('<section class="testimonial-section">', '<!-- TODO(owner): reviews — the testimonials below predate this rebuild; confirm they are real guests, or replace with Google reviews / a Google Business Profile link. Never fabricate reviews or ratings. -->\n      <section class="testimonial-section">', 1)
+        s = s.replace('<section class="testimonial-section">', '<!-- TODO(owner): reviews: the testimonials below predate this rebuild; confirm they are real guests, or replace with Google reviews / a Google Business Profile link. Never fabricate reviews or ratings. -->\n      <section class="testimonial-section">', 1)
     # Google reviews (verbatim, from chrome.REVIEWS) right after the fleet grid; re-rendered on every run
     block = "      " + chrome.reviews_block().replace("\n", "\n      ") + "\n"
     s = REVIEWS_RE.sub("", s)
@@ -232,7 +232,7 @@ def patch_about(s):
         block = ('      <section class="myc-section myc-on-light" id="how-booking-works">\n        <div class="myc-wrap myc-prose" style="max-width:980px">\n'
                  '          <h2>How booking works</h2>\n          ' + STEPS_HTML + '\n'
                  '          <p>Every charter is 4 hours with a licensed captain and crew, the prices are the same on every regular date of the year, and we book in English and Spanish. See the <a href="/faq">FAQ</a> for the rest.</p>\n'
-                 '          <!-- TODO(owner): team and story section — names, roles, years on the water, a photo of the crew. Nothing is published here until supplied. -->\n'
+                 '          <!-- TODO(owner): team and story section: names, roles, years on the water, a photo of the crew. Nothing is published here until supplied. -->\n'
                  '        </div>\n      </section>\n')
         s = s.replace('      <section class="about-feature-photo-section"', block + '      <section class="about-feature-photo-section"', 1)
     return s

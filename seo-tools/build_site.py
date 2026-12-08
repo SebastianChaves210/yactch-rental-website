@@ -149,7 +149,7 @@ def yacht_page(b):
     onboard = c.get("onboard_html") or ""
     amen = "\n".join(f"<li>{esc(a)}</li>" for a in b["amenities"])
     included = [
-        "The whole yacht, private to your group — no tickets, no strangers",
+        "The whole yacht, private to your group: no tickets, no strangers",
         "Licensed captain",
         ("Professional crew" if b.get("crew") is None else f"{'Two' if b['crew'] == 2 else 'One'} professional crew"),
         "4 hours on the water, departing the Miami River dock",
@@ -172,7 +172,7 @@ def yacht_page(b):
     else:
         holiday = " New Year's Eve and New Year's Day are priced separately, so ask for the holiday rate."
     fuel_todo = "<!-- TODO(owner): list what is not included (fuel, gratuity, dockage, water toys) once confirmed -->"
-    duration_html = f'''<option value="4 hours">4 hours — {price}</option>'''
+    duration_html = f'''<option value="4 hours">4 hours, {price}</option>'''
     if old == "azimut-lchaim":
         extra_note = " The inflatable slide and water toys shown in the gallery are available at an additional cost."
     if old in ia.PUBLISHED_OFFERS:
@@ -199,7 +199,7 @@ def yacht_page(b):
     # --- itinerary
     stop = b["stop"]
     if old in ("yamaha-255xd", "axopar-brabus"):
-        cruise = "Run the bay at speed past Star Island and Fisher Island — the ride itself is half the point on this boat."
+        cruise = "Run the bay at speed past Star Island and Fisher Island. The ride itself is half the point on this boat."
     else:
         cruise = "Loop Star Island, Palm and Hibiscus Islands and run down past Fisher Island with the skyline behind you."
     itinerary = [
@@ -294,7 +294,7 @@ def yacht_page(b):
           </section>
           <section id="itinerary">
             <h2>A sample 4-hour charter on the {esc(short)}</h2>
-            <p>Every charter is private, so this is a starting point rather than a schedule. Tell your captain what matters most — the swim stop, the skyline, the sunset — and the day bends around it.</p>
+            <p>Every charter is private, so this is a starting point rather than a schedule. Tell your captain what matters most: the swim stop, the skyline, the sunset. The day bends around it.</p>
             <ol class="myc-timeline">
 {it_html}
             </ol>
@@ -365,7 +365,7 @@ def yacht_page(b):
         </div>
       </section>
 '''
-    doc = shell(old, title=c["title"], desc=ia.DESCRIPTIONS.get(old, c["desc"]), body=body, head_extra=head_extra, yacht=b, og_alt=f"{name}, Miami Yacht Collective" if old == "isabella" else f"{name} — Miami Yacht Collective")
+    doc = shell(old, title=c["title"], desc=ia.DESCRIPTIONS.get(old, c["desc"]), body=body, head_extra=head_extra, yacht=b, og_alt=f"{name}, Miami Yacht Collective" if old == "isabella" else f"{name} | Miami Yacht Collective")
     write(old, doc)
 
 
@@ -595,7 +595,7 @@ def faq_page():
             ("How much does it cost to rent a yacht in Miami?", "The three yachts we feature are $1,500 for the 50' Isabella, $3,500 for the 75' Aicon and $5,000 for the 85' Empire II, for 4 hours, with captain, crew, fuel, taxes and fees included. A 2 hour or 3 hour trip is the same price as 4 hours."),
             ("What's included in the price?", "Every charter includes the yacht, a licensed USCG captain and professional crew. You never drive the boat yourself, and nobody in your group needs a boating license."),
             ("Why do prices differ so much between yachts?", "Size and vessel class drive the rate. A higher price buys more deck space, more luxury and features like the Empire II's jacuzzi, not more people."),
-            ("Are there hidden fees or platform markups?", "You book direct with us by phone or WhatsApp — no marketplace platform fees and no broker markup. Confirm the all-in total for your date when you book."),
+            ("Are there hidden fees or platform markups?", "You book direct with us by phone or WhatsApp, with no marketplace platform fees and no broker markup. Confirm the all-in total for your date when you book."),
             ("Do prices go up on holidays or event weeks?", "Not for event weeks. Our prices are the same on regular dates, including Art Basel, spring break, Miami Music Week, Ultra and Grand Prix weekend. New Year's Eve and New Year's Day are priced separately: $8,000 for the 75' Aicon and $12,000 for the 85' Empire II, with jet skis included. Ask for a quote on the 50' Isabella."),
         ]),
         ("booking", "Booking", [
