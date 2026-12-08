@@ -69,7 +69,7 @@ def process(f):
                 print("  no og:image tag in", f)
             head = OGIMG_EXTRA_RE.sub("", head)
             _, kicker, title, _ = PAGES[card]
-            alt = html.escape(f"{title.replace(chr(0xa0), ' ')} — Miami Yacht Collective", quote=True)
+            alt = html.escape(f"{title.replace(chr(0xa0), ' ')} | Miami Yacht Collective", quote=True)
             extra = (f'{indent}<meta property="og:image:width" content="1200">\n'
                      f'{indent}<meta property="og:image:height" content="630">\n'
                      f'{indent}<meta property="og:image:alt" content="{alt}">\n'

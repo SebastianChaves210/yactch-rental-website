@@ -135,7 +135,7 @@ def build(page):
                "description": svc_desc, "url": url, "image": og,
                "provider": {"@type": "LocalBusiness", "@id": SITE + "#business"},
                "areaServed": [{"@type": "City", "name": "Miami"}, {"@type": "City", "name": "Miami Beach"}],
-               "offers": {"@type": "Offer", "name": svc_name + " — 4-hour private charter", "price": price, "priceCurrency": "USD",
+               "offers": {"@type": "Offer", "name": svc_name + " | 4-hour private charter", "price": price, "priceCurrency": "USD",
                           "priceSpecification": {"@type": "UnitPriceSpecification", "price": price, "priceCurrency": "USD", "unitText": "4 hours"},
                           "availability": "https://schema.org/InStock", "url": url}}
     if lang != "en":

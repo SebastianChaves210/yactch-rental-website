@@ -540,7 +540,7 @@ def shell(old, *, title, desc, body, lang="en", og_image=None, head_extra="", no
     hl = ""
     if hreflang:
         hl = "".join(f'\n  <link rel="alternate" hreflang="{code}" href="{abs_url(slug)}">' for code, slug in hreflang)
-    alt = og_alt or f"{H.unescape(title).split('|')[0].strip()} — Miami Yacht Collective"
+    alt = og_alt or f"{H.unescape(title).split('|')[0].strip()} | Miami Yacht Collective"
     body_attrs = f' data-yacht="{esc(yacht["name"])}"' if yacht else ""  # read by js/tracking.js (yacht_name param)
     wf = ""
     if webflow:
