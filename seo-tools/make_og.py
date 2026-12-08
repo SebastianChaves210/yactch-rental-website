@@ -89,6 +89,7 @@ PAGES = {
     "haulover-sandbar-boat-party-miami": ("isabella-bay", "Haulover Sandbar", "Haulover sandbar boat party", "From $1,500 / 4 hours  ·  " + STD),
     "proposal-yacht-charter-miami": ("aicon-sunset", "Proposals & anniversaries", "Say it on the water", "From $1,500 / 4 hours  ·  " + STD),
     "wedding-yacht-charter-miami": ("75-aicon", "Weddings", "Wedding yacht charter in Miami", "From $1,500 / 4 hours  ·  " + STD),
+    "wedding-reception-yacht-miami": ("empire-deck", "Wedding reception", "Reception on the yacht", "From $1,500 / 4 hours  ·  " + STD),
     "family-yacht-charter-miami": ("isabella-bay", "Families", "Family yacht charter in Miami", "From $1,500 / 4 hours  ·  " + STD),
     "quinceanera-yacht-party-miami": ("lchaim-guests", "Quinceañeras", "Quinceañera yacht party in Miami", "From $1,500 / 4 hours  ·  " + STD),
     "spring-break-yacht-miami": ("50-isabella", "Spring break", "Spring break on a private yacht", "From $1,500 / 4 hours  ·  " + STD),

@@ -497,7 +497,7 @@ PAGES.append(dict(
     body=f"""
 <h2>A set that moves</h2>
 <p>Miami's best backdrops are on the water: the Brickell skyline at golden hour, the mansions of Star Island, the open bay with nothing behind the subject but blue. A private yacht puts all of them in one 4-hour session, with a licensed captain who holds the boat where the light is and a crew who stays out of frame.</p>
-<p>Commercial shoots are welcome. We host brand campaigns, music videos, fashion lookbooks, creator content days, engagement and family sessions, and everything in between. Tell us the shot list when you book and we will recommend the boat that fits it.</p>
+<p>Commercial shoots are welcome. We host brand campaigns, music videos, fashion lookbooks, creator content days, engagement and family sessions, and everything in between. Tell us the shot list when you book and we will recommend the boat that fits it. Wedding portraits use the same captain and the same light. A ceremony on board is covered under <a href="wedding-yacht-charter-miami.html">wedding yacht rentals in Miami</a>, and the cruise after vows on land is the <a href="wedding-reception-yacht-miami.html">wedding reception on a yacht</a>.</p>
 
 <h2>Boats as sets</h2>
 <ul>
@@ -609,28 +609,29 @@ PAGES.append(dict(
     og=P["aicon_table"][0],
     wa="Hi! I'd like to plan a wedding ceremony on a yacht in Miami. Our date:",
     body=f"""
-<h2>A wedding with the city as the backdrop</h2>
-<p>A yacht wedding in Miami is the small, unforgettable version of the big day: the people who matter most, a deck over Biscayne Bay, and a skyline or sunset instead of a ballroom wall. Ceremonies on board are welcome. Elopements, vow renewals, destination weddings for a small group and the reception cruise after a ceremony on land all work on our boats.</p>
-<p>You bring the officiant, the rings and the guests. We bring a private yacht, a licensed captain and crew, and the bay. Every charter is 4 hours, from $1,500 for the whole boat.</p>
+<h2>What fits in the hours</h2>
+<p>A 4 hour charter covers boarding, a short ceremony, and a cruise past the skyline and the islands. A 2 hour or 3 hour trip is the same price if you want the ceremony and a shorter loop. Vows in front of an officiant you hire are welcome on board. We do not supply the officiant, the license, or a planner. Tell us the order of the day when you book so the captain holds the boat steady for the part that needs it.</p>
+<p>The 50' Isabella is the smaller boat: flybridge, bow, and a salon, which suits an elopement or a handful of witnesses. The 75' Aicon has a teak salon with a dining table. The 85' Empire II has a salon, an aft dining deck, bow sunpads and a jacuzzi on board. Commercial photo and video are allowed, so a photographer you hire can work the whole charter.</p>
 
-<h2>How a yacht wedding runs</h2>
+<h2>The order of a wedding charter</h2>
 <ul>
-<li><strong>Boarding:</strong> Guests meet at our Miami River dock, 10 minutes from Brickell and 15 from Miami Beach. The boat leaves when everyone is aboard.</li>
-<li><strong>The ceremony:</strong> On the bow, the aft deck or the flybridge, wherever the couple wants to stand. The captain can hold the boat for a still backdrop or keep cruising slowly.</li>
-<li><strong>The celebration:</strong> Cruise the skyline, loop Star Island and Fisher Island, and time the last hour for sunset.</li>
-<li><strong>Photos:</strong> Bring your photographer. The boat is the set, and the captain positions it for the shot. See the <a href="yacht-photoshoot-miami.html">photoshoot page</a> for the best light and locations.</li>
+<li><strong>Board:</strong> 668 NW North River Dr, Miami, FL 33136. Share that address with guests. We do not pick up at a second marina.</li>
+<li><strong>Ceremony:</strong> On board, once you are off the river. The captain picks a stretch of water that holds still. You run the ceremony. We run the boat.</li>
+<li><strong>Cruise:</strong> Skyline, islands, or a sunset. Pair it with a <a href="private-sunset-cruise-miami.html">sunset cruise</a> if the light is the point.</li>
+<li><strong>Back:</strong> The charter ends where it started. Children are welcome and children's life jackets are on board if the wedding party includes them.</li>
 </ul>
 
-<h2>How to plan it</h2>
-{STEPS_EN}
+<h2>Ceremony on the water</h2>
+<p>The vows happen on the yacht once you are off the Miami River. You bring the officiant. We do not supply the officiant, the marriage license, or a planner. When you <a href="booking.html">book the charter</a>, tell us the order of the day so the captain holds the boat steady for the part that needs it. The captain picks a stretch of water that holds still. You run the ceremony. We run the boat.</p>
+<p>The deck you use is the one on the yacht you choose. The <a href="isabella.html">50' Isabella</a> has a flybridge, a bow, and a salon. The <a href="aicon.html">75' Aicon</a> has a teak salon with a dining table. The <a href="empire.html">85' Empire II</a> has a salon, an aft dining deck, bow sunpads, and a jacuzzi on board. Commercial photo and video are allowed, so a photographer you hire can work the whole charter. See the <a href="yacht-photoshoot-miami.html">yacht photoshoot rental</a> if the portraits are a big part of the plan, and a <a href="private-sunset-cruise-miami.html">private sunset cruise</a> if you want the last hour in that light.</p>
 
-<h2>Picking the boat</h2>
-<ul>
-<li><strong>Elopement or vow renewal:</strong> The 50' Isabella or 62' Anvera for a couple and a few witnesses.</li>
-<li><strong>Small wedding:</strong> The 65' Azimut L'chaim or 75' Aicon, with a flybridge for the ceremony.</li>
-<li><strong>The statement:</strong> The 85' Empire II, with a jacuzzi on board, a salon, an aft dining table and cabins below.</li>
-</ul>
-<p>Just proposing for now? Start with the <a href="proposal-yacht-charter-miami.html">proposal and anniversary page</a>.</p>
+<h2>Elopements and vow renewals</h2>
+<p>Elopements and vow renewals are welcome on board, the same as any other ceremony. The rate does not change because the day is a wedding. The 50' Isabella is the flybridge yacht with a bow and a salon. The 75' Aicon and the 85' Empire II are the other two, at the 4 hour prices on the <a href="miami-yacht-rental-prices.html">prices page</a>. You still bring the officiant if you want one present. A 2 hour or 3 hour trip is the same price as 4 hours if you want the vows and a shorter loop.</p>
+<p>If you are still planning the question, start with a <a href="proposal-yacht-charter-miami.html">proposal yacht charter</a>. When the celebration is a cruise after vows said on land, that plan is the <a href="wedding-reception-yacht-miami.html">wedding reception on a yacht</a>.</p>
+
+<h2>Wedding cruise after a ceremony on land</h2>
+<p>You can hold the ceremony on board, use the charter for the cruise after, or both. Couples who say the vows at a venue on land often use these hours for the ride: board at the river dock, cruise the skyline and the islands, and come back to the same dock. That day is written up on its own page, the <a href="wedding-reception-yacht-miami.html">yacht wedding reception in Miami</a>, so the ceremony and the celebration stay easy to tell apart.</p>
+<p>There is no wedding package on top of the boat price. You charter the whole yacht with captain and crew at the flat 4 hour rate. The <a href="add-ons.html">add-ons page</a> is where included items are listed, and where you ask about anything else. Jet skis are $150 extra on regular dates. On the 50' Isabella there is ice on board and guests may bring alcohol. For the 75' Aicon and the 85' Empire II, ask when you book.</p>
 
 <h2>Decks for a ceremony</h2>
 {{GALLERY}}
@@ -639,18 +640,106 @@ PAGES.append(dict(
 {{TABLE}}
 <p>Browse the <a href="yacht.html">full 8-yacht fleet</a> or compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>.</p>
 """,
-    gallery=["aicon_table", "lchaim_aft", "empire_salon", "isabella_bow"],
-    table=[("empire", "Jacuzzi, salon, dining table and cabins"), ("aicon", "Flybridge lounge and salon dining"), ("azimut-lchaim", "Three decks and a wide bow for the ceremony"), ("anvera", "Open deck for an intimate ceremony"), ("isabella", "Flybridge yacht for an elopement")],
+    gallery=["aicon_table", "empire_salon", "isabella_bow", "empire_deck"],
+    table=[("isabella", "Flybridge, bow, and a salon"), ("aicon", "Teak salon with a dining table"), ("empire", "Salon, aft dining deck, bow sunpads, and a jacuzzi")],
     faq=[
-        ("Can we hold the ceremony on the yacht?", "Yes. Ceremonies on board are welcome. You arrange the officiant; we provide the yacht, captain and crew."),
+        ("How much is a wedding yacht in Miami?", "The 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. Each rate is for 4 hours and includes the captain, crew, fuel, taxes and fees. A 2 hour or 3 hour trip is the same price."),
+        ("What is included in the price?", "The captain, the crew, fuel, taxes and fees. The published rate is for 4 hours. A 2 hour or 3 hour trip is the same price. Jet skis are $150 extra on regular dates."),
+        ("Can we bring drinks, and is there ice?", "On the 50' Isabella there is ice on board and guests may bring alcohol. For the 75' Aicon and the 85' Empire II, ask when you book. We will only tell you what is actually on that yacht."),
+        ("Where do we leave from?", "From 668 NW North River Dr, Miami, FL 33136, for the 50' Isabella, the 75' Aicon and the 85' Empire II. That is the Miami River dock, about 10 minutes from Brickell and about 15 minutes from Miami Beach. We do not pick up at another marina."),
+        ("Can we hold the ceremony on the yacht?", "Yes. Wedding ceremonies on board are welcome. You bring the officiant. Tell us the plan when you book so the captain can hold the boat for it."),
         ("Do you offer wedding yacht rentals for a ceremony and a cruise?", "Yes. You can hold the ceremony on board, use the charter for the cruise after, or both. You bring the officiant. The 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000 for 4 hours, with captain and crew included."),
-        ("How long is the charter?", "Every charter is 4 hours, which is enough for boarding, a ceremony, a skyline cruise and a sunset finish."),
-        ("Where does the boat leave from?", "Our dock at 668 NW N River Dr on the Miami River, about 10 minutes from Brickell and 15 from Miami Beach."),
-        ("Can we bring a photographer?", "Yes. Photo and video on board are welcome, and the captain will position the boat for the shots you want."),
+        ("Do you offer wedding packages?", "No. We charter the whole yacht with captain and crew at the flat boat price for 4 hours. The 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000, with fuel, taxes and fees included. A 2 hour or 3 hour trip is the same price. We do not bundle catering, an officiant, or a planner. See the add-ons page for what is included and how to ask about anything else."),
+        ("Can we have our wedding reception on a yacht in Miami?", "Yes. Use the charter for the cruise after a ceremony on land, or for the reception hours themselves. It is the same private charter and the same 4 hour price. The plan for that cruise is on the wedding reception page."),
+        ("Is a yacht wedding cruise different from a regular charter?", "The boat, the dock, the captain and crew, and the price are the same as any other charter on these three yachts. What changes is the plan you tell us when you book: where the ceremony sits in the hours, whether a photographer is coming, and whether you want the last hour in sunset light. It is still one private charter."),
+        ("How far ahead should we book a wedding charter?", "Call or WhatsApp as soon as you have a date. We check live availability while you're on the line and can hold the yacht the same day. Weekends, sunset slots and event weeks fill first."),
     ],
-    cta=("Set the date on the water", "Sunset slots book months out for weddings. Call or WhatsApp with your date and we'll hold the yacht today."),
-    related=[("proposal-yacht-charter-miami.html", "Proposals and anniversaries"), ("yacht-photoshoot-miami.html", "Photoshoots on board"), ("private-sunset-cruise-miami.html", "Private sunset cruise"), ("empire.html", "85' Empire II with Jacuzzi")],
+    cta=("Check a date", "Call or WhatsApp (787) 664-5040. We answer 24 hours a day, in English and Spanish."),
+    related=[("wedding-reception-yacht-miami.html", "Wedding receptions"), ("proposal-yacht-charter-miami.html", "Proposals and anniversaries"), ("yacht-photoshoot-miami.html", "Photoshoots on board"), ("private-sunset-cruise-miami.html", "Private sunset cruise")],
     service=("Wedding Yacht Rentals Miami", "Wedding yacht rentals in Miami, private charter. Ceremonies on board welcome. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours.", "1500"),
+))
+
+
+# ---------------------------------------------------------------- 10b. Wedding reception
+# Rendered by seo-tools/occasions.py (generate_pages.py skips OCCASION_SLUGS).
+PAGES.append(dict(
+    slug="wedding-reception-yacht-miami",
+    lang="en",
+    title="Wedding Reception on a Yacht Miami | From $1,500",
+    desc="Wedding reception on a yacht in Miami after a ceremony on land. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours.",
+    h1="Wedding Reception on a Yacht in Miami",
+    crumb="Wedding Receptions",
+    lede="This page is the celebration, not the vows. A wedding reception on a yacht in Miami is a private charter after a ceremony on land, or a rehearsal dinner, a bridal outing, or a farewell cruise. The 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000 for 4 hours, with captain and crew included.",
+    facts=[("50' Isabella", "$1,500"), ("75' Aicon", "$3,500"), ("85' Empire II", "$5,000"), ("2 or 3 hours", "Same price")],
+    og=P["empire_deck"][0],
+    wa="Hi! I'd like to plan a wedding reception on a yacht in Miami. Our date:",
+    body="""<h2>The celebration, not the vows</h2>
+<p>A wedding reception on a yacht in Miami is the time on the water after the ceremony, or a cruise you book because the vows are happening somewhere else. The yacht is private. A licensed captain and crew come with it. You board at 668 NW North River Dr on the Miami River, about 10 minutes from Brickell and about 15 minutes from Miami Beach, and the charter ends at that same dock. We do not pick up at a second marina, a hotel, or the place where the ceremony was held.</p>
+<p>If the vows themselves belong on the boat, with an officiant you bring, that plan lives on another page: <a href="/experiences/wedding-yacht-charter-miami">wedding yacht rentals in Miami</a>. This page starts later in the day. It is the reception cruise, the night before, or a bridal outing that is not the ceremony. The price is the yacht, not a bundle of vendors. The 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000, each for 4 hours. That rate includes the captain, the crew, fuel, taxes and fees. A 2 hour or 3 hour trip is the same price.</p>
+<p>Couples use it in a few plain ways. Some finish a ceremony on land and come straight to the dock. Some keep the reception dinner at a venue and use the yacht for the hours around sunset. Some want only the boat: boarding, a ride through the bay, and a return to the river. Tell us which of those you mean when you call. The captain plans the hours around that, the same way any other private charter is planned.</p>
+
+<h2>Reception cruise after a ceremony on land</h2>
+<p>One way to run the day: the ceremony is at a church, a hotel, a garden, or a courthouse. Photos on land may come first, or they wait until everyone is on deck. Then you meet the yacht at the river. Send 668 NW North River Dr, Miami, FL 33136 with the invitation so arrivals land at one place. The boat leaves when everyone who is coming aboard is on it. There is no second stop at the venue.</p>
+<p>Off the river, the ride is Biscayne Bay. The downtown skyline, Star Island, Palm Island, and Hibiscus Island are the usual loop, with Fisher Island if you want it and the hours allow. Say whether you want a slow pass by the islands or more time simply standing on deck. The captain holds the boat steady when you want a still moment for a toast or a photograph. The rest of the charter is the cruise. Children are welcome, and children's life jackets are on board if the family includes them.</p>
+<p>The rate does not change because the day is a wedding. Regular dates and event weeks use the price on this page. New Year's Eve and New Year's Day are priced separately, and that is the only exception the site publishes. Read the three rates next to every other charter on the <a href="/prices">prices page</a> before you pick the yacht.</p>
+<p>Commercial photo and video are allowed, so the photographer from the ceremony can stay with you for the cruise. The captain will position the boat for the shot, the way a photoshoot charter works. If portraits are the heart of these hours, the <a href="/experiences/yacht-photoshoot-miami">yacht photoshoot page</a> describes the light and the backdrops. The reception cruise can include that work. It does not require a second booking.</p>
+
+<h2>How the 4 hours can be laid out</h2>
+<p>Four hours is the published length. A 2 hour or 3 hour trip costs the same on these three yachts, so a shorter ride is about the clock, not a lower rate. What follows is one way to use the full 4 hours after a ceremony on land. It is a starting point. Tell the captain what matters and the order can move.</p>
+<ol class="myc-timeline">
+  <li><span class="t">Hour 1</span><strong>Board and leave the river</strong><p>Meet at 668 NW North River Dr. The first stretch runs under the bridges and past the Brickell towers. It is a natural time for hellos and for the first photos with the city behind the boat. A short safety word from the crew happens here, then you are underway.</p></li>
+  <li><span class="t">Hour 2</span><strong>Skyline and the islands</strong><p>The river opens into the bay. Star Island and the downtown skyline are the first wide views. The open bow and the flybridge are the places most photos happen. Ask for a slow pass if a particular stretch of water is the backdrop you want.</p></li>
+  <li><span class="t">Hour 3</span><strong>Time on deck</strong><p>This is the reception hour: a toast, the playlist on a phone, and time that is not a timetable. The 75' Aicon has a teak salon with a dining table beside the helm seats. The 85' Empire II has an aft dining deck and a salon. The 50' Isabella has a flybridge, a bow, and a salon.</p></li>
+  <li><span class="t">Hour 4</span><strong>Light, then the same dock</strong><p>Book the later departure and the last hour can sit in sunset over the skyline. The charter ends where it started, on the Miami River. A <a href="/experiences/private-sunset-cruise-miami">private sunset cruise</a> is the same timing if the light is the whole reason for the booking.</p></li>
+</ol>
+<p>If you would rather swim, say so when you book. Nixon's Sandbar, the shallow stretch off Key Biscayne, is the usual stop on a south-bay afternoon. A reception does not have to include it. The captain will say whether the tide that day leaves room for a stop and still gets you back on time.</p>
+
+<h2>A rehearsal dinner cruise</h2>
+<p>The night before the wedding can be this same charter. It is not a separate product and it is not a package with a different rate. You book the yacht, the date, and the length, and you say it is the dinner cruise so the captain knows you want time on deck rather than a swim. We do not set out a catering package, and we do not publish a catering menu. Tell us what you want to bring when you book and we will say what fits on the yacht you choose.</p>
+<p>That is as far as the published facts go on food. The <a href="/add-ons">add-ons page</a> lists what every charter already includes, the jacuzzi on the 85' Empire II, ice on the 50' Isabella, and jet skis at $150 extra on regular dates. It also asks you to call when you have something specific in mind. We answer for the yacht you chose, and we do not list extras the owner has not confirmed. On the 50' Isabella there is ice on board and guests may bring alcohol. Ask about ice and drinks on the 75' Aicon and the 85' Empire II. We will only confirm what is actually on that yacht.</p>
+<p>A rehearsal dinner cruise still leaves from the Miami River. Plan the drive from the hotel, or from wherever you are getting ready, to 668 NW North River Dr. The dock does not move to the restaurant. Service is in English and Spanish, 24 hours a day, so the question about what fits on board can happen on the same call as the date.</p>
+
+<h2>Bridal party and farewell cruises</h2>
+<p>Not every wedding hour on the water is the reception. A welcome cruise the day the families arrive, or a last ride before everyone flies home, is still a private charter of one of these yachts. The afternoon built around a swim and the flybridge is already written as a <a href="/experiences/bachelorette-yacht-party-miami">bachelorette yacht party</a>. Use that page when the sandbar is the point. Use this page when the outing is tied to the wedding: the welcome, the farewell, or the hours right after the vows.</p>
+<p>The boats do not change between those pages. The 50' Isabella is the flybridge yacht, open to the breeze, with a bow sunpad and a salon. The 75' Aicon adds shade in a salon with white sofas and the dining table. The 85' Empire II adds a jacuzzi on board, which is the only jacuzzi in the fleet, plus the aft dining deck. Jet skis are $150 extra on regular dates and they are never included in the rate. Ask when you book if you want one. Children's life jackets are on board, which is the fact that matters when younger cousins are on the cruise.</p>
+<p>A farewell cruise often wants the late light and a shorter loop. Because a 2 hour or 3 hour trip is the same price as 4 hours, you can take only the sunset window and still be on the published rate. Take 4 hours if you also want the islands before the light goes. Either way you start and end at the river dock.</p>
+
+<h2>Sunset timing</h2>
+<p>Summer sunsets are later. Winter sunsets are earlier. Tell us the date and we will name a boarding time that puts you on the bay while the light is good. That is how a sunset charter is booked, and a reception cruise can use the same clock. The captain sets the departure from the sunset on that date, not from a fixed afternoon template.</p>
+<p>The slow part of the ride is the one you feel in the photos: the skyline in front of the bow, the islands off to the side, the city lighting up on the way home. Star, Palm, and Hibiscus sit on that loop if you want houses as well as light. The captain is happy to point things out. It is not a scripted tour, and there is no recorded commentary. You are on your own yacht with your own plan.</p>
+
+<h2>Which yacht, at the 4 hour price</h2>
+<p>Only three yachts are on this page. Read the boat before you choose: the <a href="/yachts/50-isabella">50' Isabella</a>, the <a href="/yachts/75-aicon">75' Aicon</a>, and the <a href="/yachts/85-empire">85' Empire II</a>.</p>
+<div class="myc-table-wrap"><table class="myc-table">
+<thead><tr><th>Yacht</th><th>4 hour price</th><th>What it gives a reception</th></tr></thead>
+<tbody>
+<tr><td><a href="/yachts/50-isabella">50' Isabella</a></td><td>$1,500</td><td>Flybridge, bow, and a salon. Ice on board, and guests may bring alcohol.</td></tr>
+<tr><td><a href="/yachts/75-aicon">75' Aicon</a></td><td>$3,500</td><td>Teak salon with a dining table beside the helm seats.</td></tr>
+<tr><td><a href="/yachts/85-empire">85' Empire II</a></td><td>$5,000</td><td>Salon, aft dining deck, bow sunpads, and a jacuzzi on board.</td></tr>
+</tbody>
+</table></div>
+<p>The Isabella is $1,500 for 4 hours: a flybridge, a bow for photos, and a salon if you want to step out of the breeze. The ceremony page points to that same boat for an elopement. The Aicon is $3,500, with the dining table in the teak salon, which is the reason to choose it when you want to sit down together. The Empire II is $5,000. It is the flagship: jacuzzi, salon, aft dining deck, bow sunpads. Captain and crew are included on all three. To hold a date, <a href="/book">book the yacht</a> or call or WhatsApp (787) 664-5040.</p>
+
+<h2>What we do not arrange for you</h2>
+<p>We charter the yacht. We do not supply an officiant, a marriage license, or a planner, and we do not set out a catering package. If the ceremony is on board and you are bringing an officiant, read <a href="/experiences/wedding-yacht-charter-miami">wedding yacht rentals in Miami</a> for how that hour is run. If you are only bringing a photographer, say so. Photo and video on board are welcome.</p>
+<p>Anything past the yacht itself is a question, not a menu. Decorations, a cake, a cooler, a longer conversation about the route: tell us when you book and we will say what fits on that yacht and what it costs, if it costs anything. The add-ons page is the honest list. We would rather answer on the phone than invent a wedding package that does not exist.</p>
+<p>Call or WhatsApp as soon as you have a date. We check live availability while you are on the line and can hold the yacht the same day. Weekends, sunset slots, and event weeks fill first. The same phone line books the ceremony page and this one, in English or Spanish.</p>
+
+<h2>What you are looking at</h2>
+{GALLERY}
+""",
+    gallery=["empire_deck", "aicon_table", "isabella_fly", "isabella_bow"],
+    table=[("isabella", "Flybridge, bow, and a salon. Ice on board, and guests may bring alcohol."), ("aicon", "Teak salon with a dining table beside the helm seats."), ("empire", "Salon, aft dining deck, bow sunpads, and a jacuzzi on board.")],
+    faq=[
+        ("How much is a wedding reception on a yacht in Miami?", "The 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. Each rate is for 4 hours and includes the captain, crew, fuel, taxes and fees. A 2 hour or 3 hour trip is the same price. The price does not change because the day is a wedding."),
+        ("Can we have our wedding reception on a yacht in Miami?", "Yes. Book the yacht for the cruise after a ceremony on land, or for the reception hours themselves. It is a private charter with captain and crew, boarding at 668 NW North River Dr on the Miami River. We do not pick up at the venue."),
+        ("Is a reception cruise different from a ceremony on board?", "The yacht, the dock, the captain and crew, and the price are the same. The ceremony page, wedding yacht rentals in Miami, is for vows on the boat with an officiant you bring. This page is for the celebration when the vows are on land, or for a rehearsal dinner cruise, a bridal outing, or a farewell cruise."),
+        ("Can the charter be a rehearsal dinner or a farewell cruise?", "Yes. It is the same private charter, not a separate package. We do not set out a catering package. Tell us what you want to bring when you book and we will say what fits on the yacht you choose. You still board at 668 NW North River Dr."),
+        ("How far ahead should we book a reception cruise?", "Call or WhatsApp as soon as you have a date. We check live availability while you're on the line and can hold the yacht the same day. Weekends, sunset slots and event weeks fill first."),
+    ],
+    cta=("Check a date", "Call or WhatsApp (787) 664-5040. We answer 24 hours a day, in English and Spanish."),
+    related=[("wedding-yacht-charter-miami.html", "Wedding ceremonies"), ("miami-yacht-rental-prices.html", "Prices"), ("private-sunset-cruise-miami.html", "Sunset cruises"), ("isabella.html", "50' Isabella")],
+    service=("Wedding reception on a yacht in Miami", "Wedding reception on a yacht in Miami after a ceremony on land. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours.", "1500"),
 ))
 
 # ---------------------------------------------------------------- 11. Quinceañera
