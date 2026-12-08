@@ -176,16 +176,12 @@ def yacht_page(b):
     if old == "azimut-lchaim":
         extra_note = " The inflatable slide and water toys shown in the gallery are available at an additional cost."
     if old in ia.PUBLISHED_OFFERS:
-        extra_note = " A 2 hour or 3 hour trip is the same price. Jet skis are $150 extra on regular dates."
+        extra_note = ' Want more than 4 hours? <a href="/contact">Contact us</a> and we will set it up. Jet skis are $150 extra on regular dates.'
         if old == "isabella":
             extra_note += " Ice is on board and guests may bring alcohol."
         confirm = ""
         fuel_todo = ""
-        duration_html = (
-            f'<option value="4 hours" selected>4 hours, {price}</option>\n'
-            f'                    <option value="2 hours (same price as 4 hours)">2 hours, same price</option>\n'
-            f'                    <option value="3 hours (same price as 4 hours)">3 hours, same price</option>'
-        )
+        duration_html = f'<option value="4 hours" selected>4 hours, {price}</option>'
 
     # --- specs
     specs = [("Length", f"{b['length']} ft"), ("Type", b["type"]), ("Guests", "Based on your needs"),
@@ -377,7 +373,7 @@ def fleet_hub():
     check_lengths(title, desc)
     trail = section_crumb(old)
     faq = [
-        ("How much does it cost to rent a yacht in Miami?", "The three yachts we feature are $1,500 for the 50' Isabella, $3,500 for the 75' Aicon and $5,000 for the 85' Empire II, for 4 hours, with captain, crew, fuel, taxes and fees included. A 2 hour or 3 hour trip is the same price as 4 hours."),
+        ("How much does it cost to rent a yacht in Miami?", "The three yachts we feature are $1,500 for the 50' Isabella, $3,500 for the 75' Aicon and $5,000 for the 85' Empire II, for 4 hours, with captain, crew, fuel, taxes and fees included."),
         ("What's included in the price?", "Every charter includes the yacht, a licensed captain and professional crew. You never drive the boat yourself, and nobody in your group needs a boating license."),
         ("Which yacht is right for my group?", "Small, fast groups take the 25' Yamaha 255XD or the 28' Axopar Brabus. Birthdays and bachelorettes usually land on the 50' Isabella or the 55' Azimut. Milestone celebrations and client days go to the 62' Anvera, the 65' Azimut L'chaim and the 75' Aicon, and once-only events to the 85' Empire II. Tell us the occasion and we'll match the boat."),
         ("Where do charters depart from?", f"From our dock at {DOCK_LONG}. From there you cruise down the river into Biscayne Bay."),
@@ -480,7 +476,7 @@ def destinations_hub():
     tiles = "\n".join([
         tile("sandbar-yacht-charter-miami", "Swim stop", "Sandbar charters", "Anchor in waist-deep turquoise water at Nixon&rsquo;s Sandbar off Key Biscayne, or push on to the stilt houses of Stiltsville."),
         tile("haulover-sandbar-boat-party-miami", "North bay", "Haulover sandbar", "A private boat day at the north end of the bay. You still board at the Miami River dock, not at Haulover Park."),
-        tile("star-island-boat-tour-miami", "Sightseeing", "Star Island boat tours", "The celebrity homes of Star, Palm and Hibiscus from your own yacht. A 2 hour or 3 hour loop is the same price as 4 hours."),
+        tile("star-island-boat-tour-miami", "Sightseeing", "Star Island boat tours", "The celebrity homes of Star, Palm and Hibiscus from your own yacht. The rate is for a 4 hour private charter."),
         tile("yacht-rental-miami-beach", "Staying in", "Miami Beach", "Fifteen minutes from the beach to the dock, then straight out past the Venetian Islands and the skyline."),
         tile("south-beach-yacht-rental", "Staying in", "South Beach", "Fisher Island and Government Cut sit right off the causeway. The islands are the first thing you see."),
         tile("yacht-rental-brickell", "Staying in", "Brickell &amp; Downtown", "Ten minutes from the towers to the river. The charter starts in the middle of the city and leaves it behind."),
@@ -592,7 +588,7 @@ def faq_page():
     trail = section_crumb(old)
     groups = [
         ("pricing", "Prices and what&rsquo;s included", [
-            ("How much does it cost to rent a yacht in Miami?", "The three yachts we feature are $1,500 for the 50' Isabella, $3,500 for the 75' Aicon and $5,000 for the 85' Empire II, for 4 hours, with captain, crew, fuel, taxes and fees included. A 2 hour or 3 hour trip is the same price as 4 hours."),
+            ("How much does it cost to rent a yacht in Miami?", "The three yachts we feature are $1,500 for the 50' Isabella, $3,500 for the 75' Aicon and $5,000 for the 85' Empire II, for 4 hours, with captain, crew, fuel, taxes and fees included."),
             ("What's included in the price?", "Every charter includes the yacht, a licensed USCG captain and professional crew. You never drive the boat yourself, and nobody in your group needs a boating license."),
             ("Why do prices differ so much between yachts?", "Size and vessel class drive the rate. A higher price buys more deck space, more luxury and features like the Empire II's jacuzzi, not more people."),
             ("Are there hidden fees or platform markups?", "You book direct with us by phone or WhatsApp, with no marketplace platform fees and no broker markup. Confirm the all-in total for your date when you book."),
@@ -608,7 +604,7 @@ def faq_page():
         ("day", "The day on the water", [
             ("Where do charters depart from?", f"From our dock at {DOCK_LONG}, with easy parking and no marina crowds."),
             ("Where can the yacht take us?", "Classic routes cover Biscayne Bay, the Star Island and Fisher Island mansions, swim stops at Nixon's Sandbar, day trips to Stiltsville and sunset skyline cruises. Your captain shapes the route around your group. See the <a href=\"/destinations\">destinations</a> pages."),
-            ("How long is a charter?", "Every charter is 4 hours, which covers a skyline cruise, the islands loop, a swim stop and a sunset finish if you book the late slot. On the 50' Isabella, the 75' Aicon and the 85' Empire II, a 2 hour or 3 hour trip costs the same as 4 hours."),
+            ("How long is a charter?", "Every charter is 4 hours, which covers a skyline cruise, the islands loop, a swim stop and a sunset finish if you book the late slot."),
             ("What should I bring and wear?", "Light clothes with a swimsuit underneath, polarized sunglasses and a hat that fits tight. Wear soft-soled shoes to the dock and expect to go barefoot on board. Use lotion sunscreen rather than spray, which makes decks slippery. Full list in <a href=\"/guides/what-to-bring-yacht-charter-miami\">what to bring on a yacht charter</a>."),
             ("Is the water rough?", "Charters run on Biscayne Bay, which is sheltered from the open ocean by Miami Beach and Key Biscayne. The captain picks the route for the day's conditions."),
             ("What happens if the weather turns?", "Your captain makes the call on the day based on the forecast and conditions on the bay. Ask us about rescheduling terms when you book. <!-- TODO(owner): confirm the weather / rescheduling policy -->"),
