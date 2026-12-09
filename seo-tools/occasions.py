@@ -347,7 +347,7 @@ def build_all(only=None):
           </ul>
           <p>Compare the three side by side on <a href="/prices">our Miami yacht rental prices</a>, or send us your date from the <a href="/book">booking page</a> and we will check which yacht is open that day.</p>
           <h2>Getting ready for the sandbar</h2>
-          <p>The sandbar sits in open water in Biscayne Bay and can only be reached by boat, so anything you want for the afternoon comes with you. A swimsuit worn under your clothes, a towel, lotion sunscreen rather than spray, polarized sunglasses and a hat that fits tight cover most of it. Wear soft-soled sandals to the dock, since most guests go barefoot on board. The full list is in <a href="/guides/what-to-bring-yacht-charter-miami">what to bring on a yacht charter in Miami</a>, and the season and sunset times by month are in <a href="/guides/best-time-yacht-charter-miami">the best time for a Miami yacht charter</a>.</p>
+          <p>The sandbar sits in open water in Biscayne Bay and can only be reached by boat, so anything you want for the afternoon comes with you. A swimsuit worn under your clothes, lotion sunscreen rather than spray, polarized sunglasses and a hat that fits tight cover most of it. Towels are provided on board the 50' Isabella, the 75' Aicon and the 85' Empire II, and guests may bring their own if they like. Wear soft-soled sandals to the dock, since most guests go barefoot on board. The full list is in <a href="/guides/what-to-bring-yacht-charter-miami">what to bring on a yacht charter in Miami</a>, and the season and sunset times by month are in <a href="/guides/best-time-yacht-charter-miami">the best time for a Miami yacht charter</a>.</p>
         """,
         faq=_core_faq(
             "How much is a sandbar yacht charter in Miami?",
@@ -362,7 +362,7 @@ def build_all(only=None):
              ("Can we visit Haulover Sandbar or Stiltsville on the same charter?",
               "Haulover Sandbar is at the other end of Biscayne Bay, so it is its own day rather than a second stop on a Nixon's charter. Stiltsville is the longer version of the south bay day. Tell the captain if you want Stiltsville and Nixon's together, and ask whether both fit in the 4 hours."),
              ("What should we bring for a day at the sandbar?",
-              "A swimsuit under your clothes, a towel, lotion sunscreen rather than spray, polarized sunglasses and a hat that fits tight. Wear soft-soled sandals to the dock, since most guests go barefoot on board. The sandbar can only be reached by boat, so anything you want for the afternoon comes with you.")],
+              "A swimsuit under your clothes, lotion sunscreen rather than spray, polarized sunglasses and a hat that fits tight. Towels are provided on board the 50' Isabella, the 75' Aicon and the 85' Empire II, and guests may bring their own if they like. Wear soft-soled sandals to the dock, since most guests go barefoot on board. The sandbar can only be reached by boat, so anything you want for the afternoon comes with you.")],
         ),
         chips=[home, prices, ("/destinations/haulover-sandbar-boat-party-miami", "Haulover sandbar"),
                ("/guides/miami-sandbar-guide", "Sandbar guide"),
