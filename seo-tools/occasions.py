@@ -169,7 +169,10 @@ def _offers_ld(page_name, desc, image_path, service_type=None):
         "image": "https://miamiyachtcollective.com/" + image_path,
         "provider": {"@id": "https://miamiyachtcollective.com/#business"},
         "areaServed": {"@type": "City", "name": "Miami"},
-        "servicePhone": ia.PHONE_SCHEMA,
+        "availableChannel": {
+            "@type": "ServiceChannel",
+            "servicePhone": {"@type": "ContactPoint", "telephone": ia.PHONE_SCHEMA, "contactType": "reservations"},
+        },
         "offers": {
             "@type": "AggregateOffer",
             "priceCurrency": "USD",

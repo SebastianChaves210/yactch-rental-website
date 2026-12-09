@@ -226,11 +226,11 @@ def yacht_page(b):
         "offers": {"@type": "Offer", "name": f"4-hour {name} charter", "price": str(b["price"]), "priceCurrency": "USD",
                    "priceSpecification": {"@type": "UnitPriceSpecification", "price": str(b["price"]), "priceCurrency": "USD", "unitText": "4 hours",
                                           "referenceQuantity": {"@type": "QuantitativeValue", "value": 4, "unitCode": "HUR"}},
-                   "availability": "https://schema.org/InStock", "url": abs_url(old), "seller": {"@id": SITE + "/#business"}},
-        "additionalProperty": [{"@type": "PropertyValue", "name": "Length", "value": f"{b['length']} feet"},
-                               {"@type": "PropertyValue", "name": "Yacht type", "value": b["type"]},
-                               {"@type": "PropertyValue", "name": "Crew", "value": "Licensed captain and crew" if b.get("crew") is None else f"Licensed captain + {b['crew']} crew"},
-                               {"@type": "PropertyValue", "name": "Departure", "value": "668 NW N River Dr, Miami, FL 33136"}],
+                   "availability": "https://schema.org/InStock", "url": abs_url(old), "seller": {"@id": SITE + "/#business"},
+                   "additionalProperty": [{"@type": "PropertyValue", "name": "Length", "value": f"{b['length']} feet"},
+                                          {"@type": "PropertyValue", "name": "Yacht type", "value": b["type"]},
+                                          {"@type": "PropertyValue", "name": "Crew", "value": "Licensed captain and crew" if b.get("crew") is None else f"Licensed captain + {b['crew']} crew"},
+                                          {"@type": "PropertyValue", "name": "Departure", "value": "668 NW N River Dr, Miami, FL 33136"}]},
     }
     # the first gallery photo is the page's hero image: preload it so it is not queued behind the CSS
     first_thumb, _ = thumb(gallery[0]["src"])
