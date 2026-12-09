@@ -349,8 +349,8 @@ def build_all(only=None):
         """,
         faq=_core_faq(
             "How much is a sandbar yacht charter in Miami?",
-            "The 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. "
-            "Each rate is for 4 hours and includes the captain, crew, fuel, taxes and fees.",
+            "The 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000 "
+            "for 4 hours, with captain, crew, fuel and taxes included. Jet skis are $150 extra.",
             [("Do you pick us up at the sandbar?",
               "No. Every charter boards at 668 NW North River Dr on the Miami River. The sandbar is a stop on the water, not a second dock."),
              ("Do I need a boating license for a sandbar boat rental?",

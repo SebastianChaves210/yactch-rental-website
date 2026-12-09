@@ -362,7 +362,7 @@ DESCRIPTIONS = {
     "boat-rental-miami": "Rent a boat in Miami with captain and crew included. No boating license needed. Private charters from $1,500 for 4 hours. Book by call or text.",
     "boating-license-miami-boat-rental": 'Florida has no boating license, but anyone born in 1988 or later needs a Boating Safety Education ID Card to drive. With a captain, guests need nothing.',
     "what-to-bring-yacht-charter-miami": 'The packing list for a Miami yacht charter: what to wear, which sunscreen to use, what shoes work on deck and what to leave at the dock.',
-    "miami-sandbar-guide": "Where to find Nixon's Sandbar, Haulover and Stiltsville, and how to get there by private yacht. Sandbar charters in Miami from $1,500, captain included.",
+    "miami-sandbar-guide": "Where to find Nixon's Sandbar (Nixon Beach), Haulover and Stiltsville by private yacht. Sandbar charters in Miami from $1,500, captain included.",
     "best-time-yacht-charter-miami": 'When to book a yacht in Miami: dry season versus summer, weekdays versus weekends, how to time a sunset cruise. Month-by-month weather and sell-out dates.',
     "alquiler-de-yates-miami": "Yate privado en Miami con capitán y tripulación incluidos. Isabella $1,500, Aicon $3,500, Empire II $5,000 por 4 horas. Llama o escribe por WhatsApp.",
     "fiesta-en-yate-miami": 'Fiesta en yate privado en Miami: cumpleaños, despedidas, quinceañeras y celebraciones. El yate completo para su grupo, capitán incluido, desde $1,500.',
