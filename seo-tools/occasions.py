@@ -333,13 +333,34 @@ def build_all(only=None):
             <li><span class="t">Anchor</span><strong>Time in the water</strong><p>Lower water means more sand to stand on. The captain times the stop around the tide. Weekends are busy. Monday to Thursday is quieter.</p></li>
             <li><span class="t">Back</span><strong>The river dock</strong><p>The charter ends at the same dock. Ask how the tide that day fits the ride and the swim into the 4 hours.</p></li>
           </ol>
+          <h2>Sandbar boat rental in Miami: what you are booking</h2>
+          <p>Some boat rentals in Miami are self-drive: you take the wheel, and Florida's boating safety rules apply to you. The charters on this page work differently. Each one comes with a captain and crew, the charter is private, and the boat is yours for 4 hours. Everything starts at $1,500: the 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000. The price is for the whole boat, not per person.</p>
+          <p>That also settles the license question. Florida requires anyone born on or after January 1, 1988 to complete an approved boating safety course and carry a Boating Safety Education ID Card to drive a boat with an engine of 10 horsepower or more. The rule applies to the person driving. On these charters the captain drives, so nobody in your group needs the card. Our guide to <a href="/guides/boating-license-miami-boat-rental">boating licenses for a Miami boat rental</a> covers the self-drive rules, visitors and jet skis.</p>
+          <h2>Which boat for a sandbar day</h2>
+          <p>All three charters run the same 4 hour day: down the Miami River, south into Biscayne Bay and, on most of these charters, an anchor stop at Nixon's Sandbar. The difference is the boat.</p>
+          <ul>
+<li><strong>50' Isabella, $1,500 for 4 hours:</strong> a 50 foot flybridge yacht with a bow sunpad, a salon and a cabin below deck.</li>
+<li><strong>75' Aicon, $3,500 for 4 hours:</strong> a 75 foot flybridge yacht with a teak salon and two cabins below deck.</li>
+<li><strong>85' Empire II, $5,000 for 4 hours:</strong> 85 feet, with a flybridge and a jacuzzi on board.</li>
+          </ul>
+          <p>Compare the three side by side on <a href="/prices">our Miami yacht rental prices</a>, or send us your date from the <a href="/book">booking page</a> and we will check which yacht is open that day.</p>
+          <h2>Getting ready for the sandbar</h2>
+          <p>The sandbar sits in open water in Biscayne Bay and can only be reached by boat, so anything you want for the afternoon comes with you. A swimsuit worn under your clothes, a towel, lotion sunscreen rather than spray, polarized sunglasses and a hat that fits tight cover most of it. Wear soft-soled sandals to the dock, since most guests go barefoot on board. The full list is in <a href="/guides/what-to-bring-yacht-charter-miami">what to bring on a yacht charter in Miami</a>, and the season and sunset times by month are in <a href="/guides/best-time-yacht-charter-miami">the best time for a Miami yacht charter</a>.</p>
         """,
         faq=_core_faq(
             "How much is a sandbar yacht charter in Miami?",
             "The 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. "
             "Each rate is for 4 hours and includes the captain, crew, fuel, taxes and fees.",
             [("Do you pick us up at the sandbar?",
-              "No. Every charter boards at 668 NW North River Dr on the Miami River. The sandbar is a stop on the water, not a second dock.")],
+              "No. Every charter boards at 668 NW North River Dr on the Miami River. The sandbar is a stop on the water, not a second dock."),
+             ("Do I need a boating license for a sandbar boat rental?",
+              "No. A captain drives the boat on every charter on this page, so nobody in your group needs a license or a Florida Boating Safety Education ID Card. Florida requires that card only for the person driving, if they were born on or after January 1, 1988 and the boat has an engine of 10 horsepower or more."),
+             ("Is the price per person or for the whole boat?",
+              "For the whole boat. The 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000, each for a 4 hour private charter. Splitting the cost across your group does not change the rate."),
+             ("Can we visit Haulover Sandbar or Stiltsville on the same charter?",
+              "Haulover Sandbar is at the other end of Biscayne Bay, so it is its own day rather than a second stop on a Nixon's charter. Stiltsville is the longer version of the south bay day. Tell the captain if you want Stiltsville and Nixon's together, and ask whether both fit in the 4 hours."),
+             ("What should we bring for a day at the sandbar?",
+              "A swimsuit under your clothes, a towel, lotion sunscreen rather than spray, polarized sunglasses and a hat that fits tight. Wear soft-soled sandals to the dock, since most guests go barefoot on board. The sandbar can only be reached by boat, so anything you want for the afternoon comes with you.")],
         ),
         chips=[home, prices, ("/destinations/haulover-sandbar-boat-party-miami", "Haulover sandbar"),
                ("/guides/miami-sandbar-guide", "Sandbar guide"),
