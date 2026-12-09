@@ -6,7 +6,7 @@ Owner-confirmed 2026-12-03: those rates are 4 hours and include the captain,
 crew, fuel, taxes and fees. Confirmed 2026-12-08: every listed rate is for a
 4 hour private charter. Do not claim another length costs the same, and do not
 publish a price for any other length. Jet skis
-are $150 extra on regular dates. Ice and guests bringing alcohol are confirmed
+are $150 extra on regular dates. Owner-confirmed 2026-12-09 (OQ-21): all three include ice, towels, floaties and a Bluetooth sound system; guests bringing alcohol is confirmed
 only on the 50' Isabella. All three board at 668 NW North River Dr.
 
 build_site.py writes the files. generate_pages.py skips SLUGS so the legacy
@@ -42,7 +42,7 @@ PRICE_P = (
     'The <a href="/yachts/50-isabella">50\' Isabella</a> is $1,500, '
     'the <a href="/yachts/75-aicon">75\' Aicon</a> is $3,500, and the '
     '<a href="/yachts/85-empire">85\' Empire II</a> is $5,000. '
-    "Each rate is for 4 hours and includes the captain, crew, fuel, taxes and fees. "
+    "Each rate is for 4 hours and includes the captain, crew, fuel, taxes and fees, ice, towels, floaties and a Bluetooth sound system. "
     'Want more than 4 hours? <a href="/contact">Contact us</a> and we will set it up. '
     'Jet skis are $150 extra on regular dates.</p>'
 )
@@ -51,12 +51,13 @@ INCLUDED = """
 <ul class="myc-check">
 <li>Licensed captain and crew</li>
 <li>Fuel, taxes and fees</li>
+<li>Ice, towels, floaties and a Bluetooth sound system</li>
 <li>4 hour private charter</li>
 <li>Children's life jackets on board</li>
 <li>The same price on regular dates and event weeks. New Year's Eve and New Year's Day are priced separately.</li>
 <li>Booking in English and Spanish, 24 hours a day</li>
 </ul>
-<p>On the 50' Isabella there is ice on board and guests may bring alcohol. Ask about ice and drinks on the 75' Aicon and the 85' Empire II when you book. We will only confirm what is actually on that yacht.</p>
+<p>Guests may bring alcohol on the 50' Isabella. Ask about bringing drinks on the 75' Aicon and the 85' Empire II when you book. We will only confirm what is actually on that yacht.</p>
 <p>These three yachts board at 668 NW North River Dr, Miami, FL 33136, on the Miami River. The dock is about 10 minutes from Brickell and about 15 minutes from Miami Beach. We do not pick up at another marina.</p>
 """.strip()
 
@@ -130,13 +131,14 @@ def _core_faq(cost_q, cost_a, extra):
         (cost_q, cost_a),
         (
             "What is included in the price?",
-            "The captain, the crew, fuel, taxes and fees. The published rate is for 4 hours. "
+            "The captain, the crew, fuel, taxes and fees, ice, towels, floaties and a Bluetooth sound system. The published rate is for 4 hours. "
             "Jet skis are $150 extra on regular dates.",
         ),
         (
             "Can we bring drinks, and is there ice?",
-            "On the 50' Isabella there is ice on board and guests may bring alcohol. "
-            "For the 75' Aicon and the 85' Empire II, ask when you book. "
+            "Ice, towels, floaties and a Bluetooth sound system are included on the 50' Isabella, the 75' Aicon and the 85' Empire II. "
+            "Guests may bring alcohol on the 50' Isabella. "
+            "For the 75' Aicon and the 85' Empire II, ask about bringing drinks when you book. "
             "We will only tell you what is actually on that yacht.",
         ),
         (
@@ -158,7 +160,7 @@ def _offers_ld(page_name, desc, image_path, service_type=None):
             "price": str(price),
             "priceCurrency": "USD",
             "url": url,
-            "description": "Captain, crew, fuel, taxes and fees included.",
+            "description": "Captain, crew, fuel, taxes and fees, ice, towels, floaties and a Bluetooth sound system included.",
         })
     return {
         "@context": "https://schema.org",
@@ -455,7 +457,7 @@ def build_all(only=None):
         story="""
           <h2>What the day is for</h2>
           <p>Most birthday charters want three things: a photo of the group with the skyline, time in the water, and a deck that is only theirs. The usual route leaves the Miami River, runs past downtown and Star Island, and stops at Nixon's Sandbar when you want to swim. Tell us if the birthday person cares more about the sunset than the sandbar and we will move the hours.</p>
-          <p>Bring the playlist on a phone. Tell us what you want to bring when you book, including a cake, and we will say what fits on that yacht. We do not publish a catering menu. On the 50' Isabella there is ice on board and guests may bring alcohol. For the other two yachts, ask, and we will answer for that boat only. A wedding reception on the same three yachts is a different plan: see <a href="/experiences/wedding-reception-yacht-miami">wedding receptions on a yacht</a>, or <a href="/experiences/wedding-yacht-charter-miami">wedding yacht rentals in Miami</a> if the vows are on board.</p>
+          <p>Bring the playlist on a phone. Tell us what you want to bring when you book, including a cake, and we will say what fits on that yacht. We do not publish a catering menu. Ice, towels, floaties and a Bluetooth sound system are included on all three yachts. Guests may bring alcohol on the 50' Isabella. For the other two yachts, ask about bringing drinks, and we will answer for that boat only. A wedding reception on the same three yachts is a different plan: see <a href="/experiences/wedding-reception-yacht-miami">wedding receptions on a yacht</a>, or <a href="/experiences/wedding-yacht-charter-miami">wedding yacht rentals in Miami</a> if the vows are on board.</p>
           <h2>A birthday afternoon</h2>
           <ol class="myc-timeline">
             <li><span class="t">Board</span><strong>The river dock</strong><p>668 NW North River Dr. Come a few minutes early so the group is on board together.</p></li>
@@ -512,7 +514,7 @@ def build_all(only=None):
           <p>If you are still planning the question, start with a <a href="/experiences/proposal-yacht-charter-miami">proposal yacht charter</a>. When the celebration is a cruise after vows said on land, that plan is the <a href="/experiences/wedding-reception-yacht-miami">wedding reception on a yacht</a>.</p>
           <h2>Wedding cruise after a ceremony on land</h2>
           <p>You can hold the ceremony on board, use the charter for the cruise after, or both. Couples who say the vows at a venue on land often use these hours for the ride: board at the river dock, cruise the skyline and the islands, and come back to the same dock. That day is written up on its own page, the <a href="/experiences/wedding-reception-yacht-miami">yacht wedding reception in Miami</a>, so the ceremony and the celebration stay easy to tell apart.</p>
-          <p>There is no wedding package on top of the boat price. You charter the whole yacht with captain and crew at the flat 4 hour rate. The <a href="/add-ons">add-ons page</a> is where included items are listed, and where you ask about anything else. Jet skis are $150 extra on regular dates. On the 50' Isabella there is ice on board and guests may bring alcohol. For the 75' Aicon and the 85' Empire II, ask when you book.</p>
+          <p>There is no wedding package on top of the boat price. You charter the whole yacht with captain and crew at the flat 4 hour rate. The <a href="/add-ons">add-ons page</a> is where included items are listed, and where you ask about anything else. Jet skis are $150 extra on regular dates. Ice, towels, floaties and a Bluetooth sound system are included on all three yachts. Guests may bring alcohol on the 50' Isabella. For the 75' Aicon and the 85' Empire II, ask about bringing drinks when you book.</p>
         """,
         faq=_core_faq(
             "How much is a wedding yacht in Miami?",
@@ -574,7 +576,7 @@ def build_all(only=None):
 
           <h2>A rehearsal dinner cruise</h2>
           <p>The night before the wedding can be this same charter. It is not a separate product and it is not a package with a different rate. You book the yacht, the date, and the length, and you say it is the dinner cruise so the captain knows you want time on deck rather than a swim. We do not set out a catering package, and we do not publish a catering menu. Tell us what you want to bring when you book and we will say what fits on the yacht you choose.</p>
-          <p>That is as far as the published facts go on food. The <a href="/add-ons">add-ons page</a> lists what every charter already includes, the jacuzzi on the 85' Empire II, ice on the 50' Isabella, and jet skis at $150 extra on regular dates. It also asks you to call when you have something specific in mind. We answer for the yacht you chose, and we do not list extras the owner has not confirmed. On the 50' Isabella there is ice on board and guests may bring alcohol. Ask about ice and drinks on the 75' Aicon and the 85' Empire II. We will only confirm what is actually on that yacht.</p>
+          <p>That is as far as the published facts go on food. The <a href="/add-ons">add-ons page</a> lists what every charter already includes, the jacuzzi on the 85' Empire II, and jet skis at $150 extra on regular dates. It also asks you to call when you have something specific in mind. We answer for the yacht you chose, and we do not list extras the owner has not confirmed. Ice, towels, floaties and a Bluetooth sound system are included on all three yachts. Guests may bring alcohol on the 50' Isabella. Ask about bringing drinks on the 75' Aicon and the 85' Empire II. We will only confirm what is actually on that yacht.</p>
           <p>A rehearsal dinner cruise still leaves from the Miami River. Plan the drive from the hotel, or from wherever you are getting ready, to 668 NW North River Dr. The dock does not move to the restaurant. Service is in English and Spanish, 24 hours a day, so the question about what fits on board can happen on the same call as the date.</p>
 
           <h2>Bridal party and farewell cruises</h2>
@@ -591,7 +593,7 @@ def build_all(only=None):
           <div class="myc-table-wrap"><table class="myc-table">
           <thead><tr><th>Yacht</th><th>4 hour price</th><th>What it gives a reception</th></tr></thead>
           <tbody>
-          <tr><td><a href="/yachts/50-isabella">50' Isabella</a></td><td>$1,500</td><td>Flybridge, bow, and a salon. Ice on board, and guests may bring alcohol.</td></tr>
+          <tr><td><a href="/yachts/50-isabella">50' Isabella</a></td><td>$1,500</td><td>Flybridge, bow, and a salon. Guests may bring alcohol.</td></tr>
           <tr><td><a href="/yachts/75-aicon">75' Aicon</a></td><td>$3,500</td><td>Teak salon with a dining table beside the helm seats.</td></tr>
           <tr><td><a href="/yachts/85-empire">85' Empire II</a></td><td>$5,000</td><td>Salon, aft dining deck, bow sunpads, and a jacuzzi on board.</td></tr>
           </tbody>
@@ -696,7 +698,7 @@ def build_all(only=None):
         gallery="bachelorette",
         story="""
           <h2>The boat, not a bar crawl</h2>
-          <p>The afternoon most groups ask for is simple. Board on the Miami River, run out past the skyline and Star Island, and stop to swim at Nixon's Sandbar if the tide is right. The music is whatever the group plays. On the 50' Isabella there is ice on board and guests may bring alcohol. Ask about the 75' Aicon and the 85' Empire II when you book.</p>
+          <p>The afternoon most groups ask for is simple. Board on the Miami River, run out past the skyline and Star Island, and stop to swim at Nixon's Sandbar if the tide is right. The music is whatever the group plays. Ice, towels, floaties and a Bluetooth sound system are included on all three yachts. Guests may bring alcohol on the 50' Isabella. Ask about bringing drinks on the 75' Aicon and the 85' Empire II when you book.</p>
           <p>The 50' Isabella is the flybridge boat, open to the breeze. The 75' Aicon adds a salon with white sofas if part of the group wants shade. The 85' Empire II adds a jacuzzi on board, a salon and an aft dining deck. Jet skis are $150 extra on regular dates, and they are never included. Ask when you book if you want one. A matching page for the other party is the <a href="/experiences/bachelor-party-yacht-miami">bachelor party yacht</a>. If the outing is the cruise after a ceremony on land, see <a href="/experiences/wedding-reception-yacht-miami">a wedding reception on a yacht</a>, or <a href="/experiences/wedding-yacht-charter-miami">wedding yacht rentals in Miami</a> if the vows are on board.</p>
           <h2>The hours</h2>
           <ol class="myc-timeline">

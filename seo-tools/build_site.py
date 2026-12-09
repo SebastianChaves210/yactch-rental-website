@@ -158,8 +158,8 @@ def yacht_page(b):
     ]
     if old in ia.PUBLISHED_OFFERS:
         included.insert(1, "Fuel, taxes and fees")
-    if old == "isabella":
-        included.append("Ice on board")
+    if old in ia.PUBLISHED_OFFERS:
+        included.append("Ice, towels, floaties and a Bluetooth sound system")
     if old == "empire":
         included.insert(1, "Jacuzzi on board")
     inc_html = "\n".join(f"<li>{esc(i)}</li>" for i in included)
@@ -178,7 +178,7 @@ def yacht_page(b):
     if old in ia.PUBLISHED_OFFERS:
         extra_note = ' Want more than 4 hours? <a href="/contact">Contact us</a> and we will set it up. Jet skis are $150 extra on regular dates.'
         if old == "isabella":
-            extra_note += " Ice is on board and guests may bring alcohol."
+            extra_note += " Guests may bring alcohol."
         confirm = ""
         fuel_todo = ""
         duration_html = f'<option value="4 hours" selected>4 hours, {price}</option>'
@@ -589,7 +589,7 @@ def faq_page():
     groups = [
         ("pricing", "Prices and what&rsquo;s included", [
             ("How much does it cost to rent a yacht in Miami?", "The three yachts we feature are $1,500 for the 50' Isabella, $3,500 for the 75' Aicon and $5,000 for the 85' Empire II, for 4 hours, with captain, crew, fuel, taxes and fees included."),
-            ("What's included in the price?", "Every charter includes the yacht, a licensed USCG captain and professional crew. You never drive the boat yourself, and nobody in your group needs a boating license."),
+            ("What's included in the price?", "Every charter includes the yacht, a licensed USCG captain and professional crew. On the 50' Isabella, the 75' Aicon and the 85' Empire II, the rate also includes fuel, taxes and fees, ice, towels, floaties and a Bluetooth sound system. You never drive the boat yourself, and nobody in your group needs a boating license."),
             ("Why do prices differ so much between yachts?", "Size and vessel class drive the rate. A higher price buys more deck space, more luxury and features like the Empire II's jacuzzi, not more people."),
             ("Are there hidden fees or platform markups?", "You book direct with us by phone or WhatsApp, with no marketplace platform fees and no broker markup. Confirm the all-in total for your date when you book."),
             ("Do prices go up on holidays or event weeks?", "Not for event weeks. Our prices are the same on regular dates, including Art Basel, spring break, Miami Music Week, Ultra and Grand Prix weekend. New Year's Eve and New Year's Day are priced separately: $8,000 for the 75' Aicon and $12,000 for the 85' Empire II, with jet skis included. Ask for a quote on the 50' Isabella."),
@@ -621,7 +621,7 @@ def faq_page():
             ("Are children allowed on the charter?", "Yes. Children are welcome on every boat in the fleet, and children's life jackets are on board. Tell us the ages when you book so the crew has the right ones ready."),
             ("Can we hold a ceremony or a photo shoot on board?", "Yes. Wedding ceremonies, elopements and vow renewals are welcome, and so are commercial photo and video shoots. The captain will position the boat for the shots you want. See <a href=\"/experiences/wedding-yacht-charter-miami\">weddings on board</a> and <a href=\"/experiences/yacht-photoshoot-miami\">photo and video shoots</a>."),
             ("Is this a ticketed party boat?", "No. Every charter is fully private: the whole yacht is yours, with just your group on board. You choose the music, the route and the vibe."),
-            ("Can we bring food and drinks on board?", "On the <a href=\"/yachts/50-isabella\">50' Isabella</a> there is ice on board and guests may bring alcohol. For the other yachts and for food, ask us when you book and we'll tell you what works on the yacht you've chosen. <!-- TODO(owner): confirm BYOB, catering, ice and cooler policy for the other yachts -->"),
+            ("Can we bring food and drinks on board?", "Ice, towels, floaties and a Bluetooth sound system are included on the <a href=\"/yachts/50-isabella\">50' Isabella</a>, the <a href=\"/yachts/75-aicon\">75' Aicon</a> and the <a href=\"/yachts/85-empire\">85' Empire II</a>, and guests may bring alcohol on the 50' Isabella. For the other yachts and for food, ask us when you book and we'll tell you what works on the yacht you've chosen. <!-- TODO(owner): confirm BYOB, catering, ice and cooler policy for the other yachts -->"),
         ]),
     ]
     toc = "\n".join(f'<li><a href="#{k}">{t}</a></li>' for k, t, _ in groups)
@@ -673,7 +673,8 @@ def addons_page():
           </ul>
           <h2>Built into specific yachts</h2>
           <ul>
-            <li><a href="/yachts/50-isabella">50' Isabella</a>: ice on board, and guests may bring alcohol.</li>
+            <li>The <a href="/yachts/50-isabella">50' Isabella</a>, the <a href="/yachts/75-aicon">75' Aicon</a> and the <a href="/yachts/85-empire">85' Empire II</a>: fuel, taxes and fees, ice, towels, floaties and a Bluetooth sound system are included.</li>
+            <li><a href="/yachts/50-isabella">50' Isabella</a>: guests may bring alcohol.</li>
             <li><a href="/yachts/85-empire">85' Empire II with Jacuzzi</a>, the only yacht in the fleet with a jacuzzi on board.</li>
             <li><a href="/yachts/65-azimut-lchaim">65' Azimut L'chaim</a>: an inflatable slide and water toys are available at an additional cost.</li>
           </ul>
@@ -681,7 +682,7 @@ def addons_page():
           <p>Jet skis are $150 extra. Ask for one when you book.</p>
           <h2>Have something specific in mind?</h2>
           <p>Decorations for a birthday, a photographer for a proposal, or a particular start time. Tell us what you&rsquo;re planning when you call or message and we&rsquo;ll tell you what we can arrange on the yacht you&rsquo;ve chosen and what it costs. We would rather answer honestly than list things on a page.</p>
-          <!-- TODO(owner): confirm which add-ons MYC actually offers (catering, decorations, photographer, DJ/sound, water toys, towels, ice)
+          <!-- TODO(owner): confirm which add-ons MYC actually offers (catering, decorations, photographer, DJ/sound, water toys)
                and their prices. Sub-pages are created only for confirmed services. This page is noindex until then. -->
           <p>Occasion first? Browse <a href="/experiences">all experiences</a>; boat first? Compare the <a href="/yachts">fleet</a> and the <a href="/prices">prices</a>.</p>
           {cta_band("Tell us what you have in mind", "Call or WhatsApp with your date, group size and the extras you&rsquo;re thinking about. We answer 24/7.", old)}
