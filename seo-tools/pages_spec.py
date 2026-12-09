@@ -631,7 +631,7 @@ PAGES.append(dict(
 
 <h2>Wedding cruise after a ceremony on land</h2>
 <p>You can hold the ceremony on board, use the charter for the cruise after, or both. Couples who say the vows at a venue on land often use these hours for the ride: board at the river dock, cruise the skyline and the islands, and come back to the same dock. That day is written up on its own page, the <a href="wedding-reception-yacht-miami.html">yacht wedding reception in Miami</a>, so the ceremony and the celebration stay easy to tell apart.</p>
-<p>There is no wedding package on top of the boat price. You charter the whole yacht with captain and crew at the flat 4 hour rate. The <a href="add-ons.html">add-ons page</a> is where included items are listed, and where you ask about anything else. Jet skis are $150 extra on regular dates. On the 50' Isabella there is ice on board and guests may bring alcohol. For the 75' Aicon and the 85' Empire II, ask when you book.</p>
+<p>There is no wedding package on top of the boat price. You charter the whole yacht with captain and crew at the flat 4 hour rate. The <a href="add-ons.html">add-ons page</a> is where included items are listed, and where you ask about anything else. Jet skis are $150 extra on regular dates. Ice, towels, floaties and a Bluetooth sound system are included on all three yachts. Guests may bring alcohol on the 50' Isabella. For the 75' Aicon and the 85' Empire II, ask about bringing drinks when you book.</p>
 
 <h2>Decks for a ceremony</h2>
 {{GALLERY}}
@@ -644,8 +644,8 @@ PAGES.append(dict(
     table=[("isabella", "Flybridge, bow, and a salon"), ("aicon", "Teak salon with a dining table"), ("empire", "Salon, aft dining deck, bow sunpads, and a jacuzzi")],
     faq=[
         ("How much is a wedding yacht in Miami?", "The 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. Each rate is for 4 hours and includes the captain, crew, fuel, taxes and fees."),
-        ("What is included in the price?", "The captain, the crew, fuel, taxes and fees. The published rate is for 4 hours. Jet skis are $150 extra on regular dates."),
-        ("Can we bring drinks, and is there ice?", "On the 50' Isabella there is ice on board and guests may bring alcohol. For the 75' Aicon and the 85' Empire II, ask when you book. We will only tell you what is actually on that yacht."),
+        ("What is included in the price?", "The captain, the crew, fuel, taxes and fees, ice, towels, floaties and a Bluetooth sound system. The published rate is for 4 hours. Jet skis are $150 extra on regular dates."),
+        ("Can we bring drinks, and is there ice?", "Ice, towels, floaties and a Bluetooth sound system are included on the 50' Isabella, the 75' Aicon and the 85' Empire II. Guests may bring alcohol on the 50' Isabella. For the 75' Aicon and the 85' Empire II, ask about bringing drinks when you book. We will only tell you what is actually on that yacht."),
         ("Where do we leave from?", "From 668 NW North River Dr, Miami, FL 33136, for the 50' Isabella, the 75' Aicon and the 85' Empire II. That is the Miami River dock, about 10 minutes from Brickell and about 15 minutes from Miami Beach. We do not pick up at another marina."),
         ("Can we hold the ceremony on the yacht?", "Yes. Wedding ceremonies on board are welcome. You bring the officiant. Tell us the plan when you book so the captain can hold the boat for it."),
         ("Do you offer wedding yacht rentals for a ceremony and a cruise?", "Yes. You can hold the ceremony on board, use the charter for the cruise after, or both. You bring the officiant. The 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000 for 4 hours, with captain and crew included."),
@@ -696,7 +696,7 @@ PAGES.append(dict(
 
 <h2>A rehearsal dinner cruise</h2>
 <p>The night before the wedding can be this same charter. It is not a separate product and it is not a package with a different rate. You book the yacht, the date, and the length, and you say it is the dinner cruise so the captain knows you want time on deck rather than a swim. We do not set out a catering package, and we do not publish a catering menu. Tell us what you want to bring when you book and we will say what fits on the yacht you choose.</p>
-<p>That is as far as the published facts go on food. The <a href="/add-ons">add-ons page</a> lists what every charter already includes, the jacuzzi on the 85' Empire II, ice on the 50' Isabella, and jet skis at $150 extra on regular dates. It also asks you to call when you have something specific in mind. We answer for the yacht you chose, and we do not list extras the owner has not confirmed. On the 50' Isabella there is ice on board and guests may bring alcohol. Ask about ice and drinks on the 75' Aicon and the 85' Empire II. We will only confirm what is actually on that yacht.</p>
+<p>That is as far as the published facts go on food. The <a href="/add-ons">add-ons page</a> lists what every charter already includes, the jacuzzi on the 85' Empire II, and jet skis at $150 extra on regular dates. It also asks you to call when you have something specific in mind. We answer for the yacht you chose, and we do not list extras the owner has not confirmed. Ice, towels, floaties and a Bluetooth sound system are included on all three yachts. Guests may bring alcohol on the 50' Isabella. Ask about bringing drinks on the 75' Aicon and the 85' Empire II. We will only confirm what is actually on that yacht.</p>
 <p>A rehearsal dinner cruise still leaves from the Miami River. Plan the drive from the hotel, or from wherever you are getting ready, to 668 NW North River Dr. The dock does not move to the restaurant. Service is in English and Spanish, 24 hours a day, so the question about what fits on board can happen on the same call as the date.</p>
 
 <h2>Bridal party and farewell cruises</h2>
@@ -713,7 +713,7 @@ PAGES.append(dict(
 <div class="myc-table-wrap"><table class="myc-table">
 <thead><tr><th>Yacht</th><th>4 hour price</th><th>What it gives a reception</th></tr></thead>
 <tbody>
-<tr><td><a href="/yachts/50-isabella">50' Isabella</a></td><td>$1,500</td><td>Flybridge, bow, and a salon. Ice on board, and guests may bring alcohol.</td></tr>
+<tr><td><a href="/yachts/50-isabella">50' Isabella</a></td><td>$1,500</td><td>Flybridge, bow, and a salon. Guests may bring alcohol.</td></tr>
 <tr><td><a href="/yachts/75-aicon">75' Aicon</a></td><td>$3,500</td><td>Teak salon with a dining table beside the helm seats.</td></tr>
 <tr><td><a href="/yachts/85-empire">85' Empire II</a></td><td>$5,000</td><td>Salon, aft dining deck, bow sunpads, and a jacuzzi on board.</td></tr>
 </tbody>
@@ -729,7 +729,7 @@ PAGES.append(dict(
 {GALLERY}
 """,
     gallery=["empire_deck", "aicon_table", "isabella_fly", "isabella_bow"],
-    table=[("isabella", "Flybridge, bow, and a salon. Ice on board, and guests may bring alcohol."), ("aicon", "Teak salon with a dining table beside the helm seats."), ("empire", "Salon, aft dining deck, bow sunpads, and a jacuzzi on board.")],
+    table=[("isabella", "Flybridge, bow, and a salon. Guests may bring alcohol."), ("aicon", "Teak salon with a dining table beside the helm seats."), ("empire", "Salon, aft dining deck, bow sunpads, and a jacuzzi on board.")],
     faq=[
         ("How much is a wedding reception on a yacht in Miami?", "The 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. Each rate is for 4 hours and includes the captain, crew, fuel, taxes and fees. The price does not change because the day is a wedding."),
         ("Can we have our wedding reception on a yacht in Miami?", "Yes. Book the yacht for the cruise after a ceremony on land, or for the reception hours themselves. It is a private charter with captain and crew, boarding at 668 NW North River Dr on the Miami River. We do not pick up at the venue."),
