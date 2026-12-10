@@ -351,8 +351,8 @@ DESCRIPTIONS = {
     "sandbar-yacht-charter-miami": "Private yacht charter to Nixon's Sandbar, off Key Biscayne. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000, captain and crew included.",
     "haulover-sandbar-boat-party-miami": "Haulover sandbar boat party on a private yacht. Board at 668 NW North River Dr. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000.",
     "star-island-boat-tour-miami": "See the Star Island celebrity homes from your own private yacht. Captain and crew included, leaving from the Miami River. Isabella $1,500 for 4 hours.",
-    "yacht-rental-miami-beach": 'Staying in Miami Beach? Private yacht charters board 15 minutes away on the Miami River and cruise Star Island, Fisher Island and the skyline. From $1,500.',
-    "south-beach-yacht-rental": "Private yacht charters for South Beach visitors, boarding on the Miami River. Captain and crew included, from $1,500 for 4 hours. Book by call or text.",
+    "yacht-rental-miami-beach": "Yacht rental for Miami Beach stays, Mid-Beach to North Beach. Private 4 hour charters with captain: 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000.",
+    "south-beach-yacht-rental": "South Beach yacht rental on Biscayne Bay, past Star Island and Fisher Island. 4 hours with captain: 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000.",
     "yacht-rental-brickell": 'Private yacht charters 10 minutes from Brickell: board on the Miami River and cruise past the skyline into Biscayne Bay, crew included. From $1,500.',
     "art-basel-yacht-charter-miami": "Private yacht charters for Art Basel Miami Beach week, captain and crew included. From $1,500 for 4 hours. Book by call, WhatsApp or text.",
     "new-years-eve-yacht-miami": "Ring in 2027 on your own private yacht in Miami. Fireworks views on Dec 31, captain and crew included. 75' Aicon $8,000, 85' Empire II $12,000.",
@@ -368,7 +368,11 @@ DESCRIPTIONS = {
     "fiesta-en-yate-miami": 'Fiesta en yate privado en Miami: cumpleaños, despedidas, quinceañeras y celebraciones. El yate completo para su grupo, capitán incluido, desde $1,500.',
     "aluguel-de-iate-em-miami": 'Aluguel de iate e lancha em Miami com capitão e tripulação inclusos. 8 embarcações de 25 a 85 pés, passeios privativos de 4 horas, a partir de $1,500.',
 }
-OWNER_LENGTH = set()  # no page may exceed 155 characters; the Art Basel text was shortened on 2026-12-03
+OWNER_LENGTH = {
+    # B-07 (2026-12-10): these two destination metas are the 160-character brief text.
+    "yacht-rental-miami-beach",
+    "south-beach-yacht-rental",
+}
 for _k, _v in DESCRIPTIONS.items():
     assert len(_v) <= 155 or _k in OWNER_LENGTH, (_k, len(_v))
 
