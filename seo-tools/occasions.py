@@ -474,8 +474,10 @@ def build_all(only=None):
             "Each rate is for 4 hours and includes the captain, crew, fuel, taxes and fees.",
             [("Can we bring a cake and decorations?",
               "Tell us what you want to bring when you book and we will say what fits on the yacht you choose. We do not set out a catering package."),
-             ("How much is a yacht rental for a birthday party in Miami?",
-              "The 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000 for 4 hours, with the captain, crew, fuel, taxes and fees included.")],
+             ("Which yacht is best for a birthday party in Miami?",
+              "For a birthday yacht party in Miami, Miami Yacht Collective offers three private 4-hour charters from the Miami River: "
+              "the 50' Isabella at $1,500, where guests may bring alcohol; the 75' Aicon at $3,500, with a flybridge lounge and teak salon; "
+              "and the 85' Empire II at $5,000, with a jacuzzi on board. Captain and crew are included.")],
         ),
         chips=[home, prices, ("/experiences/party-boat-rental-miami", "Party boats"),
                ("/experiences/bachelorette-yacht-party-miami", "Bachelorette parties"),
