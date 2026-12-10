@@ -153,10 +153,10 @@ PAGES.append(dict(
     slug="south-beach-yacht-rental",
     lang="en",
     title="South Beach Yacht Rental | Private Charter From $1,500",
-    desc="Private yacht charters for South Beach visitors, boarding on the Miami River. Captain and crew included, from $1,500 for 4 hours. Book by call or text.",
-    h1="Yacht Rental for South Beach",
+    desc="South Beach yacht rental on Biscayne Bay, past Star Island and Fisher Island. 4 hours with captain: 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000.",
+    h1="South Beach Yacht Rental",
     crumb="South Beach",
-    lede="Private yachts and boats for South Beach visitors: board on the Miami River about 15 minutes from Ocean Drive, cruise past Star Island and Fisher Island, and be back for dinner. Captain and crew included, from $1,500 for 4 hours.",
+    lede="A South Beach yacht rental for guests staying around Ocean Drive, Collins Avenue and Lincoln Road: your own yacht with a captain, boarding on the Miami River and cruising Biscayne Bay past Star Island and Fisher Island, back in time for dinner. Everything starts at $1,500 for 4 hours.",
     facts=[("Starting at", "$1,500 / 4 hrs"), ("From South Beach", "About 15 minutes to the dock"), ("Booking", "Call or WhatsApp, 24/7")],
     og=P["isabella_aerial"][0],
     wa="Hi! I'm staying in South Beach and I'd like to rent a yacht. My date:",
@@ -171,7 +171,7 @@ PAGES.append(dict(
 <li><strong>From Ocean Drive, Collins Avenue or Lincoln Road:</strong> About 15 minutes by car via the MacArthur Causeway, which runs right past Star Island on the way.</li>
 <li><strong>Rideshare:</strong> Straightforward to the address above; we will confirm the exact meeting point when you book.</li>
 </ul>
-<p>Also staying on the beach? The <a href="yacht-rental-miami-beach.html">Miami Beach page</a> covers Mid-Beach and North Beach, and <a href="yacht-rental-brickell.html">Brickell and Downtown</a> is 10 minutes from the dock.</p>
+<p>Staying farther up the island in Mid-Beach or North Beach? Our <a href="yacht-rental-miami-beach.html">yacht rental in Miami Beach</a> page covers the rest of the city, and <a href="yacht-rental-brickell.html">Brickell and Downtown</a> covers the mainland side of the bay.</p>
 
 <h2>How to plan it</h2>
 {STEPS_EN}
@@ -184,8 +184,18 @@ PAGES.append(dict(
 <li><strong>The skyline:</strong> Downtown and Brickell from Biscayne Bay, best at sunset.</li>
 </ul>
 
+<h2>South Beach from the water</h2>
+<p>From the sand, South Beach faces the ocean. From a yacht you see the other side of the neighborhood. Charters run on Biscayne Bay, which is sheltered from the open ocean by Miami Beach and Key Biscayne, so the view is the bay side of South Beach: the MacArthur Causeway you crossed on the way to the dock, the islands along it and the towers at the southern end of the island.</p>
+<p>At that southern tip, Government Cut is the channel ships use to reach PortMiami, and Fisher Island sits on its south side with no road to it. It is the part of South Beach you cannot see from Ocean Drive. Tell us when you book if you want Fisher Island included, the same way it can be added to the <a href="star-island-boat-tour-miami.html">Star Island boat tour</a>. The captain picks the exact line for the day's conditions.</p>
+
+<h2>Fitting a charter into a South Beach day</h2>
+<p>A 4 hour charter fits between a morning on the beach and dinner on Ocean Drive. For the best light on the skyline, start in the late afternoon so the last hour on the water runs into sunset, which in Miami is about 5:30 pm in early December and about 8:15 pm in late June. Our guide to the <a href="best-time-yacht-charter-miami.html">best time for a yacht charter in Miami</a> covers seasons and weather, and the <a href="what-to-bring-yacht-charter-miami.html">what to bring list</a> covers the rest. If a swim matters more than the skyline, the <a href="sandbar-yacht-charter-miami.html">Nixon's Sandbar charter</a> anchors off Key Biscayne.</p>
+
 <h2>On the water</h2>
 {{GALLERY}}
+
+<h2>The three charters for a South Beach day</h2>
+<p>Everything starts at $1,500. The <a href="isabella.html">50' Isabella</a> is $1,500, the <a href="aicon.html">75' Aicon</a> is $3,500 and the <a href="empire.html">85' Empire II</a> is $5,000. On all three, the rate includes a licensed captain, fuel, taxes and fees, ice, towels, floaties and a Bluetooth sound system, and the price is for the whole boat, not per person. Pick a date and <a href="booking.html">book your charter</a>.</p>
 
 <h2>Boats popular with South Beach guests</h2>
 {{TABLE}}
@@ -195,9 +205,11 @@ PAGES.append(dict(
     table=[("isabella", "Flybridge yacht with a bow sunpad"), ("anvera", "Open-deck Italian yacht, loungers at the stern"), ("axopar-brabus", "Sport boat for a couple or small group"), ("azimut-lchaim", "Three decks and a bow sunpad"), ("empire", "The 85-foot Empire II with a jacuzzi on board")],
     faq=[
         ("Do you pick up in South Beach?", "Charters board at our Miami River dock, about 15 minutes from South Beach by car. We confirm the meeting point with you when you book."),
-        ("How much does a yacht rental near South Beach cost?", "From $1,500 for 4 hours with a licensed captain and crew included. The 50' Isabella is $1,500, the 65' Azimut L'chaim is $3,000 and the 85' Empire II with Jacuzzi is $5,000, all for 4 hours."),
+        ("How much does a yacht rental near South Beach cost?", "Everything starts at $1,500. The 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000, each for a 4 hour private charter with a licensed captain and crew included."),
         ("Can we do a sunset cruise?", "Yes. Tell us when you book and we schedule the 4 hours so the last hour runs along the skyline at sunset. See the private sunset cruise page for the route."),
         ("Do we need a license or experience?", "No. Every charter comes with a licensed captain and crew."),
+        ("What is included in a South Beach yacht rental?", "On the 50' Isabella, the 75' Aicon and the 85' Empire II, the rate includes a licensed captain, fuel, taxes and fees, ice, towels, floaties and a Bluetooth sound system. The price is for the whole boat for 4 hours, not per person."),
+        ("Can we see South Beach from the yacht?", "Yes, from the bay side. Charters run on Biscayne Bay, so you see South Beach from the west: the MacArthur Causeway and its islands, the southern tip of the island and, if you ask when you book, Fisher Island across Government Cut. The captain picks the exact line for the day's conditions."),
     ],
     cta=("Book your South Beach boat day", "Weekend and sunset slots go first. Call or WhatsApp and we'll hold the boat for your date today."),
     related=[("star-island-boat-tour-miami.html", "Star Island boat tour"), ("yacht-rental-miami-beach.html", "Miami Beach yacht rental"), ("private-sunset-cruise-miami.html", "Private sunset cruise"), ("yacht-party-miami.html", "Yacht parties")],
