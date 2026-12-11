@@ -337,7 +337,7 @@ DESCRIPTIONS = {
     "yacht-party-miami": "Rent the whole yacht for your Miami party, no ticketed crowds. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours, captain included.",
     "party-boat-rental-miami": "Private party boat rental in Miami for your group only. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000. Captain, crew and fuel included.",
     "birthday-yacht-party-miami": "Birthday yacht party in Miami on a private yacht with captain and crew. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours.",
-    "bachelorette-yacht-party-miami": "Private bachelorette yacht party in Miami. Your own boat with captain and crew: 50' Isabella $1,500, 75' Aicon $3,500 for 4 hours. Jet skis $150 extra.",
+    "bachelorette-yacht-party-miami": "Private bachelorette yacht rental in Miami. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours, captain, crew and fuel included.",
     "bachelor-party-yacht-miami": 'Private bachelor party yacht charters in Miami, captain and crew included: a flybridge yacht, fast sport boats and an 85-foot yacht. From $1,500.',
     "quinceanera-yacht-party-miami": "Celebrate a quinceañera on a private yacht in Miami. The whole boat is yours, captain and crew included. From $1,500 for 4 hours. Call or WhatsApp.",
     "proposal-yacht-charter-miami": "Propose or celebrate an anniversary on a private yacht in Miami at sunset. Captain and crew included, from $1,500 for 4 hours. Call, WhatsApp or text.",
