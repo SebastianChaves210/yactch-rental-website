@@ -364,7 +364,7 @@ DESCRIPTIONS = {
     "what-to-bring-yacht-charter-miami": 'The packing list for a Miami yacht charter: what to wear, which sunscreen to use, what shoes work on deck and what to leave at the dock.',
     "miami-sandbar-guide": "Where to find Nixon's Sandbar (Nixon Beach), Haulover and Stiltsville by private yacht. Sandbar charters in Miami from $1,500, captain included.",
     "best-time-yacht-charter-miami": 'When to book a yacht in Miami: dry season versus summer, weekdays versus weekends, how to time a sunset cruise. Month-by-month weather and sell-out dates.',
-    "alquiler-de-yates-miami": "Yate privado en Miami con capitán y tripulación incluidos. Isabella $1,500, Aicon $3,500, Empire II $5,000 por 4 horas. Llama o escribe por WhatsApp.",
+    "alquiler-de-yates-miami": "Renta y alquiler de yates en Miami con capitán y tripulación incluidos. Isabella $1,500, Aicon $3,500, Empire II $5,000 por 4 horas. Llama o escribe por WhatsApp.",
     "fiesta-en-yate-miami": 'Fiesta en yate privado en Miami: cumpleaños, despedidas, quinceañeras y celebraciones. El yate completo para su grupo, capitán incluido, desde $1,500.',
     "aluguel-de-iate-em-miami": 'Aluguel de iate e lancha em Miami com capitão e tripulação inclusos. 8 embarcações de 25 a 85 pés, passeios privativos de 4 horas, a partir de $1,500.',
 }
