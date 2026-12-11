@@ -230,8 +230,11 @@ def _page(bs, spec):
     bs.write(old, doc)
 
 
-def _shell_body(bs, old, h1, lede, kicker, gallery_key, story, faq, chips):
+def _shell_body(bs, old, h1, lede, kicker, gallery_key, story, faq, chips, after_included=""):
     gal = _gallery(gallery_key, bs.dims)
+    # Only pages that pass after_included get extra markup. An empty value
+    # must not change the HTML of the other occasion pages.
+    tail = "\n" + after_included if after_included else ""
     return f"""
       {bs.hero(old, h1, lede, [("50' Isabella", "$1,500"), ("75' Aicon", "$3,500"), ("85' Empire II", "$5,000")], "Check availability", kicker=kicker)}
       <section class="myc-section myc-on-light">
@@ -249,7 +252,7 @@ def _shell_body(bs, old, h1, lede, kicker, gallery_key, story, faq, chips):
           <h2>What you are looking at</h2>
           {gal}
           <h2>What the rate includes</h2>
-          {INCLUDED}
+          {INCLUDED}{tail}
         </div>
       </section>
       <section class="myc-section myc-section-ivory">
@@ -308,7 +311,7 @@ def build_all(only=None):
         ),
         chips=[home, prices, ("/experiences/yacht-party-miami", "Yacht parties"),
                ("/experiences/birthday-yacht-party-miami", "Birthdays"),
-               ("/experiences/bachelorette-yacht-party-miami", "Bachelorette parties"),
+               ("/experiences/bachelorette-yacht-party-miami", "Bachelorette party boats"),
                ("/destinations/sandbar-yacht-charter-miami", "Nixon's sandbar"),
                ("/destinations/haulover-sandbar-boat-party-miami", "Haulover sandbar")] + boats,
     ))
@@ -690,7 +693,7 @@ def build_all(only=None):
     pages.append(dict(
         old="bachelorette-yacht-party-miami",
         title="Bachelorette Yacht Party Miami | Private From $1,500",
-        desc="Private bachelorette yacht party in Miami. Your own boat with captain and crew: 50' Isabella $1,500, 75' Aicon $3,500 for 4 hours. Jet skis $150 extra.",
+        desc="Private bachelorette yacht rental in Miami. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours, captain, crew and fuel included.",
         service="Bachelorette yacht party in Miami",
         image=GALLERY["bachelorette"][0][0],
         og_alt="Flybridge lounge of the 50' Isabella for a bachelorette yacht party",
@@ -702,6 +705,10 @@ def build_all(only=None):
           <h2>The boat, not a bar crawl</h2>
           <p>The afternoon most groups ask for is simple. Board on the Miami River, run out past the skyline and Star Island, and stop to swim at Nixon's Sandbar if the tide is right. The music is whatever the group plays. Ice, towels, floaties and a Bluetooth sound system are included on all three yachts. Guests may bring alcohol on the 50' Isabella. Ask about bringing drinks on the 75' Aicon and the 85' Empire II when you book.</p>
           <p>The 50' Isabella is the flybridge boat, open to the breeze. The 75' Aicon adds a salon with white sofas if part of the group wants shade. The 85' Empire II adds a jacuzzi on board, a salon and an aft dining deck. Jet skis are $150 extra on regular dates, and they are never included. Ask when you book if you want one. A matching page for the other party is the <a href="/experiences/bachelor-party-yacht-miami">bachelor party yacht</a>. If the outing is the cruise after a ceremony on land, see <a href="/experiences/wedding-reception-yacht-miami">a wedding reception on a yacht</a>, or <a href="/experiences/wedding-yacht-charter-miami">wedding yacht rentals in Miami</a> if the vows are on board.</p>
+          <h2>Bachelorette yacht rental or party boat?</h2>
+          <p>People search for both, and for a Miami bachelorette they usually mean the same afternoon. With us, a bachelorette yacht rental is a private charter: one yacht, your group only, a licensed captain and crew, for 4 hours. It is a bachelorette party boat in the sense that matters, music, swimming and the skyline, but it is not a ticketed boat where you share the deck with strangers.</p>
+          <p>You choose the yacht. The 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000, each for 4 hours, so everything starts at $1,500. Fuel, taxes and fees, ice, towels, floaties and a Bluetooth sound system are included on all three. Every rate is on <a href="/prices">our yacht rental prices page</a>.</p>
+          <p>The route on this page runs down the Miami River, past the downtown skyline and <a href="/destinations/star-island-boat-tour-miami">the Star Island boat route</a>, with a swim stop at <a href="/destinations/sandbar-yacht-charter-miami">Nixon's Sandbar</a> if the tide is right.</p>
           <h2>The hours</h2>
           <ol class="myc-timeline">
             <li><span class="t">Board</span><strong>One dock for the whole group</strong><p>668 NW North River Dr, Miami, FL 33136. Send the address with the invitation.</p></li>
@@ -716,8 +723,21 @@ def build_all(only=None):
             "Each rate is for 4 hours and includes the captain, crew, fuel, taxes and fees. "
             "Jet skis are $150 extra on regular dates.",
             [("Is the boat private?",
-              "Yes. Your group is the only group on board. Seats are not sold to other parties.")],
+              "Yes. Your group is the only group on board. Seats are not sold to other parties."),
+             ("Is a bachelorette party boat the same as a yacht rental?",
+              "With us, yes. A bachelorette party boat here is a private yacht charter for 4 hours: your group only, with a licensed captain and crew, and fuel, taxes and fees included. It is not a shared party boat. The 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000."),
+             ("Can we do a sunset bachelorette cruise?",
+              "Yes. Ask for a start time that runs into sunset when you book. It is the same 4 hour private charter at the same rates: $1,500 on the 50' Isabella, $3,500 on the 75' Aicon or $5,000 on the 85' Empire II. Our <a href=\"/experiences/private-sunset-cruise-miami\">private sunset cruise in Miami</a> page shows how that evening runs."),
+             ("What should the bride and guests bring?",
+              "Swimsuits, lotion sunscreen, sunglasses and a light layer for the ride back after dark. Ice, towels, floaties and a Bluetooth sound system are already on board all three yachts. Guests may bring alcohol on the 50' Isabella. For the 75' Aicon and the 85' Empire II, ask about bringing drinks when you book. The full list is in our guide to <a href=\"/guides/what-to-bring-yacht-charter-miami\">what to bring on a yacht charter</a>.")],
         ),
+        after_included="""          <h2>How to book a bachelorette party boat in Miami</h2>
+          <ol>
+            <li>Pick a date, and a second choice if you have one.</li>
+            <li>Pick the yacht: the 50' Isabella ($1,500), the 75' Aicon ($3,500) or the 85' Empire II with a jacuzzi on board ($5,000). All three are 4 hour private charters.</li>
+            <li>Send us the date and the yacht on WhatsApp, or use <a href="/book">the booking page</a>. We reply with availability for that date.</li>
+            <li>Send the dock address with the invitation, and share <a href="/guides/what-to-bring-yacht-charter-miami">what to bring on a yacht charter</a> with the group.</li>
+          </ol>""",
         chips=[home, prices, ("/experiences/bachelor-party-yacht-miami", "Bachelor parties"),
                ("/experiences/party-boat-rental-miami", "Party boats"),
                ("/experiences/birthday-yacht-party-miami", "Birthdays"),
@@ -730,5 +750,6 @@ def build_all(only=None):
         spec["body"] = _shell_body(
             bs, spec["old"], spec["h1"], spec["lede"], spec["kicker"],
             spec["gallery"], spec["story"], spec["faq"], spec["chips"],
+            spec.get("after_included", ""),
         )
         _page(bs, spec)
