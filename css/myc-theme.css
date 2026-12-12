@@ -588,3 +588,21 @@ html .modal-close { width: 44px; height: 44px; display: flex; align-items: cente
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+/* B-27: skip rendering work for below-the-fold home sections until they are near the viewport.
+   .myc-reviews is also on /book and .marquee-section is also on /about. index.html has no
+   body class of its own; .home-hero-section exists only there, so those two selectors are
+   scoped with body:has(.home-hero-section). */
+.home-yachts-section,
+body:has(.home-hero-section) .myc-reviews,
+.home-explore-section,
+.home-fleet-section,
+.home-journey-section,
+.home-benefits-section,
+.testimonial-section,
+.overview-section,
+.home-faq-section,
+body:has(.home-hero-section) .marquee-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
