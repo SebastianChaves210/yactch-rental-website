@@ -93,8 +93,8 @@ PAGES = []
 PAGES.append(dict(
     slug="star-island-boat-tour-miami",
     lang="en",
-    title="Private Star Island Boat Tour Miami | From $1,500",
-    desc="See the Star Island celebrity homes from your own private yacht. Captain and crew included, leaving from the Miami River. Isabella $1,500 for 4 hours.",
+    title="Star Island Boat Tour Miami | See Celebrity Homes [Private]",
+    desc="Skip the crowded tour boat. See the Star Island celebrity homes from your own private yacht, captain and crew included. 4 hours from $1,500. Text us.",
     h1="Private Star Island Boat Tour in Miami",
     crumb="Star Island Boat Tour",
     lede="See the celebrity mansions of Star Island, Palm Island and Hibiscus Island from your own private yacht: no ticket line, no crowd, no shared deck. Captain and crew included, from $1,500 for 4 hours.",
@@ -612,8 +612,8 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="wedding-yacht-charter-miami",
     lang="en",
-    title="Wedding Yacht Rental Miami | Private Charter From $1,500",
-    desc="Private wedding yacht charters in Miami with captain and crew included. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours.",
+    title="Wedding Yacht Rental Miami [2026] | Private From $1,500",
+    desc="Say I do on the water. Private wedding yacht charters in Miami with captain and crew included. 4 hours from $1,500 on the 50' Isabella. Text us today.",
     h1="Wedding Yacht Rentals in Miami",
     crumb="Weddings",
     lede="Wedding yacht rentals in Miami can hold the ceremony, the cruise, or both. Ceremonies on board are welcome. You bring the officiant. The 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000 for 4 hours, with captain and crew included. The charter leaves from the Miami River dock.",
