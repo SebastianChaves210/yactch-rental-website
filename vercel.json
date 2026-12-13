@@ -1218,6 +1218,10 @@
       "destination": "/faq.html"
     },
     {
+      "source": "/yachts/50-flybridge",
+      "destination": "/yachts/50-flybridge.html"
+    },
+    {
       "source": "/yachts/85-empire",
       "destination": "/yachts/85-empire.html"
     },

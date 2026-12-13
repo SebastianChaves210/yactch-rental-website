@@ -30,6 +30,7 @@ SLUGS = (
 )
 
 OFFERS = (
+    ("flybridge", "50' Flybridge", 1000),
     ("isabella", "50' Isabella", 1500),
     ("aicon", "75' Aicon", 3500),
     ("empire", "85' Empire II", 5000),
@@ -38,11 +39,13 @@ OFFERS = (
 DOCK = "668 NW North River Dr, Miami, FL 33136"
 
 PRICE_P = (
-    '<p class="myc-note">Three private charters, and only these three on this page. '
+    '<p class="myc-note">'
+    'The <a href="/yachts/50-flybridge">50\' Flybridge</a> is $1,000 for 4 hours, '
+    'with a licensed captain and mate, fuel, ice and water. '
     'The <a href="/yachts/50-isabella">50\' Isabella</a> is $1,500, '
     'the <a href="/yachts/75-aicon">75\' Aicon</a> is $3,500, and the '
     '<a href="/yachts/85-empire">85\' Empire II</a> is $5,000. '
-    "Each rate is for 4 hours and includes the captain, crew, fuel, taxes and fees, ice, towels, floaties and a Bluetooth sound system. "
+    "Those three rates are for 4 hours and include the captain, crew, fuel, taxes and fees, ice, towels, floaties and a Bluetooth sound system. "
     'Want more than 4 hours? <a href="/contact">Contact us</a> and we will set it up. '
     'Jet skis are $150 extra on regular dates.</p>'
 )
@@ -154,13 +157,17 @@ def _offers_ld(page_name, desc, image_path, service_type=None):
     offers = []
     for old, name, price in OFFERS:
         url = "https://miamiyachtcollective.com/yachts/" + ia.FLEET_BY_OLD[old]["slug"]
+        if old == "flybridge":
+            offer_desc = "Licensed captain and mate, fuel, ice and water included."
+        else:
+            offer_desc = "Captain, crew, fuel, taxes and fees, ice, towels, floaties and a Bluetooth sound system included."
         offers.append({
             "@type": "Offer",
             "name": f"{name}, 4 hour private charter",
             "price": str(price),
             "priceCurrency": "USD",
             "url": url,
-            "description": "Captain, crew, fuel, taxes and fees, ice, towels, floaties and a Bluetooth sound system included.",
+            "description": offer_desc,
         })
     return {
         "@context": "https://schema.org",
@@ -178,9 +185,9 @@ def _offers_ld(page_name, desc, image_path, service_type=None):
         "offers": {
             "@type": "AggregateOffer",
             "priceCurrency": "USD",
-            "lowPrice": "1500",
+            "lowPrice": "1000",
             "highPrice": "5000",
-            "offerCount": 3,
+            "offerCount": 4,
             "offers": offers,
         },
     }
@@ -236,7 +243,7 @@ def _shell_body(bs, old, h1, lede, kicker, gallery_key, story, faq, chips, after
     # must not change the HTML of the other occasion pages.
     tail = "\n" + after_included if after_included else ""
     return f"""
-      {bs.hero(old, h1, lede, [("50' Isabella", "$1,500"), ("75' Aicon", "$3,500"), ("85' Empire II", "$5,000")], "Check availability", kicker=kicker)}
+      {bs.hero(old, h1, lede, [("50' Flybridge", "$1,000"), ("50' Isabella", "$1,500"), ("75' Aicon", "$3,500"), ("85' Empire II", "$5,000")], "Check availability", kicker=kicker)}
       <section class="myc-section myc-on-light">
         <div class="myc-wrap">
           <div class="myc-prose">
@@ -280,8 +287,8 @@ def build_all(only=None):
 
     pages.append(dict(
         old="party-boat-rental-miami",
-        title="Party Boat Rental Miami | Private from $1,500",
-        desc="Private party boat rental in Miami for your group only. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000. Captain, crew and fuel included.",
+        title="Party Boat Rental Miami | Private from $1,000",
+        desc="Private party boat rental in Miami for your group only. 50' Flybridge $1,000, 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000. Captain, crew and fuel included.",
         service="Party boat rental in Miami",
         image=GALLERY["party"][0][0],
         og_alt="Flybridge of the 50' Isabella, a private party boat in Miami",
@@ -304,8 +311,8 @@ def build_all(only=None):
         """,
         faq=_core_faq(
             "How much is a party boat rental in Miami?",
-            "The 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. "
-            "Each rate is for 4 hours and includes the captain, crew, fuel, taxes and fees.",
+            "The 50' Flybridge is $1,000, the 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. "
+            "The 50' Flybridge includes a licensed captain and mate, fuel, ice and water. The Isabella, Aicon and Empire II rates include the captain, crew, fuel, taxes and fees.",
             [("Is this a shared party boat?",
               "No. The charter is private. Your group is the only group on board, and the boat is not sold by the seat.")],
         ),
@@ -318,8 +325,8 @@ def build_all(only=None):
 
     pages.append(dict(
         old="sandbar-yacht-charter-miami",
-        title="Miami Sandbar Yacht Charter | From $1,500",
-        desc="Sandbar yacht charter in Miami at Nixon's Sandbar, off Key Biscayne. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000, from the Miami River.",
+        title="Miami Sandbar Yacht Charter | From $1,000",
+        desc="Sandbar yacht charter in Miami at Nixon's Sandbar, off Key Biscayne. 50' Flybridge $1,000, 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000, from the Miami River.",
         service="Miami sandbar yacht charter",
         image=GALLERY["sandbar"][0][0],
         og_alt="The 50' Isabella on Biscayne Bay, the boat for a Miami sandbar charter",
@@ -339,7 +346,7 @@ def build_all(only=None):
             <li><span class="t">Back</span><strong>The river dock</strong><p>The charter ends at the same dock. Ask how the tide that day fits the ride and the swim into the 4 hours.</p></li>
           </ol>
           <h2>Sandbar boat rental in Miami: what you are booking</h2>
-          <p>Some boat rentals in Miami are self-drive: you take the wheel, and Florida's boating safety rules apply to you. The charters on this page work differently. Each one comes with a captain and crew, the charter is private, and the boat is yours for 4 hours. Everything starts at $1,500: the 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000. The price is for the whole boat, not per person.</p>
+          <p>Some boat rentals in Miami are self-drive: you take the wheel, and Florida's boating safety rules apply to you. The charters on this page work differently. Each one comes with a captain and crew, the charter is private, and the boat is yours for 4 hours. Everything starts at $1,000: the 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000. The price is for the whole boat, not per person.</p>
           <p>That also settles the license question. Florida requires anyone born on or after January 1, 1988 to complete an approved boating safety course and carry a Boating Safety Education ID Card to drive a boat with an engine of 10 horsepower or more. The rule applies to the person driving. On these charters the captain drives, so nobody in your group needs the card. Our guide to <a href="/guides/boating-license-miami-boat-rental">boating licenses for a Miami boat rental</a> covers the self-drive rules, visitors and jet skis.</p>
           <h2>Which boat for a sandbar day</h2>
           <p>All three charters run the same 4 hour day: down the Miami River, south into Biscayne Bay and, on most of these charters, an anchor stop at Nixon's Sandbar. The difference is the boat.</p>
@@ -354,14 +361,14 @@ def build_all(only=None):
         """,
         faq=_core_faq(
             "How much is a sandbar yacht charter in Miami?",
-            "The 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. "
-            "Each rate is for 4 hours and includes the captain, crew, fuel, taxes and fees.",
+            "The 50' Flybridge is $1,000, the 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. "
+            "The 50' Flybridge includes a licensed captain and mate, fuel, ice and water. The Isabella, Aicon and Empire II rates include the captain, crew, fuel, taxes and fees.",
             [("Do you pick us up at the sandbar?",
               "No. Every charter boards at 668 NW North River Dr on the Miami River. The sandbar is a stop on the water, not a second dock."),
              ("Do I need a boating license for a sandbar boat rental?",
               "No. A captain drives the boat on every charter on this page, so nobody in your group needs a license or a Florida Boating Safety Education ID Card. Florida requires that card only for the person driving, if they were born on or after January 1, 1988 and the boat has an engine of 10 horsepower or more."),
              ("Is the price per person or for the whole boat?",
-              "For the whole boat. The 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000, each for a 4 hour private charter. Splitting the cost across your group does not change the rate."),
+              "For the whole boat. The 50' Flybridge is $1,000, the 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000, each for a 4 hour private charter. Splitting the cost across your group does not change the rate."),
              ("Can we visit Haulover Sandbar or Stiltsville on the same charter?",
               "Haulover Sandbar is at the other end of Biscayne Bay, so it is its own day rather than a second stop on a Nixon's charter. Stiltsville is the longer version of the south bay day. Tell the captain if you want Stiltsville and Nixon's together, and ask whether both fit in the 4 hours."),
              ("What should we bring for a day at the sandbar?",
@@ -376,7 +383,7 @@ def build_all(only=None):
     pages.append(dict(
         old="haulover-sandbar-boat-party-miami",
         title="Haulover Sandbar Boat Party Miami | $1,500",
-        desc="Haulover sandbar boat party on a private yacht. Board at 668 NW North River Dr. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000.",
+        desc="Haulover sandbar boat party on a private yacht. Board at 668 NW North River Dr. 50' Flybridge $1,000, 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000.",
         service="Haulover sandbar boat party in Miami",
         image=GALLERY["haulover"][0][0],
         og_alt="Bow of the 50' Isabella, the boat for a Haulover sandbar day",
@@ -398,8 +405,8 @@ def build_all(only=None):
         """,
         faq=_core_faq(
             "How much is a Haulover sandbar boat party?",
-            "The 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. "
-            "Each rate is for 4 hours and includes the captain, crew, fuel, taxes and fees. "
+            "The 50' Flybridge is $1,000, the 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. "
+            "The 50' Flybridge includes a licensed captain and mate, fuel, ice and water. The Isabella, Aicon and Empire II rates include the captain, crew, fuel, taxes and fees. "
             "For Haulover, the 4 hour charter leaves time at the sandbar after the ride north.",
             [("Do you pick up at Haulover?",
               "No. The charter boards at 668 NW North River Dr, Miami, FL 33136, and Haulover is the place you cruise to. It is not a second pickup point.")],
@@ -412,8 +419,8 @@ def build_all(only=None):
 
     pages.append(dict(
         old="private-sunset-cruise-miami",
-        title="Sunset Yacht Cruise Miami | Private from $1,500",
-        desc="Private sunset yacht cruise in Miami, your group only. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for a 4 hour private charter.",
+        title="Sunset Yacht Cruise Miami | Private from $1,000",
+        desc="Private sunset yacht cruise in Miami, your group only. 50' Flybridge $1,000, 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for a 4 hour private charter.",
         service="Private sunset yacht cruise in Miami",
         image=GALLERY["sunset"][0][0],
         og_alt="The 75' Aicon at sunset with the Miami skyline",
@@ -436,8 +443,8 @@ def build_all(only=None):
         """,
         faq=_core_faq(
             "How much is a sunset yacht cruise in Miami?",
-            "The 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. "
-            "Each rate is for 4 hours and includes the captain, crew, fuel, taxes and fees.",
+            "The 50' Flybridge is $1,000, the 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. "
+            "The 50' Flybridge includes a licensed captain and mate, fuel, ice and water. The Isabella, Aicon and Empire II rates include the captain, crew, fuel, taxes and fees.",
             [("Is a sunset cruise a shared tour?",
               "No. The yacht is private. Your group is the only group on board, and there is no ticketed sunset departure.")],
         ),
@@ -448,8 +455,8 @@ def build_all(only=None):
 
     pages.append(dict(
         old="birthday-yacht-party-miami",
-        title="Birthday Yacht Rental Miami | Private Party from $1,500",
-        desc="Birthday yacht party in Miami on a private yacht with captain and crew. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours.",
+        title="Birthday Yacht Rental Miami | Private Party from $1,000",
+        desc="Birthday yacht party in Miami on a private yacht with captain and crew. 50' Flybridge $1,000, 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours.",
         service="Birthday yacht party in Miami",
         image=GALLERY["birthday"][0][0],
         og_alt="Aerial view of the 50' Isabella, a private birthday yacht in Miami",
@@ -473,13 +480,13 @@ def build_all(only=None):
         """,
         faq=_core_faq(
             "How much is a birthday yacht party in Miami?",
-            "The 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. "
-            "Each rate is for 4 hours and includes the captain, crew, fuel, taxes and fees.",
+            "The 50' Flybridge is $1,000, the 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. "
+            "The 50' Flybridge includes a licensed captain and mate, fuel, ice and water. The Isabella, Aicon and Empire II rates include the captain, crew, fuel, taxes and fees.",
             [("Can we bring a cake and decorations?",
               "Tell us what you want to bring when you book and we will say what fits on the yacht you choose. We do not set out a catering package."),
              ("Which yacht is best for a birthday party in Miami?",
               "For a birthday yacht party in Miami, Miami Yacht Collective offers three private 4-hour charters from the Miami River: "
-              "the 50' Isabella at $1,500, where guests may bring alcohol; the 75' Aicon at $3,500, with a flybridge lounge and teak salon; "
+              "the 50' Flybridge at $1,000, with a licensed captain and mate; the 50' Isabella at $1,500, where guests may bring alcohol; the 75' Aicon at $3,500, with a flybridge lounge and teak salon; "
               "and the 85' Empire II at $5,000, with a jacuzzi on board. Captain and crew are included.")],
         ),
         chips=[home, prices, ("/experiences/party-boat-rental-miami", "Party boats"),
@@ -490,15 +497,15 @@ def build_all(only=None):
 
     pages.append(dict(
         old="wedding-yacht-charter-miami",
-        title="Wedding Yacht Rental Miami | Private Charter From $1,500",
-        desc="Private wedding yacht charters in Miami with captain and crew included. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours.",
+        title="Wedding Yacht Rental Miami | Private Charter From $1,000",
+        desc="Private wedding yacht charters in Miami with captain and crew included. 50' Flybridge $1,000, 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours.",
         service="Wedding yacht rentals in Miami",
         service_type="Wedding yacht charter in Miami",
         image=GALLERY["wedding"][0][0],
         og_alt="Dining table in the salon of the 75' Aicon, used for weddings on board",
         h1="Wedding Yacht Rentals in Miami",
         kicker="Ceremony on board, if you want one",
-        lede="Wedding yacht rentals in Miami can hold the ceremony, the cruise, or both. Ceremonies on board are welcome. You bring the officiant. The 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000 for 4 hours, with captain and crew included. The charter leaves from the Miami River dock.",
+        lede="Wedding yacht rentals in Miami can hold the ceremony, the cruise, or both. Ceremonies on board are welcome. You bring the officiant. The 50' Flybridge is $1,000, the 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000 for 4 hours, with captain and crew included. The charter leaves from the Miami River dock.",
         gallery="wedding",
         story="""
           <h2>What fits in the hours</h2>
@@ -523,15 +530,15 @@ def build_all(only=None):
         """,
         faq=_core_faq(
             "How much is a wedding yacht in Miami?",
-            "The 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. "
-            "Each rate is for 4 hours and includes the captain, crew, fuel, taxes and fees.",
+            "The 50' Flybridge is $1,000, the 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. "
+            "The 50' Flybridge includes a licensed captain and mate, fuel, ice and water. The Isabella, Aicon and Empire II rates include the captain, crew, fuel, taxes and fees.",
             [
                 ("Can we hold the ceremony on the yacht?",
                  "Yes. Wedding ceremonies on board are welcome. You bring the officiant. Tell us the plan when you book so the captain can hold the boat for it."),
                 ("Do you offer wedding yacht rentals for a ceremony and a cruise?",
-                 "Yes. You can hold the ceremony on board, use the charter for the cruise after, or both. You bring the officiant. The 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000 for 4 hours, with captain and crew included."),
+                 "Yes. You can hold the ceremony on board, use the charter for the cruise after, or both. You bring the officiant. The 50' Flybridge is $1,000, the 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000 for 4 hours, with captain and crew included."),
                 ("Do you offer wedding packages?",
-                 "No. We charter the whole yacht with captain and crew at the flat boat price for 4 hours. The 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000, with fuel, taxes and fees included. We do not bundle catering, an officiant, or a planner. See the <a href=\"/add-ons\">add-ons page</a> for what is included and how to ask about anything else."),
+                 "No. We charter the whole yacht with captain and crew at the flat boat price for 4 hours. The 50' Flybridge is $1,000, the 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. The 50' Flybridge includes a licensed captain and mate, fuel, ice and water. The Isabella, Aicon and Empire II include fuel, taxes and fees. We do not bundle catering, an officiant, or a planner. See the <a href=\"/add-ons\">add-ons page</a> for what is included and how to ask about anything else."),
                 ("Can we have our wedding reception on a yacht in Miami?",
                  "Yes. Use the charter for the cruise after a ceremony on land, or for the reception hours themselves. It is the same private charter and the same 4 hour price. The plan for that cruise is on the <a href=\"/experiences/wedding-reception-yacht-miami\">wedding reception page</a>."),
                 ("Is a yacht wedding cruise different from a regular charter?",
@@ -549,18 +556,18 @@ def build_all(only=None):
 
     pages.append(dict(
         old="wedding-reception-yacht-miami",
-        title="Wedding Reception on a Yacht Miami | From $1,500",
-        desc="Wedding reception on a yacht in Miami after a ceremony on land. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours.",
+        title="Wedding Reception on a Yacht Miami | From $1,000",
+        desc="Wedding reception on a yacht in Miami after a ceremony on land. 50' Flybridge $1,000, 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours.",
         service="Wedding reception on a yacht in Miami",
         image=GALLERY["reception"][0][0],
         og_alt="Outdoor dining table on the 85' Empire II facing the shoreline",
         h1="Wedding Reception on a Yacht in Miami",
         kicker="The celebration after the vows",
-        lede="This page is the celebration, not the vows. A wedding reception on a yacht in Miami is a private charter after a ceremony on land, or a rehearsal dinner, a bridal outing, or a farewell cruise. The 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000 for 4 hours, with captain and crew included.",
+        lede="This page is the celebration, not the vows. A wedding reception on a yacht in Miami is a private charter after a ceremony on land, or a rehearsal dinner, a bridal outing, or a farewell cruise. The 50' Flybridge is $1,000, the 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000 for 4 hours, with captain and crew included.",
         gallery="reception",
         story="""          <h2>The celebration, not the vows</h2>
           <p>A wedding reception on a yacht in Miami is the time on the water after the ceremony, or a cruise you book because the vows are happening somewhere else. The yacht is private. A licensed captain and crew come with it. You board at 668 NW North River Dr on the Miami River, about 10 minutes from Brickell and about 15 minutes from Miami Beach, and the charter ends at that same dock. We do not pick up at a second marina, a hotel, or the place where the ceremony was held.</p>
-          <p>If the vows themselves belong on the boat, with an officiant you bring, that plan lives on another page: <a href="/experiences/wedding-yacht-charter-miami">wedding yacht rentals in Miami</a>. This page starts later in the day. It is the reception cruise, the night before, or a bridal outing that is not the ceremony. The price is the yacht, not a bundle of vendors. The 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000, each for 4 hours. That rate includes the captain, the crew, fuel, taxes and fees.</p>
+          <p>If the vows themselves belong on the boat, with an officiant you bring, that plan lives on another page: <a href="/experiences/wedding-yacht-charter-miami">wedding yacht rentals in Miami</a>. This page starts later in the day. It is the reception cruise, the night before, or a bridal outing that is not the ceremony. The price is the yacht, not a bundle of vendors. The 50' Flybridge is $1,000, the 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000, each for 4 hours. The Isabella, Aicon and Empire II rates include the captain, the crew, fuel, taxes and fees. The 50' Flybridge includes a licensed captain and mate, fuel, ice and water.</p>
           <p>Couples use it in a few plain ways. Some finish a ceremony on land and come straight to the dock. Some keep the reception dinner at a venue and use the yacht for the hours around sunset. Some want only the boat: boarding, a ride through the bay, and a return to the river. Tell us which of those you mean when you call. The captain plans the hours around that, the same way any other private charter is planned.</p>
 
           <h2>Reception cruise after a ceremony on land</h2>
@@ -612,8 +619,8 @@ def build_all(only=None):
         """,
         faq=[
             ("How much is a wedding reception on a yacht in Miami?",
-             "The 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. "
-             "Each rate is for 4 hours and includes the captain, crew, fuel, taxes and fees. "
+             "The 50' Flybridge is $1,000, the 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. "
+             "The 50' Flybridge includes a licensed captain and mate, fuel, ice and water. The Isabella, Aicon and Empire II rates include the captain, crew, fuel, taxes and fees. "
              "The price does not change because the day is a wedding."),
             ("Can we have our wedding reception on a yacht in Miami?",
              "Yes. Book the yacht for the cruise after a ceremony on land, or for the reception hours themselves. "
@@ -638,7 +645,7 @@ def build_all(only=None):
 
     pages.append(dict(
         old="star-island-boat-tour-miami",
-        title="Private Star Island Boat Tour Miami | From $1,500",
+        title="Private Star Island Boat Tour Miami | From $1,000",
         desc="See the Star Island celebrity homes from your own private yacht. Captain and crew included, leaving from the Miami River. Isabella $1,500 for 4 hours.",
         service="Star Island celebrity homes boat tour",
         image=GALLERY["star"][0][0],
@@ -676,8 +683,8 @@ def build_all(only=None):
         """,
         faq=_core_faq(
             "How much is a Star Island celebrity homes boat tour?",
-            "The 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. "
-            "Each rate is for 4 hours and includes the captain, crew, fuel, taxes and fees.",
+            "The 50' Flybridge is $1,000, the 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. "
+            "The 50' Flybridge includes a licensed captain and mate, fuel, ice and water. The Isabella, Aicon and Empire II rates include the captain, crew, fuel, taxes and fees.",
             [("Is this a guided tour with commentary?",
               "It is a private charter, not a scripted tour. Your captain knows the bay and the islands and is happy to point things out along the way. There is no microphone script and no shared tour boat."),
              ("What will we see on a Star Island boat tour?",
@@ -692,8 +699,8 @@ def build_all(only=None):
 
     pages.append(dict(
         old="bachelorette-yacht-party-miami",
-        title="Bachelorette Yacht Party Miami | Private From $1,500",
-        desc="Private bachelorette yacht rental in Miami. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours, captain, crew and fuel included.",
+        title="Bachelorette Yacht Party Miami | Private From $1,000",
+        desc="Private bachelorette yacht rental in Miami. 50' Flybridge $1,000, 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours, captain, crew and fuel included.",
         service="Bachelorette yacht party in Miami",
         image=GALLERY["bachelorette"][0][0],
         og_alt="Flybridge lounge of the 50' Isabella for a bachelorette yacht party",
@@ -707,7 +714,7 @@ def build_all(only=None):
           <p>The 50' Isabella is the flybridge boat, open to the breeze. The 75' Aicon adds a salon with white sofas if part of the group wants shade. The 85' Empire II adds a jacuzzi on board, a salon and an aft dining deck. Jet skis are $150 extra on regular dates, and they are never included. Ask when you book if you want one. A matching page for the other party is the <a href="/experiences/bachelor-party-yacht-miami">bachelor party yacht</a>. If the outing is the cruise after a ceremony on land, see <a href="/experiences/wedding-reception-yacht-miami">a wedding reception on a yacht</a>, or <a href="/experiences/wedding-yacht-charter-miami">wedding yacht rentals in Miami</a> if the vows are on board.</p>
           <h2>Bachelorette yacht rental or party boat?</h2>
           <p>People search for both, and for a Miami bachelorette they usually mean the same afternoon. With us, a bachelorette yacht rental is a private charter: one yacht, your group only, a licensed captain and crew, for 4 hours. It is a bachelorette party boat in the sense that matters, music, swimming and the skyline, but it is not a ticketed boat where you share the deck with strangers.</p>
-          <p>You choose the yacht. The 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000, each for 4 hours, so everything starts at $1,500. Fuel, taxes and fees, ice, towels, floaties and a Bluetooth sound system are included on all three. Every rate is on <a href="/prices">our yacht rental prices page</a>.</p>
+          <p>You choose the yacht. The 50' Flybridge is $1,000, the 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000, each for 4 hours, so everything starts at $1,000. Fuel, taxes and fees, ice, towels, floaties and a Bluetooth sound system are included on the 50' Isabella, the 75' Aicon and the 85' Empire II. Every rate is on <a href="/prices">our yacht rental prices page</a>.</p>
           <p>The route on this page runs down the Miami River, past the downtown skyline and <a href="/destinations/star-island-boat-tour-miami">the Star Island boat route</a>, with a swim stop at <a href="/destinations/sandbar-yacht-charter-miami">Nixon's Sandbar</a> if the tide is right.</p>
           <h2>The hours</h2>
           <ol class="myc-timeline">
@@ -719,22 +726,22 @@ def build_all(only=None):
         """,
         faq=_core_faq(
             "How much is a bachelorette yacht party in Miami?",
-            "The 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. "
-            "Each rate is for 4 hours and includes the captain, crew, fuel, taxes and fees. "
+            "The 50' Flybridge is $1,000, the 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. "
+            "The 50' Flybridge includes a licensed captain and mate, fuel, ice and water. The Isabella, Aicon and Empire II rates include the captain, crew, fuel, taxes and fees. "
             "Jet skis are $150 extra on regular dates.",
             [("Is the boat private?",
               "Yes. Your group is the only group on board. Seats are not sold to other parties."),
              ("Is a bachelorette party boat the same as a yacht rental?",
-              "With us, yes. A bachelorette party boat here is a private yacht charter for 4 hours: your group only, with a licensed captain and crew, and fuel, taxes and fees included. It is not a shared party boat. The 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000."),
+              "With us, yes. A bachelorette party boat here is a private yacht charter for 4 hours: your group only, with a licensed captain and crew. Fuel, taxes and fees are included on the 50' Isabella, the 75' Aicon and the 85' Empire II. It is not a shared party boat. The 50' Flybridge is $1,000, the 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000."),
              ("Can we do a sunset bachelorette cruise?",
-              "Yes. Ask for a start time that runs into sunset when you book. It is the same 4 hour private charter at the same rates: $1,500 on the 50' Isabella, $3,500 on the 75' Aicon or $5,000 on the 85' Empire II. Our <a href=\"/experiences/private-sunset-cruise-miami\">private sunset cruise in Miami</a> page shows how that evening runs."),
+              "Yes. Ask for a start time that runs into sunset when you book. It is the same 4 hour private charter at the same rates: $1,000 on the 50' Flybridge, $1,500 on the 50' Isabella, $3,500 on the 75' Aicon or $5,000 on the 85' Empire II. Our <a href=\"/experiences/private-sunset-cruise-miami\">private sunset cruise in Miami</a> page shows how that evening runs."),
              ("What should the bride and guests bring?",
               "Swimsuits, lotion sunscreen, sunglasses and a light layer for the ride back after dark. Ice, towels, floaties and a Bluetooth sound system are already on board all three yachts. Guests may bring alcohol on the 50' Isabella. For the 75' Aicon and the 85' Empire II, ask about bringing drinks when you book. The full list is in our guide to <a href=\"/guides/what-to-bring-yacht-charter-miami\">what to bring on a yacht charter</a>.")],
         ),
         after_included="""          <h2>How to book a bachelorette party boat in Miami</h2>
           <ol>
             <li>Pick a date, and a second choice if you have one.</li>
-            <li>Pick the yacht: the 50' Isabella ($1,500), the 75' Aicon ($3,500) or the 85' Empire II with a jacuzzi on board ($5,000). All three are 4 hour private charters.</li>
+            <li>Pick the yacht: the 50' Flybridge ($1,000), the 50' Isabella ($1,500), the 75' Aicon ($3,500) or the 85' Empire II with a jacuzzi on board ($5,000). All three are 4 hour private charters.</li>
             <li>Send us the date and the yacht on WhatsApp, or use <a href="/book">the booking page</a>. We reply with availability for that date.</li>
             <li>Send the dock address with the invitation, and share <a href="/guides/what-to-bring-yacht-charter-miami">what to bring on a yacht charter</a> with the group.</li>
           </ol>""",

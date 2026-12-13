@@ -40,8 +40,19 @@ def wa_url(msg):
     return f"https://wa.me/{WA_NUMBER}?text={quote(msg, safe='')}"
 
 # ---------------------------------------------------------------- fleet
-# Order: longest first (the order the fleet is listed everywhere on the site).
+# The $1,000 50' Flybridge is the entry boat and is listed first.
+# The rest stay longest first.
 FLEET = [
+    dict(old="flybridge", slug="50-flybridge", name="50' Flybridge", short="Flybridge", length=50, price=1000,
+         type="Flybridge yacht", crew=None, card=("photos/50-flybridge/flybridge50-01-800.webp", 800, 600), feature=None,
+         blurb="A 50 foot flybridge yacht with a bedroom, a bathroom with a shower, and a licensed captain and mate.",
+         occasions=["birthday-yacht-party-miami", "yacht-party-miami", "bachelorette-yacht-party-miami", "bachelor-party-yacht-miami", "private-sunset-cruise-miami", "sandbar-yacht-charter-miami"],
+         similar=["isabella", "azimut", "anvera"],
+         cabins="1 bedroom and 1 bathroom with a shower",
+         amenities=["Flybridge under a hardtop", "Floating pool mat", "Bluetooth speakers", "75 inch TV",
+                    "Decorations", "Salon with white leather seating", "Galley with a sink",
+                    "1 bedroom", "1 bathroom with a shower", "Ice and water"],
+         stop="Anchor in the bay and use the floating pool mat."),
     dict(old="empire", slug="85-empire", name="85' Empire II with Jacuzzi", short="Empire II", length=85, price=5000,
          type="Motor yacht", crew=None, card=("photos/empire-85/empire85-01-800.webp", 800, 450), feature="Jacuzzi on board",
          blurb="The headline yacht: 85 feet, a flybridge and a jacuzzi on board, captain and crew.",
@@ -128,9 +139,15 @@ PUBLISHED_OFFERS = ("isabella", "aicon", "empire")
 
 
 def published_offer_itemlist():
-    """ItemList of the three offers only. Order matches the prices page table."""
+    """ItemList for the prices page. Flybridge is the entry offer, then the three all-in yachts."""
+    offer_desc = {
+        "flybridge": "4 hour private charter. Licensed captain and mate, fuel, ice and water included.",
+        "isabella": "4 hour private charter. Captain, crew, fuel, taxes and fees, ice, towels, floaties and a Bluetooth sound system included.",
+        "aicon": "4 hour private charter. Captain, crew, fuel, taxes and fees, ice, towels, floaties and a Bluetooth sound system included.",
+        "empire": "4 hour private charter. Captain, crew, fuel, taxes and fees, ice, towels, floaties and a Bluetooth sound system included.",
+    }
     items = []
-    for i, old in enumerate(PUBLISHED_OFFERS, start=1):
+    for i, old in enumerate(("flybridge",) + PUBLISHED_OFFERS, start=1):
         b = FLEET_BY_OLD[old]
         src = b["card"][0]
         url = SITE + "/yachts/" + b["slug"]
@@ -148,16 +165,16 @@ def published_offer_itemlist():
                     "price": str(b["price"]),
                     "priceCurrency": "USD",
                     "url": url,
-                    "description": "4 hour private charter. Captain, crew, fuel, taxes and fees included.",
+                    "description": offer_desc[old],
                 },
             },
         })
     return {
         "@context": "https://schema.org",
         "@type": "ItemList",
-        "name": "Miami yacht rental prices, three private charters",
+        "name": "Miami yacht rental prices, four private charters",
         "itemListOrder": "https://schema.org/ItemListOrderAscending",
-        "numberOfItems": 3,
+        "numberOfItems": 4,
         "itemListElement": items,
     }
 FLEET_BY_SLUG = {b["slug"]: b for b in FLEET}
@@ -313,6 +330,8 @@ WA = {
 for b in FLEET:
     WA[b["old"]] = f"Hi! I'm interested in the {b['name']}. My date:"
 WA.update(json.loads((HERE / "wa_new_pages.json").read_text(encoding="utf-8")))
+# Lead bot matches this sentence only on the 50' Flybridge page. Do not reuse it elsewhere.
+WA["flybridge"] = "Hi! I'm interested in the 50' Flybridge for $1,000 (4 hours)."
 
 def wa_for(old):
     return wa_url(WA.get(old, DEFAULT_WA))
@@ -320,9 +339,9 @@ def wa_for(old):
 
 # ---------------------------------------------------------------- meta descriptions (<=155 chars, applied sitewide 2026-10-28)
 DESCRIPTIONS = {
-    "index": "Private yacht charters from the Miami River, captain and crew included. Best yacht deals in Miami: 50' Isabella $1,500 for 4 hours. Book by call or text.",
-    "yacht": 'The full Miami Yacht Collective fleet: 8 private yachts and boats, 25 to 85 ft, from $1,500 for 4 hours with captain and crew. Compare and book direct.',
-    "services": 'Private yacht experiences in Miami: parties, birthdays, bachelorettes, sunset cruises, sandbar days and corporate events. Crew included, from $1,500.',
+    "index": "Private yacht charters from the Miami River, captain and crew included. Best yacht deals in Miami from $1,000 for 4 hours. Book by call or text.",
+    "yacht": 'The full Miami Yacht Collective fleet: 9 private yachts and boats, 25 to 85 ft, from $1,000 for 4 hours with captain and crew. Compare and book direct.',
+    "services": 'Private yacht experiences in Miami: parties, birthdays, bachelorettes, sunset cruises, sandbar days and corporate events. Crew included, from $1,000.',
     "about": 'A small, hand-picked yacht charter fleet departing the Miami River. Direct to the captain, no platforms, no booking fees. Call or WhatsApp to book.',
     "contact": 'Call or WhatsApp (787) 664-5040, open 24/7. Private yacht charters departing the Miami River, 10 minutes from Brickell. Most bookings confirmed in minutes.',
     "booking": 'Book a private yacht in Miami direct: pick the yacht, date and group size and we confirm by WhatsApp or phone, usually in under 10 minutes. Crew included.',
@@ -331,42 +350,43 @@ DESCRIPTIONS = {
     "azimut-lchaim": "Charter the 65-foot Azimut L'chaim in Miami for yacht parties, sunset cruises and private celebrations on Biscayne Bay. From $3,000 for 4 hours with crew.",
     "anvera": 'Charter the 62-foot Anvera in Miami: a sleek, high-performance Italian yacht for day charters, sunset cruises and private events. From $1,700 for 4 hours.',
     "azimut": 'Rent the 55-foot Azimut yacht in Miami. Sleek Italian design and powerful performance, captain and crew included. From $1,600 for 4 hours. Book today.',
+    "flybridge": "Private 50' flybridge yacht in Miami for $1,000 for 4 hours, with captain, mate, fuel, ice and water included. Leaves from the Miami River. Text to book.",
     "isabella": 'Charter the 50 foot Isabella in Miami: a flybridge lounge, a bow sunpad, a salon and a cabin, captain and crew included. From $1,500 for 4 hours.',
     "axopar-brabus": "Charter the 28' Axopar Brabus Edition in Miami. Premium sport boat, captain and crew included, $1,500 for 4 hours. Book with Miami Yacht Collective.",
     "yamaha-255xd": 'Rent the 25-foot Yamaha 255XD jet boat in Miami: fast, agile, captain included, from $1,500 for 4 hours. Skyline runs, sandbar days and watersports.',
-    "yacht-party-miami": "Rent the whole yacht for your Miami party, no ticketed crowds. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours, captain included.",
-    "party-boat-rental-miami": "Private party boat rental in Miami for your group only. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000. Captain, crew and fuel included.",
-    "birthday-yacht-party-miami": "Birthday yacht party in Miami on a private yacht with captain and crew. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours.",
-    "bachelorette-yacht-party-miami": "Private bachelorette yacht rental in Miami. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours, captain, crew and fuel included.",
-    "bachelor-party-yacht-miami": 'Private bachelor party yacht charters in Miami, captain and crew included: a flybridge yacht, fast sport boats and an 85-foot yacht. From $1,500.',
-    "quinceanera-yacht-party-miami": "Celebrate a quinceañera on a private yacht in Miami. The whole boat is yours, captain and crew included. From $1,500 for 4 hours. Call or WhatsApp.",
-    "proposal-yacht-charter-miami": "Propose or celebrate an anniversary on a private yacht in Miami at sunset. Captain and crew included, from $1,500 for 4 hours. Call, WhatsApp or text.",
-    "wedding-yacht-charter-miami": "Private wedding yacht charters in Miami with captain and crew included. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours.",
-    "wedding-reception-yacht-miami": "Wedding reception on a yacht in Miami after a ceremony on land. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours.",
-    "private-sunset-cruise-miami": "Private sunset yacht cruise in Miami, your group only. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for a 4 hour private charter.",
-    "corporate-yacht-charter-miami": "Host clients or your team on a private yacht in Miami. Captain and crew included, from $1,500 for 4 hours, departing from the Miami River. Call or text.",
-    "family-yacht-charter-miami": "Private family yacht charters in Miami: children welcome, children's life jackets on board, calm Biscayne Bay routes and a sandbar swim. From $1,500.",
+    "yacht-party-miami": "Private Miami yacht party. 50' Flybridge $1,000, Isabella $1,500, Aicon $3,500, Empire II $5,000 for 4 hours. Captain included.",
+    "party-boat-rental-miami": "Private party boat in Miami. 50' Flybridge $1,000, Isabella $1,500, Aicon $3,500, Empire II $5,000. Captain and crew included.",
+    "birthday-yacht-party-miami": "Birthday yacht party in Miami. 50' Flybridge $1,000, Isabella $1,500, Aicon $3,500, Empire II $5,000 for 4 hours. Captain included.",
+    "bachelorette-yacht-party-miami": "Private bachelorette yacht in Miami. 50' Flybridge $1,000, Isabella $1,500, Aicon $3,500, Empire II $5,000 for 4 hours.",
+    "bachelor-party-yacht-miami": 'Private bachelor party yacht charters in Miami, captain and crew included: a flybridge yacht, fast sport boats and an 85-foot yacht. From $1,000.',
+    "quinceanera-yacht-party-miami": "Celebrate a quinceañera on a private yacht in Miami. The whole boat is yours, captain and crew included. From $1,000 for 4 hours. Call or WhatsApp.",
+    "proposal-yacht-charter-miami": "Propose or celebrate an anniversary on a private yacht in Miami at sunset. Captain and crew included, from $1,000 for 4 hours. Call, WhatsApp or text.",
+    "wedding-yacht-charter-miami": "Private wedding yacht charters in Miami. 50' Flybridge $1,000, Isabella $1,500, Aicon $3,500, Empire II $5,000 for 4 hours.",
+    "wedding-reception-yacht-miami": "Wedding reception on a yacht in Miami. 50' Flybridge $1,000, Isabella $1,500, Aicon $3,500, Empire II $5,000 for 4 hours.",
+    "private-sunset-cruise-miami": "Private sunset yacht cruise in Miami. 50' Flybridge $1,000, Isabella $1,500, Aicon $3,500, Empire II $5,000 for 4 hours.",
+    "corporate-yacht-charter-miami": "Host clients or your team on a private yacht in Miami. Captain and crew included, from $1,000 for 4 hours, departing from the Miami River. Call or text.",
+    "family-yacht-charter-miami": "Private family yacht charters in Miami: children welcome, children's life jackets on board, calm Biscayne Bay routes and a sandbar swim. From $1,000.",
     "yacht-photoshoot-miami": 'Rent a private yacht in Miami for a photo shoot, video shoot or content day. Commercial shoots welcome; skyline and open-water backdrops. From $1,500.',
-    "yacht-charter-before-cruise-miami": 'Sailing from PortMiami? Spend the day before or after your cruise on a private yacht: board near downtown, cruise Star Island and the skyline, from $1,500.',
-    "sandbar-yacht-charter-miami": "Private yacht charter to Nixon's Sandbar, off Key Biscayne. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000, captain and crew included.",
-    "haulover-sandbar-boat-party-miami": "Haulover sandbar boat party on a private yacht. Board at 668 NW North River Dr. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000.",
-    "star-island-boat-tour-miami": "See the Star Island celebrity homes from your own private yacht. Captain and crew included, leaving from the Miami River. Isabella $1,500 for 4 hours.",
-    "yacht-rental-miami-beach": "Yacht rental for Miami Beach stays, Mid-Beach to North Beach. Private 4 hour charters with captain: 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000.",
-    "south-beach-yacht-rental": "South Beach yacht rental on Biscayne Bay, past Star Island and Fisher Island. 4 hours with captain: 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000.",
-    "yacht-rental-brickell": 'Private yacht charters 10 minutes from Brickell: board on the Miami River and cruise past the skyline into Biscayne Bay, crew included. From $1,500.',
-    "art-basel-yacht-charter-miami": "Private yacht charters for Art Basel Miami Beach week, captain and crew included. From $1,500 for 4 hours. Book by call, WhatsApp or text.",
+    "yacht-charter-before-cruise-miami": 'Sailing from PortMiami? Spend the day before or after your cruise on a private yacht: board near downtown, cruise Star Island and the skyline, from $1,000.',
+    "sandbar-yacht-charter-miami": "Private yacht to Nixon's Sandbar. 50' Flybridge $1,000, Isabella $1,500, Aicon $3,500, Empire II $5,000. Captain and crew included.",
+    "haulover-sandbar-boat-party-miami": "Haulover sandbar boat party on a private yacht. 50' Flybridge $1,000, Isabella $1,500, Aicon $3,500, Empire II $5,000.",
+    "star-island-boat-tour-miami": "See the Star Island celebrity homes from your own private yacht. Captain and crew included, from the Miami River. Flybridge $1,000 for 4 hours.",
+    "yacht-rental-miami-beach": "Yacht rental for Miami Beach stays. 4 hours with captain: Flybridge $1,000, Isabella $1,500, Aicon $3,500, Empire II $5,000.",
+    "south-beach-yacht-rental": "South Beach yacht rental on Biscayne Bay. 4 hours with captain: Flybridge $1,000, Isabella $1,500, Aicon $3,500, Empire II $5,000.",
+    "yacht-rental-brickell": 'Private yacht charters 10 minutes from Brickell: board on the Miami River and cruise past the skyline into Biscayne Bay, crew included. From $1,000.',
+    "art-basel-yacht-charter-miami": "Private yacht charters for Art Basel Miami Beach week, captain and crew included. From $1,000 for 4 hours. Book by call, WhatsApp or text.",
     "new-years-eve-yacht-miami": "Ring in 2027 on your own private yacht in Miami. Fireworks views on Dec 31, captain and crew included. 75' Aicon $8,000, 85' Empire II $12,000.",
-    "spring-break-yacht-miami": "Your own private yacht for Miami Music Week and Ultra weekend, March 22 to 28, 2027. Captain and crew included. From $1,500 for 4 hours. Call or text.",
-    "miami-grand-prix-yacht-charter": 'Private yacht charters for Miami Grand Prix weekend in early May: your own yacht with captain and crew on Biscayne Bay, at regular prices from $1,500.',
-    "miami-yacht-rental-prices": "Real prices: 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours. Captain and crew included. Call, WhatsApp or text to book.",
-    "boat-rental-miami": "Rent a boat in Miami with captain and crew included. No boating license needed. Private charters from $1,500 for 4 hours. Book by call or text.",
+    "spring-break-yacht-miami": "Your own private yacht for Miami Music Week and Ultra weekend, March 22 to 28, 2027. Captain and crew included. From $1,000 for 4 hours. Call or text.",
+    "miami-grand-prix-yacht-charter": 'Private yacht charters for Miami Grand Prix weekend in early May: your own yacht with captain and crew on Biscayne Bay, at regular prices from $1,000.',
+    "miami-yacht-rental-prices": "Real prices: 50' Flybridge $1,000, Isabella $1,500, Aicon $3,500, Empire II $5,000 for 4 hours. Captain included. Text to book.",
+    "boat-rental-miami": "Rent a boat in Miami with captain and crew included. No boating license needed. Private charters from $1,000 for 4 hours. Book by call or text.",
     "boating-license-miami-boat-rental": 'Florida has no boating license, but anyone born in 1988 or later needs a Boating Safety Education ID Card to drive. With a captain, guests need nothing.',
     "what-to-bring-yacht-charter-miami": 'The packing list for a Miami yacht charter: what to wear, which sunscreen to use, what shoes work on deck and what to leave at the dock.',
-    "miami-sandbar-guide": "Where to find Nixon's Sandbar (Nixon Beach), Haulover and Stiltsville by private yacht. Sandbar charters in Miami from $1,500, captain included.",
+    "miami-sandbar-guide": "Where to find Nixon's Sandbar (Nixon Beach), Haulover and Stiltsville by private yacht. Sandbar charters in Miami from $1,000, captain included.",
     "best-time-yacht-charter-miami": 'When to book a yacht in Miami: dry season versus summer, weekdays versus weekends, how to time a sunset cruise. Month-by-month weather and sell-out dates.',
-    "alquiler-de-yates-miami": "Renta y alquiler de yates en Miami con capitán y tripulación incluidos. Isabella $1,500, Aicon $3,500, Empire II $5,000 por 4 horas. Llama o escribe por WhatsApp.",
-    "fiesta-en-yate-miami": 'Fiesta en yate privado en Miami: cumpleaños, despedidas, quinceañeras y celebraciones. El yate completo para su grupo, capitán incluido, desde $1,500.',
-    "aluguel-de-iate-em-miami": 'Aluguel de iate e lancha em Miami com capitão e tripulação inclusos. 8 embarcações de 25 a 85 pés, passeios privativos de 4 horas, a partir de $1,500.',
+    "alquiler-de-yates-miami": "Renta de yates en Miami con capitán. Flybridge $1,000, Isabella $1,500, Aicon $3,500, Empire II $5,000 por 4 horas. Llama o escribe.",
+    "fiesta-en-yate-miami": 'Fiesta en yate privado en Miami: cumpleaños, despedidas, quinceañeras y celebraciones. El yate completo para su grupo, capitán incluido, desde $1,000.',
+    "aluguel-de-iate-em-miami": 'Aluguel de iate e lancha em Miami com capitão e tripulação inclusos. 9 embarcações de 25 a 85 pés, passeios privativos de 4 horas, a partir de $1,000.',
 }
 OWNER_LENGTH = {
     # B-07 (2026-12-10): these two destination metas are the 160-character brief text.

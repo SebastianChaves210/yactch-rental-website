@@ -18,8 +18,8 @@ T = {
                all_fleet="View the full fleet", all_exp="All experiences", all_dest="All destinations", from_="from",
                per="/ 4 hours", main_nav="Main", lang_nav="Language", mobile_nav="Mobile",
                footer_h="Let’s plan your private voyage now",
-               footer_p="Call or WhatsApp with your date and group size. Captain and crew included, from $1,500 for 4 hours.",
-               tagline="Private yacht charters in Miami with captain and crew included. One dock on the Miami River, eight yachts from 25 to 85 feet, booked direct.",
+               footer_p="Call or WhatsApp with your date and group size. Captain and crew included, from $1,000 for 4 hours.",
+               tagline="Private yacht charters in Miami with captain and crew included. One dock on the Miami River, nine yachts from 25 to 85 feet, booked direct.",
                fleet="Fleet", exp_dest="Experiences &amp; Destinations", company="Company", all_yachts="All yachts &amp; prices",
                events="Miami events", gallery="Gallery", faq="FAQ", addons="Add-ons", book_short="Book a yacht",
                book_now="Check availability", view="View yacht", reviews="Read our Google reviews",
@@ -30,8 +30,8 @@ T = {
                all_fleet="Ver toda la flota", all_exp="Todas las experiencias", all_dest="Todos los destinos", from_="desde",
                per="/ 4 horas", main_nav="Principal", lang_nav="Idioma", mobile_nav="Menú",
                footer_h="Planifiquemos su paseo privado",
-               footer_p="Llame o escriba por WhatsApp con su fecha y cuántos son. Capitán y tripulación incluidos, desde $1,500 por 4 horas.",
-               tagline="Alquiler de yates privados en Miami con capitán y tripulación incluidos. Un muelle en el río Miami, ocho yates de 25 a 85 pies, reserva directa.",
+               footer_p="Llame o escriba por WhatsApp con su fecha y cuántos son. Capitán y tripulación incluidos, desde $1,000 por 4 horas.",
+               tagline="Alquiler de yates privados en Miami con capitán y tripulación incluidos. Un muelle en el río Miami, nueve yates de 25 a 85 pies, reserva directa.",
                fleet="Flota", exp_dest="Experiencias y destinos", company="Empresa", all_yachts="Todos los yates y precios",
                events="Eventos en Miami", gallery="Galería", faq="Preguntas frecuentes", addons="Extras", book_short="Reservar",
                book_now="Ver disponibilidad", view="Ver yate", reviews="Lee nuestras reseñas en Google",
@@ -42,8 +42,8 @@ T = {
                all_fleet="Ver toda a frota", all_exp="Todas as experiências", all_dest="Todos os destinos", from_="a partir de",
                per="/ 4 horas", main_nav="Principal", lang_nav="Idioma", mobile_nav="Menu",
                footer_h="Vamos planejar o seu passeio privativo",
-               footer_p="Ligue ou mande WhatsApp com a data e o número de pessoas. Capitão e tripulação inclusos, a partir de $1,500 por 4 horas.",
-               tagline="Aluguel de iates privativos em Miami com capitão e tripulação inclusos. Um píer no Miami River, oito iates de 25 a 85 pés, reserva direta.",
+               footer_p="Ligue ou mande WhatsApp com a data e o número de pessoas. Capitão e tripulação inclusos, a partir de $1,000 por 4 horas.",
+               tagline="Aluguel de iates privativos em Miami com capitão e tripulação inclusos. Um píer no Miami River, nove iates de 25 a 85 pés, reserva direta.",
                fleet="Frota", exp_dest="Experiências e destinos", company="Empresa", all_yachts="Todos os iates e preços",
                events="Eventos em Miami", gallery="Galeria", faq="Perguntas frequentes", addons="Extras", book_short="Reservar",
                book_now="Ver disponibilidade", view="Ver iate", reviews="Leia nossas avaliações no Google",
@@ -77,9 +77,9 @@ DEST_LABELS = {
 EXP_TARGET = {"es": {"yacht-party-miami": "fiesta-en-yate-miami"}}
 # yacht names in the ES / PT menus
 NAMES = {
-    "es": {"empire": "Empire II de 85' con jacuzzi", "aicon": "Aicon de 75'", "azimut-lchaim": "Azimut L'chaim de 65'", "anvera": "Anvera de 62'",
+    "es": {"flybridge": "Flybridge de 50'", "empire": "Empire II de 85' con jacuzzi", "aicon": "Aicon de 75'", "azimut-lchaim": "Azimut L'chaim de 65'", "anvera": "Anvera de 62'",
            "azimut": "Azimut de 55'", "isabella": "Isabella de 50'", "axopar-brabus": "Axopar Brabus de 28'", "yamaha-255xd": "Yamaha 255XD de 25'"},
-    "pt-BR": {"empire": "Empire II de 85 pés com jacuzzi", "aicon": "Aicon de 75 pés", "azimut-lchaim": "Azimut L'chaim de 65 pés", "anvera": "Anvera de 62 pés",
+    "pt-BR": {"flybridge": "Flybridge de 50 pés", "empire": "Empire II de 85 pés com jacuzzi", "aicon": "Aicon de 75 pés", "azimut-lchaim": "Azimut L'chaim de 65 pés", "anvera": "Anvera de 62 pés",
            "azimut": "Azimut de 55 pés", "isabella": "Isabella de 50 pés", "axopar-brabus": "Axopar Brabus de 28 pés", "yamaha-255xd": "Yamaha 255XD de 25 pés"},
 }
 
@@ -342,8 +342,9 @@ def sticky(old, lang="en", yacht=None):
     t = T[lang]
     wa = wa_for(old)
     if yacht:
+        crew_bit = "captain &amp; mate" if yacht.get("old") == "flybridge" else "captain &amp; crew"
         return f'''<div class="myc-sticky-cta myc-sticky-yacht" aria-label="{t["book_now"]}">
-  <div class="myc-sticky-info"><span class="myc-sticky-price">{t["from_"]} {price_str(yacht)}</span><span class="myc-sticky-sub">4h &middot; captain &amp; crew</span></div>
+  <div class="myc-sticky-info"><span class="myc-sticky-price">{t["from_"]} {price_str(yacht)}</span><span class="myc-sticky-sub">4h &middot; {crew_bit}</span></div>
   <a href="{TEL}" class="myc-sticky-call" aria-label="{t["call_full"]}">{ICON_PHONE}<span>{t["call"]}</span></a>
   <a href="{wa}" target="_blank" rel="noopener" class="myc-sticky-wa">{ICON_WA}<span>{t["book_now"]}</span></a>
 </div>'''
@@ -461,7 +462,7 @@ def org_jsonld(include_business=True, website=False, old=None):
                               "availableLanguage": ["English", "Spanish"], "areaServed": "US"}},
             {"@type": "LocalBusiness", "@id": SITE + "/#business", "name": "Miami Yacht Collective", "url": SITE + "/",
              "image": SITE + "/images/main-boat-logo-transparent.png", "telephone": PHONE_SCHEMA, "email": EMAIL,
-             "priceRange": "$1,500 - $5,000", "parentOrganization": {"@id": SITE + "/#organization"},
+             "priceRange": "$1,000 - $5,000", "parentOrganization": {"@id": SITE + "/#organization"},
              "address": {"@type": "PostalAddress", "streetAddress": ADDRESS_LINE, "addressLocality": "Miami", "addressRegion": "FL",
                          "postalCode": "33136", "addressCountry": "US"},
              "geo": {"@type": "GeoCoordinates", "latitude": 25.7802006, "longitude": -80.2090659},

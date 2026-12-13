@@ -135,7 +135,9 @@ def yacht_page(b):
       </section>'''
 
     # --- stats
-    if b.get("crew") is None:
+    if old == "flybridge":
+        crew_txt = "Captain and mate"
+    elif b.get("crew") is None:
         crew_txt = "Captain and crew"
     else:
         crew_txt = "Captain + 2 crew" if b["crew"] == 2 else "Captain + 1 crew"
@@ -175,6 +177,26 @@ def yacht_page(b):
     duration_html = f'''<option value="4 hours">4 hours, {price}</option>'''
     if old == "azimut-lchaim":
         extra_note = " The inflatable slide and water toys shown in the gallery are available at an additional cost."
+    if old == "flybridge":
+        included = [
+            "The whole yacht, private to your group: no tickets, no strangers",
+            "Licensed captain and mate",
+            "Fuel",
+            "Ice and water",
+            "Decorations",
+            "Floating pool mat",
+            "Bluetooth speakers",
+            "75 inch TV",
+            "1 bedroom",
+            "1 bathroom with a shower",
+            "4 hours on the water, departing the Miami River",
+        ]
+        holiday = ""
+        extra_note = ' Want more than 4 hours? <a href="/contact">Contact us</a> and we will set it up.'
+        confirm = ""
+        fuel_todo = ""
+        duration_html = f'<option value="4 hours" selected>4 hours, {price}</option>'
+        inc_html = "\n".join(f"<li>{esc(i)}</li>" for i in included)
     if old in ia.PUBLISHED_OFFERS:
         extra_note = ' Want more than 4 hours? <a href="/contact">Contact us</a> and we will set it up. Jet skis are $150 extra on regular dates.'
         if old == "isabella":
@@ -184,11 +206,21 @@ def yacht_page(b):
         duration_html = f'<option value="4 hours" selected>4 hours, {price}</option>'
 
     # --- specs
+    if old == "flybridge":
+        crew_spec = "Licensed captain and mate"
+    elif b.get("crew") is None:
+        crew_spec = "Licensed captain and crew"
+    else:
+        crew_spec = f"Licensed captain + {b['crew']} crew"
     specs = [("Length", f"{b['length']} ft"), ("Type", b["type"]), ("Guests", "Based on your needs"),
-             ("Crew", "Licensed captain and crew" if b.get("crew") is None else f"Licensed captain + {b['crew']} crew")]
+             ("Crew", crew_spec)]
     if b.get("cabins"):
         specs.append(("Cabins", b["cabins"]))
-    specs += [("Departure", f'<a href="{ia.MAPS_URL}" target="_blank" rel="noopener">{DOCK}</a>'), ("Minimum charter", "4 hours"),
+    if old == "flybridge":
+        departure = "Miami River"
+    else:
+        departure = f'<a href="{ia.MAPS_URL}" target="_blank" rel="noopener">{DOCK}</a>'
+    specs += [("Departure", departure), ("Minimum charter", "4 hours"),
               ("Booking", f'<a href="{TEL}">{PHONE_DISPLAY}</a> or WhatsApp, 24/7')]
     specs_html = "\n".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in specs)
 
@@ -198,8 +230,12 @@ def yacht_page(b):
         cruise = "Run the bay at speed past Star Island and Fisher Island. The ride itself is half the point on this boat."
     else:
         cruise = "Loop Star Island, Palm and Hibiscus Islands and run down past Fisher Island with the skyline behind you."
+    if old == "flybridge":
+        board = "Meet your captain and mate on the Miami River. Welcome aboard, a short safety briefing, music on."
+    else:
+        board = f"Meet your captain and crew at {DOCK_LONG}. Welcome aboard, a short safety briefing, music on."
     itinerary = [
-        ("0:00", "Board on the Miami River", f"Meet your captain and crew at {DOCK_LONG}. Welcome aboard, a short safety briefing, music on."),
+        ("0:00", "Board on the Miami River", board),
         ("0:15", "Down the river into the bay", "Under the bridges and past the Brickell towers into Biscayne Bay. The skyline opens up behind you."),
         ("1:00", "The islands loop", cruise),
         ("1:45", "Anchor and swim", stop + " Nixon's Sandbar off Key Biscayne is the classic stop; your captain picks the spot for the day's wind and tide."),
@@ -229,16 +265,22 @@ def yacht_page(b):
                    "availability": "https://schema.org/InStock", "url": abs_url(old), "seller": {"@id": SITE + "/#business"},
                    "additionalProperty": [{"@type": "PropertyValue", "name": "Length", "value": f"{b['length']} feet"},
                                           {"@type": "PropertyValue", "name": "Yacht type", "value": b["type"]},
-                                          {"@type": "PropertyValue", "name": "Crew", "value": "Licensed captain and crew" if b.get("crew") is None else f"Licensed captain + {b['crew']} crew"},
-                                          {"@type": "PropertyValue", "name": "Departure", "value": "668 NW N River Dr, Miami, FL 33136"}]},
+                                          {"@type": "PropertyValue", "name": "Crew", "value": "Licensed captain and mate" if old == "flybridge" else ("Licensed captain and crew" if b.get("crew") is None else f"Licensed captain + {b['crew']} crew")},
+                                          {"@type": "PropertyValue", "name": "Departure", "value": "Miami River" if old == "flybridge" else "668 NW N River Dr, Miami, FL 33136"}]},
     }
     # the first gallery photo is the page's hero image: preload it so it is not queued behind the CSS
     first_thumb, _ = thumb(gallery[0]["src"])
     preload = f'<link rel="preload" as="image" href="/{first_thumb}" fetchpriority="high">'
     head_extra = "\n".join([preload, jsonld(service), breadcrumb_jsonld(trail), faq_jsonld(faq), org_jsonld()])
 
-    wa_tpl = f"Hi! I'd like to book the {name} on {{date}} for {{guests}} guests, {{duration}}. Is it available?"
-    wa_tpl2 = f"Hi! I'm {{name}}. I'd like to book the {name} on {{date}} for {{guests}} guests. Email: {{email}}. Phone: {{phone}}. {{message}}"
+    if old == "flybridge":
+        wa_tpl = "Hi! I'm interested in the 50' Flybridge for $1,000 (4 hours)."
+        wa_tpl2 = wa_tpl
+        guests_ph = ""
+    else:
+        wa_tpl = f"Hi! I'd like to book the {name} on {{date}} for {{guests}} guests, {{duration}}. Is it available?"
+        wa_tpl2 = f"Hi! I'm {{name}}. I'd like to book the {name} on {{date}} for {{guests}} guests. Email: {{email}}. Phone: {{phone}}. {{message}}"
+        guests_ph = ' placeholder="8"'
     body = f'''
       <section class="myc-yhero">
         <div class="myc-wrap">
@@ -264,7 +306,7 @@ def yacht_page(b):
           <section id="pricing">
             <h2>Pricing</h2>
             <div class="myc-tiers is-single">
-              <div class="myc-tier is-main"><span class="d">4 hours</span><span class="p">{price}</span><span class="n">Private charter, captain and crew included</span></div>
+              <div class="myc-tier is-main"><span class="d">4 hours</span><span class="p">{price}</span><span class="n">Private charter, {"captain and mate" if old == "flybridge" else "captain and crew"} included</span></div>
             </div>
             <h3>What the price includes</h3>
             <ul class="myc-check">
@@ -278,7 +320,7 @@ def yacht_page(b):
             <dl class="myc-specs">
 {specs_html}
             </dl>
-            <!-- TODO(owner): builder, model, year, cabins and heads for the {esc(name)} are not published yet; add them here when supplied -->
+            <!-- TODO(owner): {"builder, model and year" if old == "flybridge" else "builder, model, year, cabins and heads"} for the {esc(name)} are not published yet -->
           </section>
           <section id="on-board">
             <h2>{esc(c.get("onboard_title") or f"On board the {short}")}</h2>
@@ -309,12 +351,12 @@ def yacht_page(b):
         <aside class="myc-yaside" aria-label="Book the {esc(name)}">
           <div class="myc-widget">
             <div class="myc-widget-head"><span class="price">{price}</span><span class="per">/ 4 hours</span></div>
-            <p class="inc">Licensed captain and crew included &middot; departs the Miami River</p>
+            <p class="inc">{"Licensed captain and mate included" if old == "flybridge" else "Licensed captain and crew included"} &middot; departs the Miami River</p>
             <form data-wa-form data-wa-template="{esc(wa_tpl)}">
               <label for="w-date">Date</label>
               <input type="date" id="w-date" name="date" required data-min-today>
               <div class="myc-grid2">
-                <div><label for="w-guests">Guests</label><input type="number" id="w-guests" name="guests" min="1" inputmode="numeric" placeholder="8" required></div>
+                <div><label for="w-guests">Guests</label><input type="number" id="w-guests" name="guests" min="1" inputmode="numeric"{guests_ph} required></div>
                 <div><label for="w-duration">Duration</label>
                   <select id="w-duration" name="duration">
                     {duration_html}
@@ -357,7 +399,7 @@ def yacht_page(b):
       </section>
       <section class="myc-section">
         <div class="myc-wrap">
-          {cta_band(f"Check the {esc(short)}&rsquo;s availability", f"One call or WhatsApp message: captain and crew included, from {price} for 4 hours.", old)}
+          {cta_band(f"Check the {esc(short)}&rsquo;s availability", f"One call or WhatsApp message: {'captain and mate' if old == 'flybridge' else 'captain and crew'} included, from {price} for 4 hours.", old)}
         </div>
       </section>
 '''
@@ -368,12 +410,12 @@ def yacht_page(b):
 # =============================================================================== /yachts hub
 def fleet_hub():
     old = "yacht"
-    title = "Yachts &amp; Boats for Rent in Miami | Fleet of 8, 25 to 85 ft"
+    title = "Yachts &amp; Boats for Rent in Miami | Fleet of 9, 25 to 85 ft"
     desc = ia.DESCRIPTIONS["yacht"]
     check_lengths(title, desc)
     trail = section_crumb(old)
     faq = [
-        ("How much does it cost to rent a yacht in Miami?", "The three yachts we feature are $1,500 for the 50' Isabella, $3,500 for the 75' Aicon and $5,000 for the 85' Empire II, for 4 hours, with captain, crew, fuel, taxes and fees included."),
+        ("How much does it cost to rent a yacht in Miami?", "Charters start at $1,000 for the 50' Flybridge, with a licensed captain and mate, fuel, ice and water. The 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000, for 4 hours, with captain, crew, fuel, taxes and fees."),
         ("What's included in the price?", "Every charter includes the yacht, a licensed captain and professional crew. You never drive the boat yourself, and nobody in your group needs a boating license."),
         ("Which yacht is right for my group?", "Small, fast groups take the 25' Yamaha 255XD or the 28' Axopar Brabus. Birthdays and bachelorettes usually land on the 50' Isabella or the 55' Azimut. Milestone celebrations and client days go to the 62' Anvera, the 65' Azimut L'chaim and the 75' Aicon, and once-only events to the 85' Empire II. Tell us the occasion and we'll match the boat."),
         ("Where do charters depart from?", f"From our dock at {DOCK_LONG}. From there you cruise down the river into Biscayne Bay."),
@@ -382,8 +424,8 @@ def fleet_hub():
         f'<tr><td><a href="{url_of(b["old"])}">{esc(b["name"])}</a></td><td>{b["length"]} ft</td><td>{b["type"]}</td><td>{price_str(b)} / 4 h</td><td>{esc(b["blurb"])}</td></tr>'
         for b in FLEET)
     body = f'''
-      {hero(old, "Yachts &amp; Boats for Rent in Miami", "Eight private yachts and boats from 25 to 85 feet, every one with a licensed captain and crew included. Filter by size, budget or feature, compare them side by side, then book by phone or WhatsApp.",
-            [("Fleet", "8 yachts, 25&rsquo; to 85&rsquo;"), ("From", "$1,500 / 4 hrs"), ("Included", "Captain &amp; crew"), ("Departs", "Miami River")], "Ask which yacht fits")}
+      {hero(old, "Yachts &amp; Boats for Rent in Miami", "Nine private yachts and boats from 25 to 85 feet, every one with a licensed captain and crew included. Filter by size, budget or feature, compare them side by side, then book by phone or WhatsApp.",
+            [("Fleet", "9 yachts, 25&rsquo; to 85&rsquo;"), ("From", "$1,000 / 4 hrs"), ("Included", "Captain &amp; crew"), ("Departs", "Miami River")], "Ask which yacht fits")}
       <section class="myc-section myc-on-light">
         <div class="myc-wrap">
           <div class="myc-filters" aria-label="Filter the fleet">
@@ -407,7 +449,7 @@ def fleet_hub():
               <button type="button" class="myc-filter" data-group="feature" data-value="jacuzzi" aria-pressed="false">Jacuzzi</button>
             </fieldset>
             <!-- TODO(owner): a "guests" filter is ready to add once a maximum guest count per yacht is supplied -->
-            <p class="myc-filter-status" data-filter-status aria-live="polite">Showing all 8 yachts</p>
+            <p class="myc-filter-status" data-filter-status aria-live="polite">Showing all 9 yachts</p>
           </div>
           <div data-filter-grid>
             {cards([b["old"] for b in FLEET], heading="h2")}
@@ -430,7 +472,7 @@ def fleet_hub():
         <div class="myc-wrap myc-prose">
           <h2>How to choose</h2>
           <p><strong>Fast and small.</strong> The <a href="/yachts/25-yamaha-255xd">25' Yamaha 255XD</a> and the <a href="/yachts/28-axopar-brabus">28' Axopar Brabus Edition</a> are day boats for couples and small groups who want speed, spray and shallow sandbar spots the big yachts pass by.</p>
-          <p><strong>The classic yacht day.</strong> The <a href="/yachts/50-isabella">50' Isabella</a> is a flybridge yacht from $1,500 for 4 hours, and the <a href="/yachts/55-azimut">55' Azimut</a> and <a href="/yachts/62-anvera">62' Anvera</a> add Italian lines and a sportier ride. These are the boats most birthdays, bachelorettes and sunset cruises book.</p>
+          <p><strong>The classic yacht day.</strong> The <a href="/yachts/50-flybridge">50' Flybridge</a> is $1,000 for 4 hours, and the <a href="/yachts/50-isabella">50' Isabella</a> is a flybridge yacht at $1,500 for 4 hours. The <a href="/yachts/55-azimut">55' Azimut</a> and the <a href="/yachts/62-anvera">62' Anvera</a> add Italian lines and a sportier ride.</p>
           <p><strong>When the occasion matters.</strong> The <a href="/yachts/65-azimut-lchaim">65' Azimut L'chaim</a> at $3,000 and the <a href="/yachts/75-aicon">75' Aicon</a> at $3,500 give a group real yacht presence. The <a href="/yachts/85-empire">85' Empire II with Jacuzzi</a> is the headline boat for corporate events, big birthdays and once-only celebrations.</p>
           <p>Not sure? Tell us the date, the group and the occasion on <a href="{wa_for(old)}" target="_blank" rel="noopener">WhatsApp</a> or by phone and we'll recommend the boat. Browse by occasion on the <a href="/experiences">experiences</a> pages or by where you want to go on the <a href="/destinations">destinations</a> pages.</p>
           {faq_block(faq)}
@@ -439,7 +481,7 @@ def fleet_hub():
       </section>
 '''
     head_extra = "\n".join([itemlist_jsonld("Miami Yacht Collective Fleet", [(b["name"], abs_url(b["old"])) for b in FLEET]), breadcrumb_jsonld(trail), faq_jsonld(faq), org_jsonld()])
-    write(old, shell(old, title=title, desc=desc, body=body, head_extra=head_extra, og_alt="Eight private yachts, 25 to 85 feet, Miami Yacht Collective"))
+    write(old, shell(old, title=title, desc=desc, body=body, head_extra=head_extra, og_alt="Nine private yachts, 25 to 85 feet, Miami Yacht Collective"))
 
 
 # =============================================================================== tiles for hubs
@@ -490,7 +532,7 @@ def destinations_hub():
     ]
     body = f'''
       {hero(old, "Where a Miami Yacht Charter Can Take You", "Every charter leaves one dock on the Miami River and reaches the whole bay in four hours: the celebrity islands, the sandbar, the skyline and the open water past Fisher Island. Pick the place and we&rsquo;ll match the boat.",
-            [("Departure", "Miami River dock"), ("Reach", "Biscayne Bay to Stiltsville"), ("From", "$1,500 / 4 hrs"), ("Booking", "Call or WhatsApp, 24/7")], "Plan the route")}
+            [("Departure", "Miami River dock"), ("Reach", "Biscayne Bay to Stiltsville"), ("From", "$1,000 / 4 hrs"), ("Booking", "Call or WhatsApp, 24/7")], "Plan the route")}
       <section class="myc-section myc-on-light">
         <div class="myc-wrap">
           <div class="myc-section-head"><h2>Destinations</h2><p>Each page covers the route, the best boats for it and what the day looks like hour by hour.</p></div>
@@ -546,13 +588,13 @@ def events_hub():
         tile("miami-grand-prix-yacht-charter", "Early May", "Grand Prix weekend", "A private 4-hour charter between the sessions, at regular prices."),
     ])
     faq = [
-        ("Do prices go up during event weeks?", "Not for Art Basel, spring break, Miami Music Week, Ultra or Grand Prix weekend. Those weeks use our regular prices, from $1,500 for 4 hours with captain and crew included. New Year's Eve and New Year's Day are priced separately: $8,000 for the 75' Aicon and $12,000 for the 85' Empire II, with jet skis included."),
+        ("Do prices go up during event weeks?", "Not for Art Basel, spring break, Miami Music Week, Ultra or Grand Prix weekend. Those weeks use our regular prices, from $1,000 for 4 hours with captain and crew included. New Year's Eve and New Year's Day are priced separately: $8,000 for the 75' Aicon and $12,000 for the 85' Empire II, with jet skis included."),
         ("How long is an event-week charter?", "Every charter is 4 hours. You choose whether that window is an afternoon on the bay, a sunset run or a night cruise."),
         ("When should we book for a big week?", "Early. The big weekends are the first dates of the year to fill, and the larger yachts go first. Call or WhatsApp as soon as you have the date and we'll hold the boat."),
     ]
     body = f'''
       {hero(old, "Yacht Charters for Miami&rsquo;s Big Weeks", "The weeks the whole world comes to Miami are the best weeks to be on the water, away from the crowds and the lines. Art Basel, spring break and Grand Prix weekend use our regular prices. New Year's Eve and New Year's Day are priced separately. Each page has the dates and how a 4-hour charter fits around them.",
-            [("Prices", "Regular, except New Year's"), ("From", "$1,500 / 4 hrs"), ("Charter", "4 hours, private"), ("Booking", "Call or WhatsApp, 24/7")], "Hold a date")}
+            [("Prices", "Regular, except New Year's"), ("From", "$1,000 / 4 hrs"), ("Charter", "4 hours, private"), ("Booking", "Call or WhatsApp, 24/7")], "Hold a date")}
       <section class="myc-section myc-on-light">
         <div class="myc-wrap">
           <div class="myc-section-head"><h2>Event weeks</h2><p>Dates need a yearly refresh; the current ones are on each page.</p></div>
@@ -588,7 +630,7 @@ def faq_page():
     trail = section_crumb(old)
     groups = [
         ("pricing", "Prices and what&rsquo;s included", [
-            ("How much does it cost to rent a yacht in Miami?", "The three yachts we feature are $1,500 for the 50' Isabella, $3,500 for the 75' Aicon and $5,000 for the 85' Empire II, for 4 hours, with captain, crew, fuel, taxes and fees included."),
+            ("How much does it cost to rent a yacht in Miami?", "Charters start at $1,000 for the 50' Flybridge, with a licensed captain and mate, fuel, ice and water. The 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000, for 4 hours, with captain, crew, fuel, taxes and fees."),
             ("What's included in the price?", "Every charter includes the yacht, a licensed USCG captain and professional crew. On the 50' Isabella, the 75' Aicon and the 85' Empire II, the rate also includes fuel, taxes and fees, ice, towels, floaties and a Bluetooth sound system. You never drive the boat yourself, and nobody in your group needs a boating license."),
             ("Why do prices differ so much between yachts?", "Size and vessel class drive the rate. A higher price buys more deck space, more luxury and features like the Empire II's jacuzzi, not more people."),
             ("Are there hidden fees or platform markups?", "You book direct with us by phone or WhatsApp, with no marketplace platform fees and no broker markup. Confirm the all-in total for your date when you book."),
@@ -610,7 +652,7 @@ def faq_page():
             ("What happens if the weather turns?", "Your captain makes the call on the day based on the forecast and conditions on the bay. Ask us about rescheduling terms when you book. <!-- TODO(owner): confirm the weather / rescheduling policy -->"),
         ]),
         ("fleet", "The fleet", [
-            ("Which yacht is right for my group?", "Small, fast groups take the 25' Yamaha 255XD or the 28' Axopar Brabus. Birthdays and bachelorettes usually land on the 50' Isabella or the 55' Azimut. Milestone celebrations and client days go to the 62' Anvera, the 65' Azimut L'chaim and the 75' Aicon, and once-only events to the 85' Empire II with Jacuzzi. Browse <a href=\"/yachts\">all eight yachts</a>."),
+            ("Which yacht is right for my group?", "Small, fast groups take the 25' Yamaha 255XD or the 28' Axopar Brabus. Birthdays and bachelorettes usually land on the 50' Isabella or the 55' Azimut. Milestone celebrations and client days go to the 62' Anvera, the 65' Azimut L'chaim and the 75' Aicon, and once-only events to the 85' Empire II with Jacuzzi. Browse <a href=\"/yachts\">all nine yachts</a>."),
             ("Is there a bathroom on board?", "The 50' Isabella, 65' Azimut L'chaim and 85' Empire II have a bathroom below deck. Ask when you book and we will match the boat to your group."),
             ("Can we add a jet ski?", "Yes. Jet skis are $150 extra. Ask for one when you book."),
             ("Which yacht has the Jacuzzi?", "The <a href=\"/yachts/85-empire\">85' Empire II</a>, the largest yacht in the fleet, at $5,000 for 4 hours."),
@@ -633,7 +675,7 @@ def faq_page():
         sections.append(f'<section class="myc-faq-group" id="{key}">\n<h2>{heading}</h2>\n{items}\n</section>')
     body = f'''
       {hero(old, "Frequently Asked Questions", "Everything we get asked before a booking, answered plainly. If your question isn&rsquo;t here, one call or WhatsApp message gets it answered 24/7.",
-            [("Charters", "4 hours, private"), ("From", "$1,500 / 4 hrs"), ("Included", "Captain &amp; crew"), ("Departs", "Miami River")], "Ask a question")}
+            [("Charters", "4 hours, private"), ("From", "$1,000 / 4 hrs"), ("Included", "Captain &amp; crew"), ("Departs", "Miami River")], "Ask a question")}
       <section class="myc-section myc-on-light">
         <div class="myc-wrap myc-prose" style="max-width:860px">
           <ul class="myc-toc myc-chips">
@@ -763,7 +805,10 @@ def book_page():
     desc = ia.DESCRIPTIONS["booking"]
     check_lengths(title, desc)
     trail = section_crumb(old)
-    opts = "\n".join(f'<option value="{esc(b["name"])}">{esc(b["name"])} — {price_str(b)} / 4 h</option>' for b in FLEET)
+    opts = "\n".join(
+        f'<option value="{esc(b["name"])}">{esc(b["name"])}, {price_str(b)} / 4 h</option>' if b["old"] == "flybridge"
+        else f'<option value="{esc(b["name"])}">{esc(b["name"])} — {price_str(b)} / 4 h</option>'
+        for b in FLEET)
     tpl = "Hi! I'm {name}. I'd like to book the {yacht} on {date} for {guests} guests. You can reach me at {contact}. Is it available?"
     body = f'''
       <section class="myc-yhero">
@@ -773,7 +818,7 @@ def book_page():
           <p class="myc-lede">Booking is direct. No portals, no third-party fees. Tell us the yacht, the date and the group and we confirm by WhatsApp or phone: most charters in under 10 minutes.</p>
           <ul class="myc-stats">
             <li><span class="k">Lines open</span><span class="v">24 hours, 7 days</span></li>
-            <li><span class="k">From</span><span class="v">$1,500 / 4 h</span></li>
+            <li><span class="k">From</span><span class="v">$1,000 / 4 h</span></li>
             <li><span class="k">Included</span><span class="v">Captain &amp; crew</span></li>
             <li><span class="k">Departs</span><span class="v">Miami River dock</span></li>
           </ul>
@@ -793,7 +838,7 @@ def book_page():
             <h2>Pick a yacht</h2>
             <p>Every rate is for a 4-hour private charter with captain and crew. Not sure which one? Send the date and group size and we&rsquo;ll recommend the boat.</p>
             {cards(["isabella", "empire", "azimut-lchaim"])}
-            <p style="margin-top:18px"><a class="myc-link" href="/yachts">Compare all eight yachts <span aria-hidden="true">&rarr;</span></a> &nbsp;&middot;&nbsp; <a class="myc-link" href="/prices">See every price</a></p>
+            <p style="margin-top:18px"><a class="myc-link" href="/yachts">Compare all nine yachts <span aria-hidden="true">&rarr;</span></a> &nbsp;&middot;&nbsp; <a class="myc-link" href="/prices">See every price</a></p>
           </section>
           {chrome.reviews_block()}
           <section id="faq">
