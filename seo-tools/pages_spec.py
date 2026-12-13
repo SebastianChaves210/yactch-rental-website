@@ -8,6 +8,7 @@ generate_pages.py skips them so this spec cannot put the old copy back.
 SITE = "https://miamiyachtcollective.com/"
 
 BOATS = {
+    "flybridge":     ("50' Flybridge", "$1,000 / 4 hours"),
     "empire":        ("85' Empire II with Jacuzzi", "$5,000 / 4 hours"),
     "aicon":      ("75' Aicon", "$3,500 / 4 hours"),
     "azimut-lchaim": ("65' Azimut L'chaim", "$3,000 / 4 hours"),
@@ -18,6 +19,7 @@ BOATS = {
     "yamaha-255xd":  ("25' Yamaha 255XD", "$1,500 / 4 hours"),
 }
 BOATS_ES = {
+    "flybridge":     ("Flybridge de 50'", "$1,000 / 4 horas"),
     "empire":        ("Empire II de 85' con jacuzzi", "$5,000 / 4 horas"),
     "aicon":      ("Aicon de 75'", "$3,500 / 4 horas"),
     "azimut-lchaim": ("Azimut L'chaim de 65'", "$3,000 / 4 horas"),
@@ -28,6 +30,7 @@ BOATS_ES = {
     "yamaha-255xd":  ("Yamaha 255XD de 25'", "$1,500 / 4 horas"),
 }
 BOATS_PT = {
+    "flybridge":     ("Flybridge de 50 pés", "$1,000 / 4 horas"),
     "empire":        ("Empire II de 85 pés com jacuzzi", "$5,000 / 4 horas"),
     "aicon":      ("Aicon de 75 pés", "$3,500 / 4 horas"),
     "azimut-lchaim": ("Azimut L'chaim de 65 pés", "$3,000 / 4 horas"),
@@ -83,7 +86,7 @@ STEPS_ES = """<div class="myc-steps">
 </div>"""
 STEPS_PT = """<div class="myc-steps">
   <div class="myc-step"><div class="num">Passo 1</div><h3>Ligue ou mande WhatsApp</h3><p>Diga a data, quantas pessoas e a ocasião. Atendemos 24 horas, em inglês e espanhol, e conferimos a disponibilidade na hora.</p></div>
-  <div class="myc-step"><div class="num">Passo 2</div><h3>Escolhemos o iate</h3><p>Indicamos o barco certo da nossa frota de 8 embarcações para o seu grupo e orçamento: sem plataformas nem comissão de intermediários.</p></div>
+  <div class="myc-step"><div class="num">Passo 2</div><h3>Escolhemos o iate</h3><p>Indicamos o barco certo da nossa frota de 9 embarcações para o seu grupo e orçamento: sem plataformas nem comissão de intermediários.</p></div>
   <div class="myc-step"><div class="num">Passo 3</div><h3>Embarque</h3><p>Encontro no nosso píer no Miami River, cerca de 10 minutos de Brickell e 15 de Miami Beach, e o capitão cuida do resto.</p></div>
 </div>"""
 
@@ -94,11 +97,11 @@ PAGES.append(dict(
     slug="star-island-boat-tour-miami",
     lang="en",
     title="Star Island Boat Tour Miami | See Celebrity Homes [Private]",
-    desc="Skip the crowded tour boat. See the Star Island celebrity homes from your own private yacht, captain and crew included. 4 hours from $1,500. Text us.",
+    desc="Skip the crowded tour boat. See the Star Island celebrity homes from your own private yacht, captain and crew included. 4 hours from $1,000. Text us.",
     h1="Private Star Island Boat Tour in Miami",
     crumb="Star Island Boat Tour",
-    lede="See the celebrity mansions of Star Island, Palm Island and Hibiscus Island from your own private yacht: no ticket line, no crowd, no shared deck. Captain and crew included, from $1,500 for 4 hours.",
-    facts=[("Starting at", "$1,500 / 4 hrs"), ("Route", "Star Island, Fisher Island &amp; the skyline"), ("Booking", "Call or WhatsApp, 24/7")],
+    lede="See the celebrity mansions of Star Island, Palm Island and Hibiscus Island from your own private yacht: no ticket line, no crowd, no shared deck. Captain and crew included, from $1,000 for 4 hours.",
+    facts=[("Starting at", "$1,000 / 4 hrs"), ("Route", "Star Island, Fisher Island &amp; the skyline"), ("Booking", "Call or WhatsApp, 24/7")],
     og=P["lchaim_fisher"][0],
     wa="Hi! I'd like to book a private Star Island boat tour in Miami. My date:",
     body=f"""
@@ -137,7 +140,7 @@ PAGES.append(dict(
     gallery=["lchaim_fisher", "lchaim_bow", "anvera_brickell", "isabella_bow"],
     table=[("isabella", "Flybridge views and a swim platform"), ("axopar-brabus", "Fast sport boat for a couple or small group"), ("azimut-lchaim", "Three decks for a group that wants the full cruise"), ("empire", "The 85-foot Empire II with a jacuzzi on board")],
     faq=[
-        ("How much does a private Star Island boat tour cost?", "From $1,500 for 4 hours on the 25' Yamaha 255XD, with a licensed captain and crew included. The 50' Isabella is $1,500 for 4 hours, and the fleet runs up to the 85' Empire II at $5,000."),
+        ("How much does a private Star Island boat tour cost?", "From $1,000 for 4 hours on the 50' Flybridge, with a licensed captain and crew included. The 50' Isabella is $1,500 for 4 hours, and the fleet runs up to the 85' Empire II at $5,000."),
         ("Can you see the celebrity homes from the boat?", "Yes. The homes on Star, Palm and Hibiscus Islands face the water, so a boat is the only way to see them up close. Your captain runs the loop at a slow pace so you can take it in."),
         ("How long is the tour?", "Every charter is 4 hours. The Star Island loop takes a fraction of that, so the rest of the time is yours: cruise the skyline, swim off the boat, or time the return for sunset."),
         ("Where does the boat leave from?", "Our dock on the Miami River at 668 NW N River Dr, about 10 minutes from Brickell and 15 from Miami Beach. Star Island is a short cruise from the river mouth."),
@@ -145,19 +148,19 @@ PAGES.append(dict(
     ],
     cta=("See Star Island from your own yacht", "Afternoon and sunset slots fill first. Call or WhatsApp and we'll hold the boat for your date today."),
     related=[("private-sunset-cruise-miami.html", "Private sunset cruise"), ("sandbar-yacht-charter-miami.html", "Sandbar charter"), ("yacht-charter-before-cruise-miami.html", "Before or after your cruise"), ("south-beach-yacht-rental.html", "South Beach yacht rental")],
-    service=("Private Star Island Boat Tour", "Private yacht charter past the celebrity homes of Star Island, Palm Island, Hibiscus Island and Fisher Island in Miami. Licensed captain and crew included. From $1,500 for 4 hours.", "1500"),
+    service=("Private Star Island Boat Tour", "Private yacht charter past the celebrity homes of Star Island, Palm Island, Hibiscus Island and Fisher Island in Miami. Licensed captain and crew included. From $1,000 for 4 hours.", "1000"),
 ))
 
 # ---------------------------------------------------------------- 2. South Beach
 PAGES.append(dict(
     slug="south-beach-yacht-rental",
     lang="en",
-    title="South Beach Yacht Rental | Private Charter From $1,500",
-    desc="South Beach yacht rental on Biscayne Bay, past Star Island and Fisher Island. 4 hours with captain: 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000.",
+    title="South Beach Yacht Rental | Private Charter From $1,000",
+    desc="South Beach yacht rental on Biscayne Bay, past Star Island and Fisher Island. 4 hours with captain: 50' Flybridge $1,000, 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000.",
     h1="South Beach Yacht Rental",
     crumb="South Beach",
-    lede="A South Beach yacht rental for guests staying around Ocean Drive, Collins Avenue and Lincoln Road: your own yacht with a captain, boarding on the Miami River and cruising Biscayne Bay past Star Island and Fisher Island, back in time for dinner. Everything starts at $1,500 for 4 hours.",
-    facts=[("Starting at", "$1,500 / 4 hrs"), ("From South Beach", "About 15 minutes to the dock"), ("Booking", "Call or WhatsApp, 24/7")],
+    lede="A South Beach yacht rental for guests staying around Ocean Drive, Collins Avenue and Lincoln Road: your own yacht with a captain, boarding on the Miami River and cruising Biscayne Bay past Star Island and Fisher Island, back in time for dinner. Everything starts at $1,000 for 4 hours.",
+    facts=[("Starting at", "$1,000 / 4 hrs"), ("From South Beach", "About 15 minutes to the dock"), ("Booking", "Call or WhatsApp, 24/7")],
     og=P["isabella_aerial"][0],
     wa="Hi! I'm staying in South Beach and I'd like to rent a yacht. My date:",
     body=f"""
@@ -195,7 +198,7 @@ PAGES.append(dict(
 {{GALLERY}}
 
 <h2>The three charters for a South Beach day</h2>
-<p>Everything starts at $1,500. The <a href="isabella.html">50' Isabella</a> is $1,500, the <a href="aicon.html">75' Aicon</a> is $3,500 and the <a href="empire.html">85' Empire II</a> is $5,000. On all three, the rate includes a licensed captain, fuel, taxes and fees, ice, towels, floaties and a Bluetooth sound system, and the price is for the whole boat, not per person. Pick a date and <a href="booking.html">book your charter</a>.</p>
+<p>Everything starts at $1,000. The <a href="isabella.html">50' Isabella</a> is $1,500, the <a href="aicon.html">75' Aicon</a> is $3,500 and the <a href="empire.html">85' Empire II</a> is $5,000. On all three, the rate includes a licensed captain, fuel, taxes and fees, ice, towels, floaties and a Bluetooth sound system, and the price is for the whole boat, not per person. Pick a date and <a href="booking.html">book your charter</a>.</p>
 
 <h2>Boats popular with South Beach guests</h2>
 {{TABLE}}
@@ -205,7 +208,7 @@ PAGES.append(dict(
     table=[("isabella", "Flybridge yacht with a bow sunpad"), ("anvera", "Open-deck Italian yacht, loungers at the stern"), ("axopar-brabus", "Sport boat for a couple or small group"), ("azimut-lchaim", "Three decks and a bow sunpad"), ("empire", "The 85-foot Empire II with a jacuzzi on board")],
     faq=[
         ("Do you pick up in South Beach?", "Charters board at our Miami River dock, about 15 minutes from South Beach by car. We confirm the meeting point with you when you book."),
-        ("How much does a yacht rental near South Beach cost?", "Everything starts at $1,500. The 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000, each for a 4 hour private charter with a licensed captain and crew included."),
+        ("How much does a yacht rental near South Beach cost?", "Everything starts at $1,000. The 50' Flybridge is $1,000, the 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000, each for a 4 hour private charter with a licensed captain and crew included."),
         ("Can we do a sunset cruise?", "Yes. Tell us when you book and we schedule the 4 hours so the last hour runs along the skyline at sunset. See the private sunset cruise page for the route."),
         ("Do we need a license or experience?", "No. Every charter comes with a licensed captain and crew."),
         ("What is included in a South Beach yacht rental?", "On the 50' Isabella, the 75' Aicon and the 85' Empire II, the rate includes a licensed captain, fuel, taxes and fees, ice, towels, floaties and a Bluetooth sound system. The price is for the whole boat for 4 hours, not per person."),
@@ -213,25 +216,25 @@ PAGES.append(dict(
     ],
     cta=("Book your South Beach boat day", "Weekend and sunset slots go first. Call or WhatsApp and we'll hold the boat for your date today."),
     related=[("star-island-boat-tour-miami.html", "Star Island boat tour"), ("yacht-rental-miami-beach.html", "Miami Beach yacht rental"), ("private-sunset-cruise-miami.html", "Private sunset cruise"), ("yacht-party-miami.html", "Yacht parties")],
-    service=("South Beach Yacht Rental", "Private yacht and boat charters for South Beach visitors, boarding on the Miami River about 15 minutes away. Licensed captain and crew included. From $1,500 for 4 hours.", "1500"),
+    service=("South Beach Yacht Rental", "Private yacht and boat charters for South Beach visitors, boarding on the Miami River about 15 minutes away. Licensed captain and crew included. From $1,000 for 4 hours.", "1000"),
 ))
 
 # ---------------------------------------------------------------- 3. Art Basel
 PAGES.append(dict(
     slug="art-basel-yacht-charter-miami",
     lang="en",
-    title="Art Basel Yacht Charter Miami | Private From $1,500",
-    desc="Private yacht charters for Art Basel Miami Beach week, captain and crew included. From $1,500 for 4 hours. Book by call, WhatsApp or text.",
+    title="Art Basel Yacht Charter Miami | Private From $1,000",
+    desc="Private yacht charters for Art Basel Miami Beach week, captain and crew included. From $1,000 for 4 hours. Book by call, WhatsApp or text.",
     h1="Art Basel Yacht Charter in Miami",
     crumb="Art Basel",
-    lede="Art Basel Miami Beach runs December 4 to 6, 2026. Get off the convention floor and onto the water: private yachts with captain and crew, at our regular prices, from $1,500 for 4 hours.",
-    facts=[("Dates", "Dec 4 to 6, 2026 (previews Dec 2 to 3)"), ("Starting at", "$1,500 / 4 hrs"), ("Booking", "Call or WhatsApp, 24/7")],
+    lede="Art Basel Miami Beach runs December 4 to 6, 2026. Get off the convention floor and onto the water: private yachts with captain and crew, at our regular prices, from $1,000 for 4 hours.",
+    facts=[("Dates", "Dec 4 to 6, 2026 (previews Dec 2 to 3)"), ("Starting at", "$1,000 / 4 hrs"), ("Booking", "Call or WhatsApp, 24/7")],
     og=P["empire_hero"][0],
     wa="Hi! I'd like to book a yacht during Art Basel week in Miami. My date:",
     body=f"""
 <h2>Basel week on the water</h2>
 <p>For one week in December the whole art world is in Miami Beach, and the best seat in the city is on a boat. A private yacht gives your group a few hours away from the fair crowds, with the skyline, the islands and the sunset as the backdrop. Collectors use it to host clients, galleries use it to entertain, and groups of friends use it to turn an afternoon off into the best day of the trip.</p>
-<p>We do not add an event surcharge. Art Basel week is priced like any other week: every charter is 4 hours with a licensed captain and crew included, from $1,500 on the 25' Yamaha 255XD ($1,500 on the 50' Isabella) to $5,000 on the 85' Empire II with its jacuzzi.</p>
+<p>We do not add an event surcharge. Art Basel week is priced like any other week: every charter is 4 hours with a licensed captain and crew included, from $1,000 on the 50' Flybridge ($1,500 on the 25' Yamaha 255XD and the 50' Isabella) to $5,000 on the 85' Empire II with its jacuzzi.</p>
 
 <h2>Art Basel Miami Beach 2026 dates</h2>
 <ul>
@@ -261,14 +264,14 @@ PAGES.append(dict(
     gallery=["empire_hero", "aicon_table", "lchaim_aft", "anvera_skyline"],
     table=[("empire", "The 85' Empire II with a jacuzzi, for hosting"), ("aicon", "Flybridge lounge and a salon dining table"), ("azimut-lchaim", "Three decks for a larger group"), ("anvera", "Sleek open-deck Italian design"), ("isabella", "Flybridge yacht with a bow sunpad")],
     faq=[
-        ("Are prices higher during Art Basel?", "No. Art Basel week uses our regular prices, from $1,500 for 4 hours with captain and crew included. New Year's Eve and New Year's Day are priced separately."),
+        ("Are prices higher during Art Basel?", "No. Art Basel week uses our regular prices, from $1,000 for 4 hours with captain and crew included. New Year's Eve and New Year's Day are priced separately."),
         ("How far is the dock from the Miami Beach Convention Center?", "About 15 minutes by car. Our dock is at 668 NW N River Dr on the Miami River."),
         ("Can we host clients on board?", "Yes. The 65' Azimut L'chaim, 75' Aicon and 85' Empire II all have a flybridge with a view and a table to gather around, and the crew looks after your guests."),
         ("When should we book for Basel week?", "As early as you can. The fair draws a crowd that books boats, and the first weekend of December fills first."),
     ],
     cta=("Lock in your Basel week slot", "December 4 to 6 fills early. Call or WhatsApp and we'll hold the yacht for your date today."),
     related=[("corporate-yacht-charter-miami.html", "Corporate charters"), ("private-sunset-cruise-miami.html", "Private sunset cruise"), ("new-years-eve-yacht-miami.html", "New Year's Eve on a yacht"), ("empire.html", "85' Empire II with Jacuzzi")],
-    service=("Art Basel Yacht Charter Miami", "Private yacht charters during Art Basel Miami Beach, December 2026. Licensed captain and crew included, regular prices from $1,500 for 4 hours.", "1500"),
+    service=("Art Basel Yacht Charter Miami", "Private yacht charters during Art Basel Miami Beach, December 2026. Licensed captain and crew included, regular prices from $1,000 for 4 hours.", "1000"),
 ))
 
 # ---------------------------------------------------------------- 4. New Year's Eve
@@ -334,18 +337,18 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="spring-break-yacht-miami",
     lang="en",
-    title="Spring Break Yacht Charter Miami 2027 | From $1,500",
-    desc="Your own private yacht for Miami Music Week and Ultra weekend, March 22 to 28, 2027. Captain and crew included. From $1,500 for 4 hours. Call or text.",
+    title="Spring Break Yacht Charter Miami 2027 | From $1,000",
+    desc="Your own private yacht for Miami Music Week and Ultra weekend, March 22 to 28, 2027. Captain and crew included. From $1,000 for 4 hours. Call or text.",
     h1="Spring Break Yacht Party in Miami",
     crumb="Spring Break",
-    lede="March in Miami is spring break, Miami Music Week and Ultra all at once. Get your group its own yacht instead of a ticket on a party boat: captain and crew included, from $1,500 for 4 hours.",
-    facts=[("Peak dates", "Miami Music Week Mar 22 to 28, 2027"), ("Starting at", "$1,500 / 4 hrs"), ("Booking", "Call or WhatsApp, 24/7")],
+    lede="March in Miami is spring break, Miami Music Week and Ultra all at once. Get your group its own yacht instead of a ticket on a party boat: captain and crew included, from $1,000 for 4 hours.",
+    facts=[("Peak dates", "Miami Music Week Mar 22 to 28, 2027"), ("Starting at", "$1,000 / 4 hrs"), ("Booking", "Call or WhatsApp, 24/7")],
     og=P["isabella_bay"][0],
     wa="Hi! I'd like to book a spring break yacht party in Miami. My date and group size:",
     body=f"""
 <h2>Your spring break boat, not a ticket</h2>
 <p>Every March the party boats in Miami sell tickets by the hundred. A private charter is a different day: one yacht, your group, your playlist on the speakers, a swim stop at the sandbar and a licensed captain and crew who handle everything else. You split the cost of the boat across the group rather than paying per head, and nobody you did not invite is on board.</p>
-<p>Same price as any other week. Every charter is 4 hours with captain and crew included, from $1,500 on the 25' Yamaha 255XD ($1,500 on the 50' Isabella) to $5,000 on the 85' Empire II.</p>
+<p>Same price as any other week. Every charter is 4 hours with captain and crew included, from $1,000 on the 50' Flybridge ($1,500 on the 25' Yamaha 255XD and the 50' Isabella) to $5,000 on the 85' Empire II.</p>
 
 <h2>The March calendar</h2>
 <ul>
@@ -376,7 +379,7 @@ PAGES.append(dict(
     gallery=["isabella_bay", "lchaim_swim", "axopar_speed", "anvera_loungers"],
     table=[("isabella", "Flybridge and swim platform for the sandbar stop"), ("azimut-lchaim", "Three decks for the biggest group"), ("anvera", "Open deck built for sun and music"), ("yamaha-255xd", "Fast jet boat for a small crew")],
     faq=[
-        ("How much is a spring break yacht in Miami?", "From $1,500 for 4 hours with captain and crew included, split however your group likes. The 50' Isabella is $1,500 and the 65' Azimut L'chaim is $3,000 for 4 hours."),
+        ("How much is a spring break yacht in Miami?", "From $1,000 for 4 hours with captain and crew included, split however your group likes. The 50' Isabella is $1,500 and the 65' Azimut L'chaim is $3,000 for 4 hours."),
         ("Do you raise prices for Ultra or Music Week?", "No. Spring break, Miami Music Week and Ultra use our regular prices. New Year's Eve and New Year's Day are priced separately."),
         ("Can we bring our own music?", "Yes. Bring your playlist. Every charter is private, so the speakers are yours for the 4 hours."),
         ("Can we swim?", "Yes. Nixon's Sandbar off Key Biscayne is the swim stop on most March charters, and the captain picks the spot for the day's wind and tide."),
@@ -384,19 +387,19 @@ PAGES.append(dict(
     ],
     cta=("Get your group's boat for March", "Spring break weekends go first. Call or WhatsApp and we'll hold the yacht for your date today."),
     related=[("yacht-party-miami.html", "Yacht parties"), ("party-boat-rental-miami.html", "Party boat rental"), ("sandbar-yacht-charter-miami.html", "Sandbar charter"), ("bachelor-party-yacht-miami.html", "Bachelor parties")],
-    service=("Spring Break Yacht Party Miami", "Private spring break and Miami Music Week yacht charters in Miami with licensed captain and crew included. From $1,500 for 4 hours.", "1500"),
+    service=("Spring Break Yacht Party Miami", "Private spring break and Miami Music Week yacht charters in Miami with licensed captain and crew included. From $1,000 for 4 hours.", "1000"),
 ))
 
 # ---------------------------------------------------------------- 6. Miami Grand Prix
 PAGES.append(dict(
     slug="miami-grand-prix-yacht-charter",
     lang="en",
-    title="Miami Grand Prix Yacht Charter | F1 Weekend from $1,500",
-    desc="Private yacht charters for Formula 1 Miami Grand Prix weekend in early May. Skip the superyacht broker: your own yacht with captain and crew, at regular prices from $1,500 for 4 hours, on Biscayne Bay.",
+    title="Miami Grand Prix Yacht Charter | F1 Weekend from $1,000",
+    desc="Private yacht charters for Formula 1 Miami Grand Prix weekend in early May. Skip the superyacht broker: your own yacht with captain and crew, at regular prices from $1,000 for 4 hours, on Biscayne Bay.",
     h1="Miami Grand Prix Yacht Charter",
     crumb="Miami Grand Prix",
-    lede="F1 weekend brings the world to Miami. Before or after the race, give your group the water: a private yacht with captain and crew, regular prices, from $1,500 for 4 hours.",
-    facts=[("Race weekend", "Early May 2027"), ("Starting at", "$1,500 / 4 hrs"), ("Booking", "Call or WhatsApp, 24/7")],
+    lede="F1 weekend brings the world to Miami. Before or after the race, give your group the water: a private yacht with captain and crew, regular prices, from $1,000 for 4 hours.",
+    facts=[("Race weekend", "Early May 2027"), ("Starting at", "$1,000 / 4 hrs"), ("Booking", "Call or WhatsApp, 24/7")],
     og=P["anvera_skyline"][0],
     wa="Hi! I'd like to book a yacht for Miami Grand Prix weekend. My date:",
     body=f"""
@@ -428,14 +431,14 @@ PAGES.append(dict(
     gallery=["anvera_skyline", "axopar_speed", "empire_deck", "aicon_bay"],
     table=[("empire", "The 85' Empire II with a jacuzzi, for hosting"), ("anvera", "The fastest-looking yacht in the fleet"), ("axopar-brabus", "Brabus-edition sport boat, twin outboards"), ("aicon", "Flybridge lounge and salon dining"), ("azimut-lchaim", "Three decks for a bigger group")],
     faq=[
-        ("Do prices go up for Grand Prix weekend?", "No. Grand Prix weekend uses our regular prices, from $1,500 for 4 hours with captain and crew included. New Year's Eve and New Year's Day are priced separately."),
+        ("Do prices go up for Grand Prix weekend?", "No. Grand Prix weekend uses our regular prices, from $1,000 for 4 hours with captain and crew included. New Year's Eve and New Year's Day are priced separately."),
         ("Can we charter by the hour or for a full day?", "Every charter is 4 hours. Book two slots on different days if you want the water twice over the weekend."),
         ("How far is the dock from the circuit?", "The Autodrome is in Miami Gardens, north of the city. Our dock is on the Miami River downtown, so plan a charter for a different part of the day than the race sessions."),
         ("Can we host clients on board?", "Yes. The larger yachts have an aft deck table, a salon and a flybridge, and the crew takes care of your guests."),
     ],
     cta=("Book the boat for race weekend", "F1 week fills early across the city. Call or WhatsApp and we'll hold the yacht for your date today."),
     related=[("corporate-yacht-charter-miami.html", "Corporate charters"), ("star-island-boat-tour-miami.html", "Star Island boat tour"), ("art-basel-yacht-charter-miami.html", "Art Basel week"), ("anvera.html", "62' Anvera")],
-    service=("Miami Grand Prix Yacht Charter", "Private yacht charters for Formula 1 Miami Grand Prix weekend with licensed captain and crew included. Regular prices from $1,500 for 4 hours.", "1500"),
+    service=("Miami Grand Prix Yacht Charter", "Private yacht charters for Formula 1 Miami Grand Prix weekend with licensed captain and crew included. Regular prices from $1,000 for 4 hours.", "1000"),
 ))
 
 # ---------------------------------------------------------------- 7. Before or after your cruise
@@ -443,17 +446,17 @@ PAGES.append(dict(
     slug="yacht-charter-before-cruise-miami",
     lang="en",
     title="Yacht Charter Before or After Your Cruise | PortMiami",
-    desc="Sailing from PortMiami? Spend the day before or after your cruise on a private yacht. Board minutes from downtown, cruise Star Island and the skyline with captain and crew, from $1,500 for 4 hours.",
+    desc="Sailing from PortMiami? Spend the day before or after your cruise on a private yacht. Board minutes from downtown, cruise Star Island and the skyline with captain and crew, from $1,000 for 4 hours.",
     h1="A Private Yacht Day Before or After Your Cruise",
     crumb="Before Your Cruise",
-    lede="Flying in a day early or staying a day after your cruise? Four hours on a private yacht turns the layover into the best part of the trip. Captain and crew included, from $1,500.",
-    facts=[("Starting at", "$1,500 / 4 hrs"), ("Dock", "Miami River, minutes from downtown"), ("Booking", "Call or WhatsApp, 24/7")],
+    lede="Flying in a day early or staying a day after your cruise? Four hours on a private yacht turns the layover into the best part of the trip. Captain and crew included, from $1,000.",
+    facts=[("Starting at", "$1,000 / 4 hrs"), ("Dock", "Miami River, minutes from downtown"), ("Booking", "Call or WhatsApp, 24/7")],
     og=P["anvera_brickell"][0],
     wa="Hi! I'm in Miami before/after a cruise and I'd like to book a yacht. My date:",
     body=f"""
 <h2>The day the cruise itinerary leaves empty</h2>
 <p>Most cruise lines tell you to arrive in Miami the day before you sail, and plenty of ships dock back early on the last morning. That leaves a day in Miami that most people spend in a hotel lobby. A private charter is the better answer: board a yacht a short ride from PortMiami, cruise the skyline and the celebrity islands, swim at the sandbar and be back on land with the whole evening ahead of you.</p>
-<p>Every charter is 4 hours with a licensed captain and crew included, from $1,500. You bring the group; we bring the boat and the bay.</p>
+<p>Every charter is 4 hours with a licensed captain and crew included, from $1,000. You bring the group; we bring the boat and the bay.</p>
 
 <h2>Where the yacht day fits</h2>
 <ul>
@@ -491,7 +494,7 @@ PAGES.append(dict(
     ],
     cta=("Book the day around your cruise", "Pre-cruise afternoons book up with the ship schedules. Call or WhatsApp and we'll hold the boat for your date today."),
     related=[("star-island-boat-tour-miami.html", "Star Island boat tour"), ("yacht-rental-brickell.html", "Brickell and Downtown"), ("family-yacht-charter-miami.html", "Family charters"), ("sandbar-yacht-charter-miami.html", "Sandbar charter")],
-    service=("Pre-Cruise and Post-Cruise Yacht Charter Miami", "Private 4-hour yacht charters for cruise passengers with a day in Miami before or after sailing from PortMiami. Licensed captain and crew included. From $1,500.", "1500"),
+    service=("Pre-Cruise and Post-Cruise Yacht Charter Miami", "Private 4-hour yacht charters for cruise passengers with a day in Miami before or after sailing from PortMiami. Licensed captain and crew included. From $1,000.", "1000"),
 ))
 
 # ---------------------------------------------------------------- 8. Photoshoot
@@ -499,11 +502,11 @@ PAGES.append(dict(
     slug="yacht-photoshoot-miami",
     lang="en",
     title="Yacht Photoshoot Miami | Rent a Yacht for Photo &amp; Video",
-    desc="Rent a private yacht in Miami for a photoshoot, video shoot or content day. Commercial shoots welcome. Skyline, Star Island and open-water backdrops, captain and crew included, from $1,500 for 4 hours.",
+    desc="Rent a private yacht in Miami for a photoshoot, video shoot or content day. Commercial shoots welcome. Skyline, Star Island and open-water backdrops, captain and crew included, from $1,000 for 4 hours.",
     h1="Yacht Photoshoot &amp; Video Shoot Rental in Miami",
     crumb="Photoshoots",
-    lede="Book a private yacht as your set. Brand shoots, music videos, content days and personal sessions are all welcome, with a captain who positions the boat for the shot. From $1,500 for 4 hours.",
-    facts=[("Starting at", "$1,500 / 4 hrs"), ("Shoots", "Commercial photo &amp; video welcome"), ("Booking", "Call or WhatsApp, 24/7")],
+    lede="Book a private yacht as your set. Brand shoots, music videos, content days and personal sessions are all welcome, with a captain who positions the boat for the shot. From $1,000 for 4 hours.",
+    facts=[("Starting at", "$1,000 / 4 hrs"), ("Shoots", "Commercial photo &amp; video welcome"), ("Booking", "Call or WhatsApp, 24/7")],
     og=P["lchaim_sunpad"][0],
     wa="Hi! I'd like to rent a yacht for a photo/video shoot in Miami. My date:",
     body=f"""
@@ -542,25 +545,25 @@ PAGES.append(dict(
     table=[("empire", "Jacuzzi, salon and master cabin on the 85' Empire II"), ("azimut-lchaim", "Three decks, bow sunpad facing downtown"), ("anvera", "Modern open deck and fold-down terraces"), ("isabella", "Flybridge and bow sunpad with the skyline behind"), ("axopar-brabus", "Brabus sport boat for action shots")],
     faq=[
         ("Can we do a commercial photo or video shoot on board?", "Yes. Commercial photo and video shoots are welcome, including brand campaigns, music videos and creator content. Tell us the plan when you book."),
-        ("How much does a yacht rental for a photoshoot cost?", "The same as any charter: from $1,500 for 4 hours with captain and crew included, up to $5,000 for the 85' Empire II."),
+        ("How much does a yacht rental for a photoshoot cost?", "The same as any charter: from $1,000 for 4 hours with captain and crew included, up to $5,000 for the 85' Empire II."),
         ("Can the captain position the boat for specific shots?", "Yes. Share the shot list and the captain will hold the boat for the skyline, the islands or open water as the light allows."),
         ("Is 4 hours enough for a shoot?", "Every charter is 4 hours, which covers two or three locations and a golden-hour finish. Book two charters on separate days for a bigger production."),
     ],
     cta=("Book your yacht as a set", "Golden-hour slots go first. Call or WhatsApp with your shoot date and we'll hold the boat today."),
     related=[("private-sunset-cruise-miami.html", "Private sunset cruise"), ("proposal-yacht-charter-miami.html", "Proposals and anniversaries"), ("empire.html", "85' Empire II with Jacuzzi"), ("azimut-lchaim.html", "65' Azimut L'chaim")],
-    service=("Yacht Photoshoot and Video Shoot Rental Miami", "Private yacht rental in Miami for commercial and personal photo and video shoots. Licensed captain and crew included. From $1,500 for 4 hours.", "1500"),
+    service=("Yacht Photoshoot and Video Shoot Rental Miami", "Private yacht rental in Miami for commercial and personal photo and video shoots. Licensed captain and crew included. From $1,000 for 4 hours.", "1000"),
 ))
 
 # ---------------------------------------------------------------- 9. Family
 PAGES.append(dict(
     slug="family-yacht-charter-miami",
     lang="en",
-    title="Family Yacht Charter Miami | Kids Welcome, from $1,500",
-    desc="Private family yacht charters in Miami with children welcome and children's life jackets on board. Captain and crew included, calm Biscayne Bay routes, a sandbar swim stop, from $1,500 for 4 hours.",
+    title="Family Yacht Charter Miami | Kids Welcome, from $1,000",
+    desc="Private family yacht charters in Miami with children welcome and children's life jackets on board. Captain and crew included, calm Biscayne Bay routes, a sandbar swim stop, from $1,000 for 4 hours.",
     h1="Family Yacht Charter in Miami",
     crumb="Family Charters",
-    lede="A private boat day the whole family can do: children welcome, children's life jackets on board, a licensed captain and crew, and calm bay water with a swim stop. From $1,500 for 4 hours.",
-    facts=[("Starting at", "$1,500 / 4 hrs"), ("Kids", "Welcome, life jackets on board"), ("Booking", "Call or WhatsApp, 24/7")],
+    lede="A private boat day the whole family can do: children welcome, children's life jackets on board, a licensed captain and crew, and calm bay water with a swim stop. From $1,000 for 4 hours.",
+    facts=[("Starting at", "$1,000 / 4 hrs"), ("Kids", "Welcome, life jackets on board"), ("Booking", "Call or WhatsApp, 24/7")],
     og=P["isabella_bay"][0],
     wa="Hi! I'd like to book a family yacht charter in Miami. Our date and ages of the kids:",
     body=f"""
@@ -601,22 +604,22 @@ PAGES.append(dict(
         ("Do you have life jackets for kids?", "Yes. Children's life jackets are on board. Tell us the ages of the children when you book so the crew has the right ones ready."),
         ("Is the water rough?", "Charters run on Biscayne Bay, which is sheltered from the open ocean by Miami Beach and Key Biscayne. The captain picks the route for the day's conditions."),
         ("Is there a bathroom on board?", "The 50' Isabella, 65' Azimut L'chaim and 85' Empire II have a bathroom below deck. Ask when you book and we will match the boat to your group."),
-        ("How much does a family charter cost?", "From $1,500 for 4 hours with captain and crew included, for the whole boat rather than per person."),
+        ("How much does a family charter cost?", "From $1,000 for 4 hours with captain and crew included, for the whole boat rather than per person."),
     ],
     cta=("Plan the family's boat day", "Tell us the date and the ages of the kids. Call or WhatsApp and we'll match the boat and hold it today."),
     related=[("sandbar-yacht-charter-miami.html", "Sandbar charter"), ("yacht-charter-before-cruise-miami.html", "Before or after your cruise"), ("birthday-yacht-party-miami.html", "Birthday parties"), ("what-to-bring-yacht-charter-miami.html", "What to bring")],
-    service=("Family Yacht Charter Miami", "Private family yacht charters in Miami with children welcome and children's life jackets on board. Licensed captain and crew included. From $1,500 for 4 hours.", "1500"),
+    service=("Family Yacht Charter Miami", "Private family yacht charters in Miami with children welcome and children's life jackets on board. Licensed captain and crew included. From $1,000 for 4 hours.", "1000"),
 ))
 
 # ---------------------------------------------------------------- 10. Wedding
 PAGES.append(dict(
     slug="wedding-yacht-charter-miami",
     lang="en",
-    title="Wedding Yacht Rental Miami [2026] | Private From $1,500",
-    desc="Say I do on the water. Private wedding yacht charters in Miami with captain and crew included. 4 hours from $1,500 on the 50' Isabella. Text us today.",
+    title="Wedding Yacht Rental Miami [2026] | Private From $1,000",
+    desc="Say I do on the water. Private wedding yacht charters in Miami with captain and crew. 4 hours from $1,000. The 50' Isabella is $1,500.",
     h1="Wedding Yacht Rentals in Miami",
     crumb="Weddings",
-    lede="Wedding yacht rentals in Miami can hold the ceremony, the cruise, or both. Ceremonies on board are welcome. You bring the officiant. The 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000 for 4 hours, with captain and crew included. The charter leaves from the Miami River dock.",
+    lede="Wedding yacht rentals in Miami can hold the ceremony, the cruise, or both. Ceremonies on board are welcome. You bring the officiant. The 50' Flybridge is $1,000, the 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000 for 4 hours, with captain and crew included. The charter leaves from the Miami River dock.",
     facts=[("50' Isabella", "$1,500"), ("75' Aicon", "$3,500"), ("85' Empire II", "$5,000")],
     og=P["aicon_table"][0],
     wa="Hi! I'd like to plan a wedding ceremony on a yacht in Miami. Our date:",
@@ -655,20 +658,20 @@ PAGES.append(dict(
     gallery=["aicon_table", "empire_salon", "isabella_bow", "empire_deck"],
     table=[("isabella", "Flybridge, bow, and a salon"), ("aicon", "Teak salon with a dining table"), ("empire", "Salon, aft dining deck, bow sunpads, and a jacuzzi")],
     faq=[
-        ("How much is a wedding yacht in Miami?", "The 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. Each rate is for 4 hours and includes the captain, crew, fuel, taxes and fees."),
+        ("How much is a wedding yacht in Miami?", "The 50' Flybridge is $1,000, the 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. The 50' Flybridge includes a licensed captain and mate, fuel, ice and water. The Isabella, Aicon and Empire II rates include the captain, crew, fuel, taxes and fees."),
         ("What is included in the price?", "The captain, the crew, fuel, taxes and fees, ice, towels, floaties and a Bluetooth sound system. The published rate is for 4 hours. Jet skis are $150 extra on regular dates."),
         ("Can we bring drinks, and is there ice?", "Ice, towels, floaties and a Bluetooth sound system are included on the 50' Isabella, the 75' Aicon and the 85' Empire II. Guests may bring alcohol on the 50' Isabella. For the 75' Aicon and the 85' Empire II, ask about bringing drinks when you book. We will only tell you what is actually on that yacht."),
         ("Where do we leave from?", "From 668 NW North River Dr, Miami, FL 33136, for the 50' Isabella, the 75' Aicon and the 85' Empire II. That is the Miami River dock, about 10 minutes from Brickell and about 15 minutes from Miami Beach. We do not pick up at another marina."),
         ("Can we hold the ceremony on the yacht?", "Yes. Wedding ceremonies on board are welcome. You bring the officiant. Tell us the plan when you book so the captain can hold the boat for it."),
-        ("Do you offer wedding yacht rentals for a ceremony and a cruise?", "Yes. You can hold the ceremony on board, use the charter for the cruise after, or both. You bring the officiant. The 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000 for 4 hours, with captain and crew included."),
-        ("Do you offer wedding packages?", "No. We charter the whole yacht with captain and crew at the flat boat price for 4 hours. The 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000, with fuel, taxes and fees included. We do not bundle catering, an officiant, or a planner. See the add-ons page for what is included and how to ask about anything else."),
+        ("Do you offer wedding yacht rentals for a ceremony and a cruise?", "Yes. You can hold the ceremony on board, use the charter for the cruise after, or both. You bring the officiant. The 50' Flybridge is $1,000, the 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000 for 4 hours, with captain and crew included."),
+        ("Do you offer wedding packages?", "No. We charter the whole yacht with captain and crew at the flat boat price for 4 hours. The 50' Flybridge is $1,000, the 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. The 50' Flybridge includes a licensed captain and mate, fuel, ice and water. The Isabella, Aicon and Empire II include fuel, taxes and fees. We do not bundle catering, an officiant, or a planner. See the add-ons page for what is included and how to ask about anything else."),
         ("Can we have our wedding reception on a yacht in Miami?", "Yes. Use the charter for the cruise after a ceremony on land, or for the reception hours themselves. It is the same private charter and the same 4 hour price. The plan for that cruise is on the wedding reception page."),
         ("Is a yacht wedding cruise different from a regular charter?", "The boat, the dock, the captain and crew, and the price are the same as any other charter on these three yachts. What changes is the plan you tell us when you book: where the ceremony sits in the hours, whether a photographer is coming, and whether you want the last hour in sunset light. It is still one private charter."),
         ("How far ahead should we book a wedding charter?", "Call or WhatsApp as soon as you have a date. We check live availability while you're on the line and can hold the yacht the same day. Weekends, sunset slots and event weeks fill first."),
     ],
     cta=("Check a date", "Call or WhatsApp (787) 664-5040. We answer 24 hours a day, in English and Spanish."),
     related=[("wedding-reception-yacht-miami.html", "Wedding receptions"), ("proposal-yacht-charter-miami.html", "Proposals and anniversaries"), ("yacht-photoshoot-miami.html", "Photoshoots on board"), ("private-sunset-cruise-miami.html", "Private sunset cruise")],
-    service=("Wedding Yacht Rentals Miami", "Wedding yacht rentals in Miami, private charter. Ceremonies on board welcome. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours.", "1500"),
+    service=("Wedding Yacht Rentals Miami", "Wedding yacht rentals in Miami, private charter. Ceremonies on board welcome. 50' Flybridge $1,000, 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours.", "1000"),
 ))
 
 
@@ -677,17 +680,17 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="wedding-reception-yacht-miami",
     lang="en",
-    title="Wedding Reception on a Yacht Miami | From $1,500",
-    desc="Wedding reception on a yacht in Miami after a ceremony on land. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours.",
+    title="Wedding Reception on a Yacht Miami | From $1,000",
+    desc="Wedding reception on a yacht in Miami after a ceremony on land. 50' Flybridge $1,000, 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours.",
     h1="Wedding Reception on a Yacht in Miami",
     crumb="Wedding Receptions",
-    lede="This page is the celebration, not the vows. A wedding reception on a yacht in Miami is a private charter after a ceremony on land, or a rehearsal dinner, a bridal outing, or a farewell cruise. The 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000 for 4 hours, with captain and crew included.",
+    lede="This page is the celebration, not the vows. A wedding reception on a yacht in Miami is a private charter after a ceremony on land, or a rehearsal dinner, a bridal outing, or a farewell cruise. The 50' Flybridge is $1,000, the 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000 for 4 hours, with captain and crew included.",
     facts=[("50' Isabella", "$1,500"), ("75' Aicon", "$3,500"), ("85' Empire II", "$5,000")],
     og=P["empire_deck"][0],
     wa="Hi! I'd like to plan a wedding reception on a yacht in Miami. Our date:",
     body="""<h2>The celebration, not the vows</h2>
 <p>A wedding reception on a yacht in Miami is the time on the water after the ceremony, or a cruise you book because the vows are happening somewhere else. The yacht is private. A licensed captain and crew come with it. You board at 668 NW North River Dr on the Miami River, about 10 minutes from Brickell and about 15 minutes from Miami Beach, and the charter ends at that same dock. We do not pick up at a second marina, a hotel, or the place where the ceremony was held.</p>
-<p>If the vows themselves belong on the boat, with an officiant you bring, that plan lives on another page: <a href="/experiences/wedding-yacht-charter-miami">wedding yacht rentals in Miami</a>. This page starts later in the day. It is the reception cruise, the night before, or a bridal outing that is not the ceremony. The price is the yacht, not a bundle of vendors. The 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000, each for 4 hours. That rate includes the captain, the crew, fuel, taxes and fees.</p>
+<p>If the vows themselves belong on the boat, with an officiant you bring, that plan lives on another page: <a href="/experiences/wedding-yacht-charter-miami">wedding yacht rentals in Miami</a>. This page starts later in the day. It is the reception cruise, the night before, or a bridal outing that is not the ceremony. The price is the yacht, not a bundle of vendors. The 50' Flybridge is $1,000, the 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000, each for 4 hours. The Isabella, Aicon and Empire II rates include the captain, the crew, fuel, taxes and fees. The 50' Flybridge includes a licensed captain and mate, fuel, ice and water.</p>
 <p>Couples use it in a few plain ways. Some finish a ceremony on land and come straight to the dock. Some keep the reception dinner at a venue and use the yacht for the hours around sunset. Some want only the boat: boarding, a ride through the bay, and a return to the river. Tell us which of those you mean when you call. The captain plans the hours around that, the same way any other private charter is planned.</p>
 
 <h2>Reception cruise after a ceremony on land</h2>
@@ -743,7 +746,7 @@ PAGES.append(dict(
     gallery=["empire_deck", "aicon_table", "isabella_fly", "isabella_bow"],
     table=[("isabella", "Flybridge, bow, and a salon. Guests may bring alcohol."), ("aicon", "Teak salon with a dining table beside the helm seats."), ("empire", "Salon, aft dining deck, bow sunpads, and a jacuzzi on board.")],
     faq=[
-        ("How much is a wedding reception on a yacht in Miami?", "The 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. Each rate is for 4 hours and includes the captain, crew, fuel, taxes and fees. The price does not change because the day is a wedding."),
+        ("How much is a wedding reception on a yacht in Miami?", "The 50' Flybridge is $1,000, the 50' Isabella is $1,500, the 75' Aicon is $3,500, and the 85' Empire II is $5,000. The 50' Flybridge includes a licensed captain and mate, fuel, ice and water. The Isabella, Aicon and Empire II rates include the captain, crew, fuel, taxes and fees. The price does not change because the day is a wedding."),
         ("Can we have our wedding reception on a yacht in Miami?", "Yes. Book the yacht for the cruise after a ceremony on land, or for the reception hours themselves. It is a private charter with captain and crew, boarding at 668 NW North River Dr on the Miami River. We do not pick up at the venue."),
         ("Is a reception cruise different from a ceremony on board?", "The yacht, the dock, the captain and crew, and the price are the same. The ceremony page, wedding yacht rentals in Miami, is for vows on the boat with an officiant you bring. This page is for the celebration when the vows are on land, or for a rehearsal dinner cruise, a bridal outing, or a farewell cruise."),
         ("Can the charter be a rehearsal dinner or a farewell cruise?", "Yes. It is the same private charter, not a separate package. We do not set out a catering package. Tell us what you want to bring when you book and we will say what fits on the yacht you choose. You still board at 668 NW North River Dr."),
@@ -751,25 +754,25 @@ PAGES.append(dict(
     ],
     cta=("Check a date", "Call or WhatsApp (787) 664-5040. We answer 24 hours a day, in English and Spanish."),
     related=[("wedding-yacht-charter-miami.html", "Wedding ceremonies"), ("miami-yacht-rental-prices.html", "Prices"), ("private-sunset-cruise-miami.html", "Sunset cruises"), ("isabella.html", "50' Isabella")],
-    service=("Wedding reception on a yacht in Miami", "Wedding reception on a yacht in Miami after a ceremony on land. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours.", "1500"),
+    service=("Wedding reception on a yacht in Miami", "Wedding reception on a yacht in Miami after a ceremony on land. 50' Flybridge $1,000, 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours.", "1000"),
 ))
 
 # ---------------------------------------------------------------- 11. Quinceañera
 PAGES.append(dict(
     slug="quinceanera-yacht-party-miami",
     lang="en",
-    title="Quinceañera Yacht Party Miami | Private From $1,500",
-    desc="Celebrate a quinceañera on a private yacht in Miami. The whole boat is yours, captain and crew included. From $1,500 for 4 hours. Call or WhatsApp.",
+    title="Quinceañera Yacht Party Miami | Private From $1,000",
+    desc="Celebrate a quinceañera on a private yacht in Miami. The whole boat is yours, captain and crew included. From $1,000 for 4 hours. Call or WhatsApp.",
     h1="Quinceañera Yacht Party in Miami",
     crumb="Quinceañera",
-    lede="A quince on the water: the whole yacht for the family, the skyline and the bay for the photos, and a captain and crew who handle the boat. We speak Spanish and English. From $1,500 for 4 hours.",
-    facts=[("Starting at", "$1,500 / 4 hrs"), ("Team", "Spanish &amp; English"), ("Booking", "Call or WhatsApp, 24/7")],
+    lede="A quince on the water: the whole yacht for the family, the skyline and the bay for the photos, and a captain and crew who handle the boat. We speak Spanish and English. From $1,000 for 4 hours.",
+    facts=[("Starting at", "$1,000 / 4 hrs"), ("Team", "Spanish &amp; English"), ("Booking", "Call or WhatsApp, 24/7")],
     og=P["lchaim_bow"][0],
     wa="Hi! I'd like to plan a quinceañera yacht party in Miami. Our date:",
     body=f"""
 <h2>La fiesta de quince, en yate</h2>
 <p>Miami families have been celebrating quinceañeras on the water for years, and it is easy to see why: the dress on the bow, the skyline behind the photos, the whole family on one deck and nobody else on board. A private charter gives you the boat for 4 hours with a licensed captain and crew, and a team that plans it with you in Spanish or English.</p>
-<p>The same goes for a sweet sixteen or any milestone birthday. From $1,500 for the whole boat, up to the 85' Empire II with its jacuzzi at $5,000.</p>
+<p>The same goes for a sweet sixteen or any milestone birthday. From $1,000 for the whole boat, up to the 85' Empire II with its jacuzzi at $5,000.</p>
 
 <h2>How the day runs</h2>
 <ul>
@@ -801,7 +804,7 @@ PAGES.append(dict(
     gallery=["lchaim_bow", "aicon_fly", "lchaim_dining", "empire_deck"],
     table=[("azimut-lchaim", "Three decks and a bow for the photos"), ("aicon", "Flybridge lounge and teak salon"), ("empire", "Jacuzzi, salon and dining table"), ("isabella", "Flybridge yacht with a bow sunpad")],
     faq=[
-        ("How much does a quinceañera yacht party cost in Miami?", "From $1,500 for 4 hours for the whole boat with captain and crew included. The 65' Azimut L'chaim is $3,000, the 75' Aicon is $3,500 and the 85' Empire II is $5,000 for 4 hours."),
+        ("How much does a quinceañera yacht party cost in Miami?", "From $1,000 for 4 hours for the whole boat with captain and crew included. The 65' Azimut L'chaim is $3,000, the 75' Aicon is $3,500 and the 85' Empire II is $5,000 for 4 hours."),
         ("Do you speak Spanish?", "Yes. Our team books and runs charters in Spanish and English. Call or WhatsApp in either language."),
         ("Can we bring a photographer and decorations for the photos?", "Photo and video on board are welcome and the captain positions the boat for the shots. Tell us what you plan to bring when you book and we will confirm what works on the boat you choose."),
         ("Can we play our own music?", "Yes. The charter is private, so the speakers are yours for the 4 hours."),
@@ -809,25 +812,25 @@ PAGES.append(dict(
     ],
     cta=("Plan the quince on the water", "Saturday sunset slots go first. Call or WhatsApp, in Spanish or English, and we'll hold the yacht for your date today."),
     related=[("fiesta-en-yate-miami.html", "Fiestas en yate (español)"), ("birthday-yacht-party-miami.html", "Birthday parties"), ("family-yacht-charter-miami.html", "Family charters"), ("yacht-photoshoot-miami.html", "Photoshoots on board")],
-    service=("Quinceañera Yacht Party Miami", "Private quinceañera and sweet sixteen yacht parties in Miami with licensed captain and crew included. Spanish-speaking team. From $1,500 for 4 hours.", "1500"),
+    service=("Quinceañera Yacht Party Miami", "Private quinceañera and sweet sixteen yacht parties in Miami with licensed captain and crew included. Spanish-speaking team. From $1,000 for 4 hours.", "1000"),
 ))
 
 # ---------------------------------------------------------------- 12. Fiesta en yate (ES)
 PAGES.append(dict(
     slug="fiesta-en-yate-miami",
     lang="es",
-    title="Fiesta en Yate en Miami | Desde $1,500 con Capitán",
-    desc="Fiesta en yate privado en Miami: cumpleaños, despedidas de soltera y soltero, quinceañeras y celebraciones. El yate completo para su grupo, capitán y tripulación incluidos, atención en español, desde $1,500 por 4 horas.",
+    title="Fiesta en Yate en Miami | Desde $1,000 con Capitán",
+    desc="Fiesta en yate privado en Miami: cumpleaños, despedidas de soltera y soltero, quinceañeras y celebraciones. El yate completo para su grupo, capitán y tripulación incluidos, atención en español, desde $1,000 por 4 horas.",
     h1="Fiesta en Yate en Miami",
     crumb="Fiesta en yate",
-    lede="El yate completo para su grupo: cumpleaños, despedidas de soltera y soltero, quinceañeras o cualquier celebración. Capitán y tripulación incluidos, atención en español, desde $1,500 por 4 horas.",
-    facts=[("Desde", "$1,500 / 4 horas"), ("Equipo", "Atención en español"), ("Reservas", "Llamada o WhatsApp, 24/7")],
+    lede="El yate completo para su grupo: cumpleaños, despedidas de soltera y soltero, quinceañeras o cualquier celebración. Capitán y tripulación incluidos, atención en español, desde $1,000 por 4 horas.",
+    facts=[("Desde", "$1,000 / 4 horas"), ("Equipo", "Atención en español"), ("Reservas", "Llamada o WhatsApp, 24/7")],
     og=P["lchaim_crew"][0],
     wa="¡Hola! Quiero organizar una fiesta en yate en Miami. Mi fecha:",
     body=f"""
 <h2>Su fiesta, su yate, su gente</h2>
 <p>Una fiesta en yate en Miami no tiene que ser un barco con boletos y cien desconocidos. Con nosotros el yate es suyo: su grupo, su música en los altavoces, su ruta por la bahía de Biscayne y un capitán y tripulación con licencia que se ocupan del barco. Usted celebra; nosotros navegamos.</p>
-<p>Reservamos y atendemos en español. Todos los paseos son de 4 horas con capitán y tripulación incluidos, desde $1,500 en el Yamaha 255XD de 25' ($1,500 en el Isabella de 50') hasta $5,000 en el Empire II de 85' con jacuzzi.</p>
+<p>Reservamos y atendemos en español. Todos los paseos son de 4 horas con capitán y tripulación incluidos, desde $1,000 en el 50' Flybridge ($1,500 en el Yamaha 255XD de 25' y el Isabella de 50') hasta $5,000 en el Empire II de 85' con jacuzzi.</p>
 
 <h2>Celebraciones que organizamos</h2>
 <ul>
@@ -854,12 +857,12 @@ PAGES.append(dict(
 
 <h2>Yates para una fiesta</h2>
 {{TABLE}}
-<p>Vea la <a href="yacht.html">flota completa de 8 yates</a>, compare precios en la <a href="miami-yacht-rental-prices.html">guía de precios</a> o lea sobre el <a href="alquiler-de-yates-miami.html">alquiler de yates en Miami</a> en español.</p>
+<p>Vea la <a href="yacht.html">flota completa de 9 yates</a>, compare precios en la <a href="miami-yacht-rental-prices.html">guía de precios</a> o lea sobre el <a href="alquiler-de-yates-miami.html">alquiler de yates en Miami</a> en español.</p>
 """,
     gallery=["lchaim_crew", "isabella_bay", "lchaim_dining", "empire_hero"],
     table=[("isabella", "Flybridge y plataforma de baño para la parada en el sandbar"), ("azimut-lchaim", "Tres cubiertas para el grupo grande"), ("aicon", "Flybridge con cojines naranja y salón de teca"), ("empire", "Jacuzzi a bordo, salón y comedor")],
     faq=[
-        ("¿Cuánto cuesta una fiesta en yate en Miami?", "Desde $1,500 por 4 horas por el yate completo, con capitán y tripulación incluidos. El Isabella de 50' cuesta $1,500, el Azimut L'chaim de 65' $3,000, el Aicon de 75' $3,500 y el Empire II de 85' con jacuzzi $5,000, siempre por 4 horas."),
+        ("¿Cuánto cuesta una fiesta en yate en Miami?", "Desde $1,000 por 4 horas por el yate completo, con capitán y tripulación incluidos. El Isabella de 50' cuesta $1,500, el Azimut L'chaim de 65' $3,000, el Aicon de 75' $3,500 y el Empire II de 85' con jacuzzi $5,000, siempre por 4 horas."),
         ("¿Atienden en español?", "Sí. Reservamos y atendemos en español y en inglés, por llamada o WhatsApp, las 24 horas."),
         ("¿Podemos llevar nuestra música?", "Sí. El paseo es privado, así que los altavoces son suyos durante las 4 horas."),
         ("¿Desde dónde sale el yate?", "Desde nuestro muelle en 668 NW N River Dr, en el río Miami, a unos 10 minutos de Brickell y 15 de Miami Beach."),
@@ -867,7 +870,7 @@ PAGES.append(dict(
     ],
     cta=("Reserve la fecha de su fiesta", "Los sábados y los atardeceres se llenan primero. Llame o escriba por WhatsApp y apartamos el yate para su fecha hoy."),
     related=[("alquiler-de-yates-miami.html", "Alquiler de yates en Miami"), ("quinceanera-yacht-party-miami.html", "Quinceañeras en yate"), ("yacht-party-miami.html", "Yacht parties (English)"), ("miami-yacht-rental-prices.html", "Precios")],
-    service=("Fiesta en Yate en Miami", "Fiestas privadas en yate en Miami: cumpleaños, despedidas de soltera y soltero, quinceañeras y celebraciones. Capitán y tripulación incluidos, atención en español. Desde $1,500 por 4 horas.", "1500"),
+    service=("Fiesta en Yate en Miami", "Fiestas privadas en yate en Miami: cumpleaños, despedidas de soltera y soltero, quinceañeras y celebraciones. Capitán y tripulación incluidos, atención en español. Desde $1,000 por 4 horas.", "1000"),
     hreflang_group="party",
 ))
 
@@ -875,18 +878,18 @@ PAGES.append(dict(
 PAGES.append(dict(
     slug="aluguel-de-iate-em-miami",
     lang="pt-BR",
-    title="Aluguel de Iate em Miami desde $1,500 | Capitão Incluso",
-    desc="Aluguel de iate e lancha em Miami com capitão e tripulação inclusos. Frota de 8 embarcações de 25 a 85 pés, passeios privativos de 4 horas pela Biscayne Bay, Star Island e o skyline, a partir de $1,500. Atendimento em inglês e espanhol.",
+    title="Aluguel de Iate em Miami desde $1,000 | Capitão Incluso",
+    desc="Aluguel de iate e lancha em Miami com capitão e tripulação inclusos. Frota de 9 embarcações de 25 a 85 pés, passeios privativos de 4 horas pela Biscayne Bay, Star Island e o skyline, a partir de $1,000. Atendimento em inglês e espanhol.",
     h1="Aluguel de Iate em Miami",
     crumb="Aluguel de iate",
-    lede="Iates e lanchas privativas em Miami com capitão e tripulação inclusos, a partir de $1,500 por 4 horas. Saída do Miami River, a 10 minutos de Brickell e 15 de Miami Beach.",
-    facts=[("A partir de", "$1,500 / 4 horas"), ("Frota", "8 embarcações, 25 a 85 pés"), ("Reservas", "Ligação ou WhatsApp, 24 horas")],
+    lede="Iates e lanchas privativas em Miami com capitão e tripulação inclusos, a partir de $1,000 por 4 horas. Saída do Miami River, a 10 minutos de Brickell e 15 de Miami Beach.",
+    facts=[("A partir de", "$1,000 / 4 horas"), ("Frota", "9 embarcações, 25 a 85 pés"), ("Reservas", "Ligação ou WhatsApp, 24 horas")],
     og=P["lchaim_fisher"][0],
     wa="Olá! Quero alugar um iate em Miami. / Hi! I'd like to rent a yacht in Miami. Date:",
     body=f"""
 <h2>O passeio de iate em Miami, do jeito certo</h2>
 <p>Alugar um iate em Miami é o programa que transforma a viagem: a Biscayne Bay, as mansões de Star Island, o skyline de Brickell e uma parada para nadar na água clara do sandbar, tudo em um passeio privativo de 4 horas. Nenhum passeio é compartilhado: o barco é do seu grupo, com capitão e tripulação licenciados inclusos no preço.</p>
-<p>A frota tem 8 embarcações, de uma lancha a jato Yamaha de 25 pés até o Empire II de 85 pés com jacuzzi a bordo. O preço vai de $1,500 a $5,000 por 4 horas, sem plataforma e sem comissão de intermediário. A equipe atende em inglês e espanhol pelo WhatsApp e por telefone.</p>
+<p>A frota tem 9 embarcações, de uma lancha a jato Yamaha de 25 pés até o Empire II de 85 pés com jacuzzi a bordo. O preço vai de $1,000 a $5,000 por 4 horas, sem plataforma e sem comissão de intermediário. A equipe atende em inglês e espanhol pelo WhatsApp e por telefone.</p>
 
 <h2>Para onde o passeio vai</h2>
 <ul>
@@ -919,7 +922,7 @@ PAGES.append(dict(
     gallery=["lchaim_fisher", "isabella_bay", "empire_hero", "anvera_skyline"],
     table=[("empire", "Empire II de 85 pés com jacuzzi a bordo"), ("aicon", "Flybridge com almofadas laranja e salão de teca"), ("azimut-lchaim", "Três conveses para grupos grandes"), ("anvera", "Convés aberto, design italiano"), ("azimut", "Flybridge com teto rígido"), ("isabella", "Flybridge, solário na proa e cabine"), ("axopar-brabus", "Lancha esportiva edição Brabus"), ("yamaha-255xd", "Lancha a jato para grupos pequenos")],
     faq=[
-        ("Quanto custa alugar um iate em Miami?", "A partir de $1,500 por 4 horas com capitão e tripulação inclusos. O Isabella de 50 pés custa $1,500, o Azimut L'chaim de 65 pés $3,000 e o Empire II de 85 pés com jacuzzi $5,000, sempre por 4 horas."),
+        ("Quanto custa alugar um iate em Miami?", "A partir de $1,000 por 4 horas no Flybridge de 50 pés, com capitão e marinheiro. O Isabella de 50 pés custa $1,500, o Azimut L'chaim de 65 pés $3,000 e o Empire II de 85 pés com jacuzzi $5,000, sempre por 4 horas."),
         ("Vocês falam português?", "A equipe atende em inglês e espanhol. Pode escrever no WhatsApp em português que respondemos em inglês ou espanhol."),
         ("Precisa de habilitação náutica?", "Não. Todos os passeios incluem capitão e tripulação licenciados."),
         ("De onde sai o iate?", "Do nosso píer em 668 NW N River Dr, no Miami River, a cerca de 10 minutos de Brickell e 15 de Miami Beach."),
@@ -927,6 +930,6 @@ PAGES.append(dict(
     ],
     cta=("Reserve o seu passeio em Miami", "Fins de semana e horários de pôr do sol são os primeiros a acabar. Ligue ou mande WhatsApp e seguramos o iate para a sua data hoje."),
     related=[("alquiler-de-yates-miami.html", "En español"), ("index.html", "In English"), ("star-island-boat-tour-miami.html", "Star Island boat tour"), ("miami-yacht-rental-prices.html", "Preços (English)")],
-    service=("Aluguel de Iate em Miami", "Aluguel de iates e lanchas privativas em Miami com capitão e tripulação inclusos. Frota de 8 embarcações. A partir de $1,500 por 4 horas.", "1500"),
+    service=("Aluguel de Iate em Miami", "Aluguel de iates e lanchas privativas em Miami com capitão e tripulação inclusos. Frota de 9 embarcações. A partir de $1,000 por 4 horas.", "1000"),
     hreflang_group="home",
 ))
