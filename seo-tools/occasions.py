@@ -280,8 +280,8 @@ def build_all(only=None):
 
     pages.append(dict(
         old="party-boat-rental-miami",
-        title="Party Boat Rental Miami | Private from $1,500",
-        desc="Private party boat rental in Miami for your group only. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000. Captain, crew and fuel included.",
+        title="Miami Party Boat? Skip the Crowd, Rent a Private Yacht",
+        desc="Skip the shared party boat. Book your own private yacht: 4 hours from $1,500 with captain, crew and fuel included. Planning NYE or a birthday? Text us.",
         service="Party boat rental in Miami",
         image=GALLERY["party"][0][0],
         og_alt="Flybridge of the 50' Isabella, a private party boat in Miami",
@@ -490,8 +490,8 @@ def build_all(only=None):
 
     pages.append(dict(
         old="wedding-yacht-charter-miami",
-        title="Wedding Yacht Rental Miami | Private Charter From $1,500",
-        desc="Private wedding yacht charters in Miami with captain and crew included. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours.",
+        title="Wedding Yacht Rental Miami [2026] | Private From $1,500",
+        desc="Say I do on the water. Private wedding yacht charters in Miami with captain and crew included. 4 hours from $1,500 on the 50' Isabella. Text us today.",
         service="Wedding yacht rentals in Miami",
         service_type="Wedding yacht charter in Miami",
         image=GALLERY["wedding"][0][0],
@@ -638,8 +638,8 @@ def build_all(only=None):
 
     pages.append(dict(
         old="star-island-boat-tour-miami",
-        title="Private Star Island Boat Tour Miami | From $1,500",
-        desc="See the Star Island celebrity homes from your own private yacht. Captain and crew included, leaving from the Miami River. Isabella $1,500 for 4 hours.",
+        title="Star Island Boat Tour Miami | See Celebrity Homes [Private]",
+        desc="Skip the crowded tour boat. See the Star Island celebrity homes from your own private yacht, captain and crew included. 4 hours from $1,500. Text us.",
         service="Star Island celebrity homes boat tour",
         image=GALLERY["star"][0][0],
         og_alt="View from the bow of the 50' Isabella on a Star Island boat tour",
@@ -692,8 +692,8 @@ def build_all(only=None):
 
     pages.append(dict(
         old="bachelorette-yacht-party-miami",
-        title="Bachelorette Yacht Party Miami | Private From $1,500",
-        desc="Private bachelorette yacht rental in Miami. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours, captain, crew and fuel included.",
+        title="Bachelorette Party Boat Miami | No Strangers, From $1,500",
+        desc="A private yacht for the bride and her friends only, not a shared party boat. 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours.",
         service="Bachelorette yacht party in Miami",
         image=GALLERY["bachelorette"][0][0],
         og_alt="Flybridge lounge of the 50' Isabella for a bachelorette yacht party",
