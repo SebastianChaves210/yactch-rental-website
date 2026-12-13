@@ -76,7 +76,7 @@ P = {
 
 STEPS_EN = """<div class="myc-steps">
   <div class="myc-step"><div class="num">Step 1</div><h3>Call or WhatsApp</h3><p>Tell us your date, group size and the occasion. We answer 24/7 and check live availability while you&rsquo;re on the line.</p></div>
-  <div class="myc-step"><div class="num">Step 2</div><h3>We match the yacht</h3><p>We recommend the right boat from our 8-vessel fleet for your group and budget: no platforms, no broker markup.</p></div>
+  <div class="myc-step"><div class="num">Step 2</div><h3>We match the yacht</h3><p>We recommend the right boat from our 9-vessel fleet for your group and budget: no platforms, no broker markup.</p></div>
   <div class="myc-step"><div class="num">Step 3</div><h3>Step aboard</h3><p>Meet us at our Miami River dock, about 10 minutes from Brickell and 15 from Miami Beach, and your captain takes it from there.</p></div>
 </div>"""
 STEPS_ES = """<div class="myc-steps">
@@ -135,7 +135,7 @@ PAGES.append(dict(
 
 <h2>Boats for a Star Island tour</h2>
 {{TABLE}}
-<p>Browse the <a href="yacht.html">full 8-yacht fleet</a> or compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>. Staying on the beach side? See <a href="south-beach-yacht-rental.html">yacht rental from South Beach</a>.</p>
+<p>Browse the <a href="yacht.html">full 9-yacht fleet</a> or compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>. Staying on the beach side? See <a href="south-beach-yacht-rental.html">yacht rental from South Beach</a>.</p>
 """,
     gallery=["lchaim_fisher", "lchaim_bow", "anvera_brickell", "isabella_bow"],
     table=[("isabella", "Flybridge views and a swim platform"), ("axopar-brabus", "Fast sport boat for a couple or small group"), ("azimut-lchaim", "Three decks for a group that wants the full cruise"), ("empire", "The 85-foot Empire II with a jacuzzi on board")],
@@ -202,7 +202,7 @@ PAGES.append(dict(
 
 <h2>Boats popular with South Beach guests</h2>
 {{TABLE}}
-<p>Browse the <a href="yacht.html">full 8-yacht fleet</a> or compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>.</p>
+<p>Browse the <a href="yacht.html">full 9-yacht fleet</a> or compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>.</p>
 """,
     gallery=["isabella_aerial", "lchaim_fisher", "axopar_speed", "empire_hero"],
     table=[("isabella", "Flybridge yacht with a bow sunpad"), ("anvera", "Open-deck Italian yacht, loungers at the stern"), ("axopar-brabus", "Sport boat for a couple or small group"), ("azimut-lchaim", "Three decks and a bow sunpad"), ("empire", "The 85-foot Empire II with a jacuzzi on board")],
@@ -259,7 +259,7 @@ PAGES.append(dict(
 
 <h2>Yachts for Art Basel week</h2>
 {{TABLE}}
-<p>Browse the <a href="yacht.html">full 8-yacht fleet</a> or compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>.</p>
+<p>Browse the <a href="yacht.html">full 9-yacht fleet</a> or compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>.</p>
 """,
     gallery=["empire_hero", "aicon_table", "lchaim_aft", "anvera_skyline"],
     table=[("empire", "The 85' Empire II with a jacuzzi, for hosting"), ("aicon", "Flybridge lounge and a salon dining table"), ("azimut-lchaim", "Three decks for a larger group"), ("anvera", "Sleek open-deck Italian design"), ("isabella", "Flybridge yacht with a bow sunpad")],
@@ -314,7 +314,7 @@ PAGES.append(dict(
 
 <h2>Yachts for New Year's Eve</h2>
 {{TABLE}}
-<p>Browse the <a href="yacht.html">full 8-yacht fleet</a> or compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>. Planning a full <a href="yacht-party-miami.html">yacht party</a>? That page covers the music, the route and the boats.</p>
+<p>Browse the <a href="yacht.html">full 9-yacht fleet</a> or compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>. Planning a full <a href="yacht-party-miami.html">yacht party</a>? That page covers the music, the route and the boats.</p>
 """,
     gallery=["isabella_bay", "empire_salon", "aicon_table", "empire_hero"],
     table=[("isabella", "Flybridge yacht for a smaller group"), ("aicon", "Flybridge lounge and salon dining"), ("empire", "Jacuzzi on board, with a flybridge lounge and a full salon")],
@@ -374,7 +374,7 @@ PAGES.append(dict(
 
 <h2>Boats for a spring break group</h2>
 {{TABLE}}
-<p>Browse the <a href="yacht.html">full 8-yacht fleet</a>, compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>, or see the <a href="party-boat-rental-miami.html">party boat</a> and <a href="yacht-party-miami.html">yacht party</a> pages.</p>
+<p>Browse the <a href="yacht.html">full 9-yacht fleet</a>, compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>, or see the <a href="party-boat-rental-miami.html">party boat</a> and <a href="yacht-party-miami.html">yacht party</a> pages.</p>
 """,
     gallery=["isabella_bay", "lchaim_swim", "axopar_speed", "anvera_loungers"],
     table=[("isabella", "Flybridge and swim platform for the sandbar stop"), ("azimut-lchaim", "Three decks for the biggest group"), ("anvera", "Open deck built for sun and music"), ("yamaha-255xd", "Fast jet boat for a small crew")],
@@ -426,7 +426,7 @@ PAGES.append(dict(
 
 <h2>Yachts for Grand Prix weekend</h2>
 {{TABLE}}
-<p>Browse the <a href="yacht.html">full 8-yacht fleet</a> or compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>.</p>
+<p>Browse the <a href="yacht.html">full 9-yacht fleet</a> or compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>.</p>
 """,
     gallery=["anvera_skyline", "axopar_speed", "empire_deck", "aicon_bay"],
     table=[("empire", "The 85' Empire II with a jacuzzi, for hosting"), ("anvera", "The fastest-looking yacht in the fleet"), ("axopar-brabus", "Brabus-edition sport boat, twin outboards"), ("aicon", "Flybridge lounge and salon dining"), ("azimut-lchaim", "Three decks for a bigger group")],
@@ -482,7 +482,7 @@ PAGES.append(dict(
 
 <h2>Boats for a cruise-day charter</h2>
 {{TABLE}}
-<p>Browse the <a href="yacht.html">full 8-yacht fleet</a>, compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>, or read <a href="what-to-bring-yacht-charter-miami.html">what to bring on a charter</a>.</p>
+<p>Browse the <a href="yacht.html">full 9-yacht fleet</a>, compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>, or read <a href="what-to-bring-yacht-charter-miami.html">what to bring on a charter</a>.</p>
 """,
     gallery=["anvera_brickell", "lchaim_fisher", "isabella_bay", "yamaha_helm"],
     table=[("isabella", "Flybridge yacht with a swim platform for the swim stop"), ("axopar-brabus", "Fast sport boat for a couple"), ("anvera", "Open-deck Italian yacht with loungers"), ("azimut-lchaim", "Three decks for a bigger group")],
@@ -595,7 +595,7 @@ PAGES.append(dict(
 
 <h2>Boats for a family day</h2>
 {{TABLE}}
-<p>Browse the <a href="yacht.html">full 8-yacht fleet</a> or compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>.</p>
+<p>Browse the <a href="yacht.html">full 9-yacht fleet</a> or compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>.</p>
 """,
     gallery=["isabella_bay", "isabella_fly", "lchaim_swim", "yamaha_4"],
     table=[("isabella", "Shaded flybridge, a cabin and a bathroom"), ("azimut-lchaim", "Three decks, cabins and bathrooms for a big family"), ("yamaha-255xd", "Jet boat for a small family that wants speed"), ("empire", "Salon, cabins and a jacuzzi on board")],
@@ -653,7 +653,7 @@ PAGES.append(dict(
 
 <h2>Yachts for a wedding</h2>
 {{TABLE}}
-<p>Browse the <a href="yacht.html">full 8-yacht fleet</a> or compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>.</p>
+<p>Browse the <a href="yacht.html">full 9-yacht fleet</a> or compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>.</p>
 """,
     gallery=["aicon_table", "empire_salon", "isabella_bow", "empire_deck"],
     table=[("isabella", "Flybridge, bow, and a salon"), ("aicon", "Teak salon with a dining table"), ("empire", "Salon, aft dining deck, bow sunpads, and a jacuzzi")],
@@ -799,7 +799,7 @@ PAGES.append(dict(
 
 <h2>Yachts for a quinceañera</h2>
 {{TABLE}}
-<p>Browse the <a href="yacht.html">full 8-yacht fleet</a>, compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>, or read the <a href="birthday-yacht-party-miami.html">birthday yacht party page</a>. Prefiere español? Vea <a href="fiesta-en-yate-miami.html">fiestas en yate en Miami</a>.</p>
+<p>Browse the <a href="yacht.html">full 9-yacht fleet</a>, compare every rate on the <a href="miami-yacht-rental-prices.html">price guide</a>, or read the <a href="birthday-yacht-party-miami.html">birthday yacht party page</a>. Prefiere español? Vea <a href="fiesta-en-yate-miami.html">fiestas en yate en Miami</a>.</p>
 """,
     gallery=["lchaim_bow", "aicon_fly", "lchaim_dining", "empire_deck"],
     table=[("azimut-lchaim", "Three decks and a bow for the photos"), ("aicon", "Flybridge lounge and teak salon"), ("empire", "Jacuzzi, salon and dining table"), ("isabella", "Flybridge yacht with a bow sunpad")],

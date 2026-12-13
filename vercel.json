@@ -436,6 +436,16 @@
       "statusCode": 301
     },
     {
+      "source": "/flybridge.html",
+      "destination": "/yachts/50-flybridge",
+      "statusCode": 301
+    },
+    {
+      "source": "/flybridge",
+      "destination": "/yachts/50-flybridge",
+      "statusCode": 301
+    },
+    {
       "source": "/empire.html",
       "destination": "/yachts/85-empire",
       "statusCode": 301
@@ -593,6 +603,16 @@
     {
       "source": "/wedding-yacht-charter-miami",
       "destination": "/experiences/wedding-yacht-charter-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/wedding-reception-yacht-miami.html",
+      "destination": "/experiences/wedding-reception-yacht-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/wedding-reception-yacht-miami",
+      "destination": "/experiences/wedding-reception-yacht-miami",
       "statusCode": 301
     },
     {
@@ -786,6 +806,16 @@
       "statusCode": 301
     },
     {
+      "source": "/cheap-yacht-rental-miami.html",
+      "destination": "/guides/cheap-yacht-rental-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/cheap-yacht-rental-miami",
+      "destination": "/guides/cheap-yacht-rental-miami",
+      "statusCode": 301
+    },
+    {
       "source": "/miami-yacht-rental-prices.html",
       "destination": "/prices",
       "statusCode": 301
@@ -933,6 +963,11 @@
     {
       "source": "/faq.html",
       "destination": "/faq",
+      "statusCode": 301
+    },
+    {
+      "source": "/yachts/50-flybridge.html",
+      "destination": "/yachts/50-flybridge",
       "statusCode": 301
     },
     {
@@ -1113,6 +1148,11 @@
     {
       "source": "/guides/best-time-yacht-charter-miami.html",
       "destination": "/guides/best-time-yacht-charter-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides/cheap-yacht-rental-miami.html",
+      "destination": "/guides/cheap-yacht-rental-miami",
       "statusCode": 301
     },
     {
@@ -1364,6 +1404,10 @@
     {
       "source": "/guides/best-time-yacht-charter-miami",
       "destination": "/guides/best-time-yacht-charter-miami.html"
+    },
+    {
+      "source": "/guides/cheap-yacht-rental-miami",
+      "destination": "/guides/cheap-yacht-rental-miami.html"
     },
     {
       "source": "/prices",

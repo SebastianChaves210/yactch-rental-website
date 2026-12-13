@@ -237,18 +237,18 @@ def _page(bs, spec):
     bs.write(old, doc)
 
 
-def _shell_body(bs, old, h1, lede, kicker, gallery_key, story, faq, chips, after_included=""):
+def _shell_body(bs, old, h1, lede, kicker, gallery_key, story, faq, chips, after_included="", after_price=""):
     gal = _gallery(gallery_key, bs.dims)
-    # Only pages that pass after_included get extra markup. An empty value
-    # must not change the HTML of the other occasion pages.
+    # Only pages that pass after_included or after_price get extra markup.
     tail = "\n" + after_included if after_included else ""
+    price_note = "\n" + after_price if after_price else ""
     return f"""
       {bs.hero(old, h1, lede, [("50' Flybridge", "$1,000"), ("50' Isabella", "$1,500"), ("75' Aicon", "$3,500"), ("85' Empire II", "$5,000")], "Check availability", kicker=kicker)}
       <section class="myc-section myc-on-light">
         <div class="myc-wrap">
           <div class="myc-prose">
             <h2>The three charters</h2>
-            {PRICE_P}
+            {PRICE_P}{price_note}
           </div>
           {chrome.cards(["isabella", "aicon", "empire"])}
         </div>
@@ -316,6 +316,7 @@ def build_all(only=None):
             [("Is this a shared party boat?",
               "No. The charter is private. Your group is the only group on board, and the boat is not sold by the seat.")],
         ),
+        after_price="""          <p>Want a private party boat for less? The <a href="/yachts/50-flybridge">50' Flybridge</a> is $1,000 for 4 hours. Read <a href="/guides/cheap-yacht-rental-miami">our guide to renting a yacht in Miami on a budget</a>.</p>""",
         chips=[home, prices, ("/experiences/yacht-party-miami", "Yacht parties"),
                ("/experiences/birthday-yacht-party-miami", "Birthdays"),
                ("/experiences/bachelorette-yacht-party-miami", "Bachelorette party boats"),
@@ -657,6 +658,7 @@ def build_all(only=None):
         story="""
           <h2>A 4 hour private charter</h2>
           <p>Leave the Miami River, come out into the bay, and idle past Star, Palm and Hibiscus. Fisher Island and the downtown skyline sit on the same ride if you want them. The rate on the 50' Isabella, the 75' Aicon, and the 85' Empire II is for 4 hours, which also leaves time for a swim at Nixon's Sandbar.</p>
+          <p>The lowest priced way to do the Star Island loop on a private yacht is the <a href="/yachts/50-flybridge">50' Flybridge</a>, $1,000 for 4 hours.</p>
           <p>Your captain knows the bay and the islands and is happy to point things out as you pass. It is not a scripted guided tour, and there is no recorded commentary. The homes are private. You see them from the channel. You do not go ashore, and the charter does not dock at Star Island.</p>
           <h2>The loop</h2>
           <ol class="myc-timeline">
@@ -738,6 +740,7 @@ def build_all(only=None):
              ("What should the bride and guests bring?",
               "Swimsuits, lotion sunscreen, sunglasses and a light layer for the ride back after dark. Ice, towels, floaties and a Bluetooth sound system are already on board all three yachts. Guests may bring alcohol on the 50' Isabella. For the 75' Aicon and the 85' Empire II, ask about bringing drinks when you book. The full list is in our guide to <a href=\"/guides/what-to-bring-yacht-charter-miami\">what to bring on a yacht charter</a>.")],
         ),
+        after_price="""          <p>Looking for the lowest price? The <a href="/yachts/50-flybridge">50' Flybridge</a> is $1,000 for 4 hours.</p>""",
         after_included="""          <h2>How to book a bachelorette party boat in Miami</h2>
           <ol>
             <li>Pick a date, and a second choice if you have one.</li>
@@ -758,5 +761,6 @@ def build_all(only=None):
             bs, spec["old"], spec["h1"], spec["lede"], spec["kicker"],
             spec["gallery"], spec["story"], spec["faq"], spec["chips"],
             spec.get("after_included", ""),
+            spec.get("after_price", ""),
         )
         _page(bs, spec)

@@ -286,8 +286,8 @@
   },
   "flybridge": {
     "old_slug": "flybridge",
-    "title": "Cheap Yacht Rental Miami | 50' Flybridge $1,000 [4 Hours]",
-    "desc": "Private 50' flybridge yacht in Miami for $1,000 for 4 hours, with captain, mate, fuel, ice and water included. Leaves from the Miami River. Text to book.",
+    "title": "50' Flybridge Yacht Rental Miami | $1,000 for 4 Hours",
+    "desc": "Private 50' flybridge yacht in Miami for $1,000 for 4 hours. Captain, mate, fuel, ice and water included. Leaves from the Miami River. Text to book.",
     "h1": "50&#x27; Flybridge, Private Yacht Charter in Miami",
     "summary": "The 50' Flybridge is a 50 foot flybridge yacht with a licensed captain and mate.",
     "info": {
@@ -360,7 +360,7 @@
         "h": 1920
       }
     ],
-    "intro_html": "<p>The 50' Flybridge is a private 50 foot flybridge yacht in Miami for $1,000 for 4 hours. A licensed captain and mate are on board, and the rate includes fuel, ice and water.</p>\n<p>The yacht leaves from the Miami River. On board there is a flybridge under a hardtop, a salon with a 75 inch TV, Bluetooth speakers, a galley, 1 bedroom, and 1 bathroom with a shower. Decorations and a floating pool mat are included.</p>\n<p>It is a different yacht from the <a href=\"/yachts/50-isabella\">50' Isabella</a>, which is $1,500 for 4 hours. Compare the rest of the fleet on the <a href=\"/prices\">price guide</a>.</p>",
+    "intro_html": "<p>The 50' Flybridge is a 50 ft yacht rental Miami groups book when they want a private yacht with captain and mate, for $1,000 for 4 hours. Fuel, ice and water are included. The yacht leaves from the Miami River. On board there is a flybridge under a hardtop, a salon with a 75 inch TV, Bluetooth speakers, a galley, one bedroom and one bathroom with a shower. Decorations and a floating mat are included.</p>\n<p>It is a different yacht from the <a href=\"/yachts/50-isabella\">50' Isabella</a>, the step up at $1,500 for 4 hours. Compare rates on the <a href=\"/prices\">price guide</a>, or read <a href=\"/guides/cheap-yacht-rental-miami\">what $1,000 gets you on a yacht in Miami</a>. It also works as a <a href=\"/experiences/party-boat-rental-miami\">private party boat</a> and as a <a href=\"/boat-rental-miami\">boat rental with a captain</a>. <a href=\"/destinations/yacht-rental-brickell\">Brickell</a> is a short ride from the river. Questions go to the <a href=\"/contact\">contact page</a>.</p>",
     "onboard_html": "<p>Up top, the flybridge sits under a hardtop. At the stern, a floating pool mat goes in the water for a swim stop.</p>\n<p>Inside, the salon has white leather seating and a 75 inch TV. Bluetooth speakers are on board. The galley has a counter, a sink, and hanging glasses. There is 1 bedroom and 1 bathroom with a shower. Decorations can be set up in the salon.</p>",
     "other_sections": [],
     "intro_title": "A 50 foot flybridge yacht for $1,000",
@@ -385,6 +385,22 @@
       [
         "Where does the 50' Flybridge depart from?",
         "From the Miami River. Your captain and mate meet you there, and the charter runs out into Biscayne Bay."
+      ],
+      [
+        "How much does it cost to rent the 50' Flybridge in Miami?",
+        "The 50' Flybridge is $1,000 for a private 4 hour charter. The price is for the whole yacht and includes the captain, mate, fuel, ice and water."
+      ],
+      [
+        "Where does the 50' Flybridge leave from?",
+        "It leaves from the Miami River and heads out to Biscayne Bay. Text us your date and we confirm the exact boarding details."
+      ],
+      [
+        "How do I pay the deposit?",
+        "Pay by Zelle or Venmo with no fee, or by card through a Stripe link, where card payments carry a 2.9% fee."
+      ],
+      [
+        "Is this a private charter?",
+        "Yes. The yacht is only for your group, not a ticketed or shared party boat."
       ]
     ],
     "service_name": "50' Flybridge Yacht Charter Miami",
