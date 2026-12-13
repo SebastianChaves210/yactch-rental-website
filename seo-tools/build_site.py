@@ -416,6 +416,7 @@ def fleet_hub():
     trail = section_crumb(old)
     faq = [
         ("How much does it cost to rent a yacht in Miami?", "Charters start at $1,000 for the 50' Flybridge, with a licensed captain and mate, fuel, ice and water. The 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000, for 4 hours, with captain, crew, fuel, taxes and fees."),
+        ("What is the most affordable yacht to rent in Miami?", "The 50' Flybridge, $1,000 for 4 hours, with captain, mate, fuel, ice and water included."),
         ("What's included in the price?", "Every charter includes the yacht, a licensed captain and professional crew. You never drive the boat yourself, and nobody in your group needs a boating license."),
         ("Which yacht is right for my group?", "Small, fast groups take the 25' Yamaha 255XD or the 28' Axopar Brabus. Birthdays and bachelorettes usually land on the 50' Isabella or the 55' Azimut. Milestone celebrations and client days go to the 62' Anvera, the 65' Azimut L'chaim and the 75' Aicon, and once-only events to the 85' Empire II. Tell us the occasion and we'll match the boat."),
         ("Where do charters depart from?", f"From our dock at {DOCK_LONG}. From there you cruise down the river into Biscayne Bay."),
@@ -472,7 +473,7 @@ def fleet_hub():
         <div class="myc-wrap myc-prose">
           <h2>How to choose</h2>
           <p><strong>Fast and small.</strong> The <a href="/yachts/25-yamaha-255xd">25' Yamaha 255XD</a> and the <a href="/yachts/28-axopar-brabus">28' Axopar Brabus Edition</a> are day boats for couples and small groups who want speed, spray and shallow sandbar spots the big yachts pass by.</p>
-          <p><strong>The classic yacht day.</strong> The <a href="/yachts/50-flybridge">50' Flybridge</a> is $1,000 for 4 hours, and the <a href="/yachts/50-isabella">50' Isabella</a> is a flybridge yacht at $1,500 for 4 hours. The <a href="/yachts/55-azimut">55' Azimut</a> and the <a href="/yachts/62-anvera">62' Anvera</a> add Italian lines and a sportier ride.</p>
+          <p><strong>The classic yacht day.</strong> The <a href="/yachts/50-flybridge">50' Flybridge</a> is $1,000 for 4 hours, and the <a href="/yachts/50-isabella">50' Isabella</a> is a flybridge yacht at $1,500 for 4 hours. Start with the <a href="/yachts/50-flybridge">50' Flybridge</a> if price matters most. The <a href="/yachts/55-azimut">55' Azimut</a> and the <a href="/yachts/62-anvera">62' Anvera</a> add Italian lines and a sportier ride.</p>
           <p><strong>When the occasion matters.</strong> The <a href="/yachts/65-azimut-lchaim">65' Azimut L'chaim</a> at $3,000 and the <a href="/yachts/75-aicon">75' Aicon</a> at $3,500 give a group real yacht presence. The <a href="/yachts/85-empire">85' Empire II with Jacuzzi</a> is the headline boat for corporate events, big birthdays and once-only celebrations.</p>
           <p>Not sure? Tell us the date, the group and the occasion on <a href="{wa_for(old)}" target="_blank" rel="noopener">WhatsApp</a> or by phone and we'll recommend the boat. Browse by occasion on the <a href="/experiences">experiences</a> pages or by where you want to go on the <a href="/destinations">destinations</a> pages.</p>
           {faq_block(faq)}
@@ -630,9 +631,10 @@ def faq_page():
     trail = section_crumb(old)
     groups = [
         ("pricing", "Prices and what&rsquo;s included", [
-            ("How much does it cost to rent a yacht in Miami?", "Charters start at $1,000 for the 50' Flybridge, with a licensed captain and mate, fuel, ice and water. The 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000, for 4 hours, with captain, crew, fuel, taxes and fees."),
+            ("How much does it cost to rent a yacht in Miami?", "Charters start at $1,000 for the 50' Flybridge, with a licensed captain and mate, fuel, ice and water. The 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000, for 4 hours, with captain, crew, fuel, taxes and fees. Our lowest priced yacht is the 50' Flybridge at $1,000 for 4 hours."),
+            ("What is your lowest priced yacht?", "The 50' Flybridge at $1,000 for 4 hours."),
+            ("Why do prices differ so much between yachts?", "Size and vessel class drive the rate. A higher price buys more deck space, more luxury and features like the Empire II's jacuzzi, not more people. Our lowest priced yacht is the 50' Flybridge at $1,000 for 4 hours."),
             ("What's included in the price?", "Every charter includes the yacht, a licensed USCG captain and professional crew. On the 50' Isabella, the 75' Aicon and the 85' Empire II, the rate also includes fuel, taxes and fees, ice, towels, floaties and a Bluetooth sound system. You never drive the boat yourself, and nobody in your group needs a boating license."),
-            ("Why do prices differ so much between yachts?", "Size and vessel class drive the rate. A higher price buys more deck space, more luxury and features like the Empire II's jacuzzi, not more people."),
             ("Are there hidden fees or platform markups?", "You book direct with us by phone or WhatsApp, with no marketplace platform fees and no broker markup. Confirm the all-in total for your date when you book."),
             ("Do prices go up on holidays or event weeks?", "Not for event weeks. Our prices are the same on regular dates, including Art Basel, spring break, Miami Music Week, Ultra and Grand Prix weekend. New Year's Eve and New Year's Day are priced separately: $8,000 for the 75' Aicon and $12,000 for the 85' Empire II, with jet skis included. Ask for a quote on the 50' Isabella."),
         ]),
@@ -830,7 +832,7 @@ def book_page():
             <h2>How booking works</h2>
             <div class="myc-steps">
               <div class="myc-step"><div class="num">Step 1</div><h3>Call or WhatsApp</h3><p>Tell us your date, group size and the occasion. We answer 24/7 and check live availability while you&rsquo;re on the line.</p></div>
-              <div class="myc-step"><div class="num">Step 2</div><h3>We match the yacht</h3><p>We recommend the right boat from our 8-vessel fleet for your group and budget: no platforms, no broker markup.</p></div>
+              <div class="myc-step"><div class="num">Step 2</div><h3>We match the yacht</h3><p>We recommend the right boat from our 9-vessel fleet for your group and budget: no platforms, no broker markup.</p></div>
               <div class="myc-step"><div class="num">Step 3</div><h3>Step aboard</h3><p>Meet us at our Miami River dock, about 10 minutes from Brickell and 15 from Miami Beach, and your captain takes it from there.</p></div>
             </div>
           </section>

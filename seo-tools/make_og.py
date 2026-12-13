@@ -116,6 +116,7 @@ PAGES = {
     "what-to-bring-yacht-charter-miami": ("isabella-bay", "Guide", "What to bring on a Miami yacht charter", "Miami Yacht Collective guides"),
     "miami-sandbar-guide": ("yamaha-tower", "Guide", "The Miami sandbar guide", "Nixon’s, Haulover and Stiltsville"),
     "best-time-yacht-charter-miami": ("lchaim-bow", "Guide", "The best time for a Miami yacht charter", "Miami Yacht Collective guides"),
+    "cheap-yacht-rental-miami": ("50-flybridge", "Guide", "What $1,000 gets you", "4 hours  ·  Captain and mate"),
 }
 
 
