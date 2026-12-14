@@ -696,3 +696,12 @@ body .home-faq-section { background: var(--myc-ivory); }
 
 .myc-dark .myc-h1, .myc-dark .myc-h2, .myc-dark .myc-h3, .myc-yd .myc-h2, .myc-yd .myc-h3 { color: var(--myc-cream); }
 .myc-dark .myc-eyebrow { color: var(--myc-gold); }
+
+/* full yacht name on every card: it wraps instead of being cut off */
+.myc-yc-name { overflow: visible; }
+.myc-yc-name a { display: inline; max-width: none; }
+.myc-yc-make { white-space: normal; overflow: visible; text-overflow: clip; }
+.myc-yc-bar { display: inline-block; vertical-align: -3px; }
+.myc-yc-body { grid-template-columns: minmax(0, 1fr) minmax(0, auto); align-items: start; }
+.myc-yc-inc { max-width: 150px; padding-top: 5px; }
+.myc-yc-type, .myc-yc-price { align-self: end; }

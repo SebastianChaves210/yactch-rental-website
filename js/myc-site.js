@@ -501,7 +501,7 @@
         entries.forEach(function (en) {
           if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
         });
-      }, { threshold: 0.15 });
+      }, { threshold: 0.15, rootMargin: '0px 0px 12% 0px' });
       revealEls.forEach(function (el) {
         // anything already on screen at load shows at once (no flash of empty space above the fold)
         var r = el.getBoundingClientRect();

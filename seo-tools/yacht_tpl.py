@@ -306,7 +306,7 @@ def yacht_page(b, lang="en"):
         <dl class="myc-strip">{strip_html}</dl>
         <section class="myc-hl" aria-labelledby="hl-h">
           <h2 class="myc-label" id="hl-h">{t["highlights"]}</h2>
-          <ul class="myc-hl-list" data-stagger>{hl}</ul>
+          <ul class="myc-hl-list">{hl}</ul>
         </section>
         {accordions}
         <section class="myc-photos" aria-label="{esc(t["photos_label"].format(name=name))}">
