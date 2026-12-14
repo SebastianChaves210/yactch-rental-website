@@ -376,6 +376,24 @@ WA = {
 for b in FLEET:
     WA[b["old"]] = f"Hi! I'm interested in the {b['name']}. My date:"
 WA.update(json.loads((HERE / "wa_new_pages.json").read_text(encoding="utf-8")))
+# B-53 (2026-12): every page's WhatsApp prefill names that page, so a lead shows where it came from.
+WA.update({
+    "index": "Hi! I'm on your home page and I'd like to book a private yacht in Miami. My date:",
+    "guides": "Hi! I was reading your Journal and I'd like to check a date for a yacht in Miami. My date:",
+    "faq": "Hi! I read your FAQ page and I have a question about a yacht charter in Miami.",
+    "boating-license-miami-boat-rental": "Hi! I read your boating license guide and I'd like to rent a boat with a captain in Miami. My date:",
+    "what-to-bring-yacht-charter-miami": "Hi! I read your what to bring guide and I'd like to book a yacht in Miami. My date:",
+    "miami-sandbar-guide": "Hi! I read your Miami sandbar guide and I'd like a sandbar charter. My date:",
+    "best-time-yacht-charter-miami": "Hi! I read your best time to charter guide and I'd like to check a date. My date:",
+    "gallery": "Hi! I was looking at your gallery and I'd like to book a yacht in Miami. My date:",
+    "about": "Hi! I read your About page and I'd like to book a private yacht in Miami. My date:",
+    "contact": "Hi! I'm on your contact page and I'd like to book a private yacht in Miami. My date:",
+    "booking": "Hi! I'm on your booking page and I'd like to book a private yacht in Miami. My date:",
+    "privacy-policy": "Hi! I have a question about your privacy policy.",
+    "terms": "Hi! I have a question about your terms of service.",
+    "cancellation-policy": "Hi! I have a question about your cancellation policy.",
+    "404": "Hi! I landed on a missing page on your site and I'd like to book a private yacht in Miami. My date:",
+})
 # Lead bot matches this sentence only on the 50' Flybridge page. Do not reuse it elsewhere.
 WA["flybridge"] = "Hi! I'm interested in the 50' Flybridge for $1,000 (4 hours)."
 
