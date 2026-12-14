@@ -16,7 +16,7 @@ T = {
                prices="Prices", guides="Guides", about="About", contact="Contact", book="Book a Yacht", call="Call",
                call_full=f"Call {PHONE_DISPLAY}", whatsapp="WhatsApp", menu_open="Open menu", menu_close="Close menu",
                all_fleet="View the full fleet", all_exp="All experiences", all_dest="All destinations", from_="from",
-               per="/ 4 hours", main_nav="Main", lang_nav="Language", mobile_nav="Mobile",
+               per="/ 4 hours", hours4="4 hours", main_nav="Main", lang_nav="Language", mobile_nav="Mobile",
                footer_h="Let’s plan your private voyage now",
                footer_p="Call or WhatsApp with your date and group size. Captain and crew included, from $1,000 on the <a href=\"/yachts/50-flybridge\">50' Flybridge</a> for 4 hours.",
                tagline="Private yacht charters in Miami with captain and crew included. One dock on the Miami River, nine yachts from 25 to 85 feet, booked direct.",
@@ -28,7 +28,7 @@ T = {
                prices="Precios", guides="Guías", about="Nosotros", contact="Contacto", book="Reservar un yate", call="Llamar",
                call_full=f"Llamar al {PHONE_DISPLAY}", whatsapp="WhatsApp", menu_open="Abrir menú", menu_close="Cerrar menú",
                all_fleet="Ver toda la flota", all_exp="Todas las experiencias", all_dest="Todos los destinos", from_="desde",
-               per="/ 4 horas", main_nav="Principal", lang_nav="Idioma", mobile_nav="Menú",
+               per="/ 4 horas", hours4="4 horas", main_nav="Principal", lang_nav="Idioma", mobile_nav="Menú",
                footer_h="Planifiquemos su paseo privado",
                footer_p="Llame o escriba por WhatsApp con su fecha y cuántos son. Capitán y tripulación incluidos, desde $1,000 por 4 horas.",
                tagline="Alquiler de yates privados en Miami con capitán y tripulación incluidos. Un muelle en el río Miami, nueve yates de 25 a 85 pies, reserva directa.",
@@ -40,7 +40,7 @@ T = {
                prices="Preços", guides="Guias", about="Sobre", contact="Contato", book="Reservar um iate", call="Ligar",
                call_full=f"Ligar para {PHONE_DISPLAY}", whatsapp="WhatsApp", menu_open="Abrir menu", menu_close="Fechar menu",
                all_fleet="Ver toda a frota", all_exp="Todas as experiências", all_dest="Todos os destinos", from_="a partir de",
-               per="/ 4 horas", main_nav="Principal", lang_nav="Idioma", mobile_nav="Menu",
+               per="/ 4 horas", hours4="4 horas", main_nav="Principal", lang_nav="Idioma", mobile_nav="Menu",
                footer_h="Vamos planejar o seu passeio privativo",
                footer_p="Ligue ou mande WhatsApp com a data e o número de pessoas. Capitão e tripulação inclusos, a partir de $1,000 por 4 horas.",
                tagline="Aluguel de iates privativos em Miami com capitão e tripulação inclusos. Um píer no Miami River, nove iates de 25 a 85 pés, reserva direta.",
@@ -49,6 +49,28 @@ T = {
                book_now="Ver disponibilidade", view="Ver iate", reviews="Leia nossas avaliações no Google",
                breadcrumb="Navegação", dock="Sai de 668 NW N River Dr, Miami River"),
 }
+
+# Header, homepage hero and trust strip labels (redesign 2026-12-14).
+# nav_fleet / nav_journal are the main-nav labels for /yachts and /guides (the URLs are unchanged).
+# hero_eyebrow and hero_sub are (text, optional middle, end): the middle part is hidden on phones.
+T["en"].update(nav_fleet="Fleet", nav_journal="Journal", book="Book a yacht",
+               hero_eyebrow=("Private", " yacht", " charters · Miami"),
+               hero_l1="Miami nights", hero_l2="start on a yacht",
+               hero_sub=("Private day, sunset and evening charters across Biscayne Bay", ", planned around your guests and your night", "."),
+               hero_fleet="Browse the fleet", price_v="From {price}", price_l="4 hour charter", price_m="From {price} / 4 hrs",
+               contact_call="Call", contact_or="or", contact_wa="WhatsApp")
+T["es"].update(nav_fleet="Flota", nav_journal="Revista",
+               hero_eyebrow=("Charters privados", " en yate", " · Miami"),
+               hero_l1="Las noches de Miami", hero_l2="empiezan en un yate",
+               hero_sub=("Charters privados de día, al atardecer y de noche por la bahía de Biscayne", ", pensados para sus invitados y su noche", "."),
+               hero_fleet="Ver la flota", price_v="Desde {price}", price_l="Charter de 4 horas", price_m="Desde {price} / 4 h",
+               contact_call="Llame", contact_or="o escriba por", contact_wa="WhatsApp")
+T["pt-BR"].update(nav_fleet="Frota", nav_journal="Revista",
+               hero_eyebrow=("Charters privados", " de iate", " · Miami"),
+               hero_l1="As noites de Miami", hero_l2="começam em um iate",
+               hero_sub=("Charters privados de dia, ao pôr do sol e à noite pela Baía de Biscayne", ", planejados para os seus convidados e a sua noite", "."),
+               hero_fleet="Ver a frota", price_v="A partir de {price}", price_l="Charter de 4 horas", price_m="A partir de {price} / 4 h",
+               contact_call="Ligue", contact_or="ou chame no", contact_wa="WhatsApp")
 
 # dropdown / footer labels for the occasion and destination pages
 EXP_LABELS = {
@@ -196,7 +218,7 @@ def header(old, lang="en"):
     wa = wa_for(old)
     cur = lambda key: ' aria-current="page"' if PAGES[old]["section"] == key or old == key else ""
     menus = [
-        ("yachts", t["yachts"], _yacht_items(lang), url_of("yacht"), t["all_fleet"], "myc-menu-yachts"),
+        ("yachts", t["nav_fleet"], _yacht_items(lang), url_of("yacht"), t["all_fleet"], "myc-menu-yachts"),
         ("experiences", t["experiences"], _exp_items(lang), url_of("services"), t["all_exp"], ""),
         ("destinations", t["destinations"], _dest_items(lang), url_of("destinations"), t["all_dest"], ""),
     ]
@@ -219,10 +241,12 @@ def header(old, lang="en"):
             <li class="myc-m-all"><a href="{hub}">{all_label} <span aria-hidden="true">&rarr;</span></a></li>
           </ul>
         </li>''')
-    plain = [("miami-yacht-rental-prices", t["prices"]), ("guides", t["guides"]), ("about", t["about"]), ("contact", t["contact"])]
-    for slug, label in plain:
-        a = f'<a class="myc-nav-link" href="{url_of(slug)}"{cur(slug) if slug != "guides" else cur("guides")}>{label}</a>'
-        desk.append(f'<li class="myc-nav-item">{a}</li>')
+    # Desktop nav: five items. About and Contact live in the footer and the mobile menu only.
+    plain = [("miami-yacht-rental-prices", t["prices"], True), ("guides", t["nav_journal"], True),
+             ("about", t["about"], False), ("contact", t["contact"], False)]
+    for slug, label, in_desk in plain:
+        if in_desk:
+            desk.append(f'<li class="myc-nav-item"><a class="myc-nav-link" href="{url_of(slug)}"{cur(slug)}>{label}</a></li>')
         mob.append(f'<li class="myc-m-item"><a class="myc-m-link" href="{url_of(slug)}">{label}</a></li>')
     desk_html = "\n        ".join(desk)
     mob_html = "\n        ".join(mob)
@@ -238,7 +262,6 @@ def header(old, lang="en"):
         </nav>
         <div class="myc-header-actions">
           {_lang_switch(old, lang)}
-          <a class="myc-call" href="{TEL}" aria-label="{t["call_full"]}" title="{t["call_full"]}">{ICON_PHONE}</a>
           <a class="myc-cta" href="{wa}" target="_blank" rel="noopener">{t["book"]}</a>
           <button type="button" class="myc-burger" aria-expanded="false" aria-controls="myc-mobile" aria-label="{t["menu_open"]}" data-label-open="{t["menu_open"]}" data-label-close="{t["menu_close"]}"><span></span><span></span><span></span></button>
         </div>
@@ -342,16 +365,72 @@ def sticky(old, lang="en", yacht=None):
     t = T[lang]
     wa = wa_for(old)
     if yacht:
-        crew_bit = "captain &amp; mate" if yacht.get("old") == "flybridge" else "captain &amp; crew"
+        # Yacht pages (2026-12-14): one-line price, muted "4 hours" under it, 50x50 call icon, gold-outlined button.
         return f'''<div class="myc-sticky-cta myc-sticky-yacht" aria-label="{t["book_now"]}">
-  <div class="myc-sticky-info"><span class="myc-sticky-price">{t["from_"]} {price_str(yacht)}</span><span class="myc-sticky-sub">4h &middot; {crew_bit}</span></div>
-  <a href="{TEL}" class="myc-sticky-call" aria-label="{t["call_full"]}">{ICON_PHONE}<span>{t["call"]}</span></a>
-  <a href="{wa}" target="_blank" rel="noopener" class="myc-sticky-wa">{ICON_WA}<span>{t["book_now"]}</span></a>
+  <div class="myc-sticky-info"><span class="myc-sticky-price">{t["from_"][:1].upper() + t["from_"][1:]} {price_str(yacht)}</span><span class="myc-sticky-sub">{t["hours4"]}</span></div>
+  <a href="{TEL}" class="myc-sticky-call" aria-label="{t["call_full"]}">{ICON_PHONE}</a>
+  <a href="{wa}" target="_blank" rel="noopener" class="myc-sticky-wa">{t["book_now"]}</a>
 </div>'''
     return f'''<div class="myc-sticky-cta" aria-label="{t["book_now"]}">
   <a href="{TEL}" class="myc-sticky-call">{ICON_PHONE}<span>{t["call"]}</span></a>
   <a href="{wa}" target="_blank" rel="noopener" class="myc-sticky-wa">{ICON_WA}<span>{t["whatsapp"]}</span></a>
 </div>'''
+
+
+ICON_ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg>'
+HERO_VIDEO_ID = "78602d2a-b0f0-6387-7efe-0c64a5e78ae3-video"
+HERO_POSTER = "/videos/Yacht-poster-00001.webp"
+
+
+def home_hero(old="index", lang="en"):
+    """Homepage hero (2026-12-14): video over a navy scrim, eyebrow + headline in the H1, CTAs, trust strip.
+
+    The eyebrow sits inside the H1 so the heading keeps the "yacht charters Miami" wording.
+    "Check availability" uses the same WhatsApp link as the header "Book a yacht" button.
+    Phones (under 768px) and reduced-motion users get the poster only.
+    Re-rendered between the myc-home-hero markers in index.html by ia_migrate.patch_index.
+    """
+    t = T[lang]
+    wa = wa_for(old)
+    price = price_str(min(FLEET, key=lambda b: b["price"]))
+    e1, e2, e3 = t["hero_eyebrow"]
+    s1, s2, s3 = t["hero_sub"]
+    js = ("""
+            // Phones and reduced-motion users get the poster only; wider screens load the hero video.
+            (function () {
+              var v = document.getElementById('%s');
+              if (!v || !window.matchMedia('(min-width: 768px)').matches) return;
+              if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+              if (navigator.connection && navigator.connection.saveData) return;
+              ['/videos/Yacht-transcode.mp4', '/videos/Yacht-transcode.webm'].forEach(function (u) {
+                var src = document.createElement('source'); src.src = u; v.appendChild(src);
+              });
+              v.muted = true; v.autoplay = true; v.load();
+              var p = v.play(); if (p && p.catch) p.catch(function () {});
+            })();
+          """ % HERO_VIDEO_ID)
+    return f'''<section class="myc-hh" data-track-location="hero">
+          <div class="myc-hh-media" aria-hidden="true"><video id="{HERO_VIDEO_ID}" class="myc-hh-video" muted playsinline loop preload="none" poster="{HERO_POSTER}" tabindex="-1"></video></div>
+          <script>{js}</script>
+          <div class="myc-hh-scrim" aria-hidden="true"></div>
+          <div class="myc-hh-inner">
+            <div class="myc-hh-content">
+              <h1 class="myc-hh-h1"><span class="myc-hh-eyebrow"><span>{e1}<span class="myc-hh-opt">{e2}</span>{e3}</span></span> <span class="myc-hh-title">{t["hero_l1"]} <em>{t["hero_l2"]}</em></span></h1>
+              <p class="myc-hh-sub">{s1}<span class="myc-hh-opt">{s2}</span>{s3}</p>
+              <div class="myc-hh-actions">
+                <a class="myc-hh-btn myc-hh-btn-gold" href="{wa}" target="_blank" rel="noopener">{t["book_now"]}</a>
+                <a class="myc-hh-btn myc-hh-btn-line" href="{url_of("yacht")}">{t["hero_fleet"]}{ICON_ARROW}</a>
+              </div>
+              <p class="myc-hh-trust-m"><span>{t["price_m"].format(price=price)}</span></p>
+            </div>
+          </div>
+          <div class="myc-hh-trust">
+            <ul class="myc-hh-stats">
+              <li><span class="myc-hh-v">{t["price_v"].format(price=price)}</span><span class="myc-hh-l">{t["price_l"]}</span></li>
+            </ul>
+            <p class="myc-hh-contact">{ICON_PHONE}<a href="{TEL}">{t["contact_call"]}</a> {t["contact_or"]} <a href="{wa}" target="_blank" rel="noopener">{t["contact_wa"]}</a> <a href="{TEL}" class="myc-hh-num">{PHONE_DISPLAY}</a></p>
+          </div>
+        </section>'''
 
 
 MODAL_TEXT = {
@@ -440,7 +519,7 @@ MODAL_CSS = '''<style>
   .modal-btn-wa { background: #25D366; color: #fff; }
 </style>'''
 
-FONTS = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter+Tight:wght@300;400;500;600;700&display=swap"
+FONTS = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600&family=Inter+Tight:wght@300;400;500;600;700&display=swap"
 
 
 def jsonld(obj):
