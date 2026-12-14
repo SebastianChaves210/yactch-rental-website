@@ -253,11 +253,42 @@ def drop_hidden_sections(s):
         s = s[:m.start()] + s[i:]
 
 
+# ------------------------------------------------------------------ phase 7: older gallery images onto the photo pipeline
+GALLERY_RE = re.compile(r'(<div class="myc-gallery[^"]*">)(.*?)(</div>)', re.S)
+IMG_RE = re.compile(r'<img\b[^>]*\bsrc="/(photos/(?!d/)[^"]+)"[^>]*>')
+
+
+def _original(src):
+    """The full-size original next to an -800.webp copy, when it is still on disk."""
+    if src.endswith("-800.webp"):
+        stem = src[:-len("-800.webp")]
+        for ext in (".jpg", ".jpeg", ".png", ".webp", ".avif"):
+            if (ia.REPO / (stem + ext)).exists():
+                return stem + ext
+    return src
+
+
+def pipeline_galleries(s):
+    """<img> in the landing-page galleries -> <picture> (AVIF + WebP + JPEG, srcset, sizes, width/height, 4:3)."""
+    def block(m):
+        if "<picture" in m.group(2):
+            return m.group(0)
+        def img(i):
+            tag = i.group(0)
+            alt = re.search(r'\balt="([^"]*)"', tag)
+            if not alt or not (ia.REPO / i.group(1)).exists():
+                return tag
+            return PH.picture(_original(i.group(1)), "gallery", H.unescape(alt.group(1)), sizes="(max-width: 767px) 100vw, 640px")
+        return m.group(1) + IMG_RE.sub(img, m.group(2)) + m.group(3)
+    return GALLERY_RE.sub(block, s)
+
+
 # ------------------------------------------------------------------ entry point
 def apply(old, s, lang):
     if old in chrome.SAME_AS_SKIP or lang != "en":
         return s
     p = PAGES[old]
+    s = pipeline_galleries(s)
     if old == "miami-yacht-rental-prices":
         s = put(s, "rates", rates_block(lang), AFTER_HERO, before=False)
     if old == "services":
