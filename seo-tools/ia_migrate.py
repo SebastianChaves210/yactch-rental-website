@@ -65,7 +65,7 @@ WEBFLOW_RE = re.compile(r'\s*<script src="https://d3e54v103j8qbb\.cloudfront\.ne
 TRACK_RE = re.compile(r'<script src="/?js/tracking\.js"></script>')
 NEW_HEADER_RE = re.compile(r'<a class="myc-skip".*?</header>', re.S)
 NEW_FOOTER_RE = re.compile(r'<footer class="myc-footer".*?</footer>', re.S)
-CARDS_RE = re.compile(r'<div class="myc-cards">\n(?:<article class="myc-card".*?</article>\n)+</div>', re.S)
+CARDS_RE = re.compile(r'<div class="myc-cards[^"]*">\n(?:<article class="myc-(?:card|yc)".*?</article>\n)+</div>', re.S)
 WEBFLOW_SYNC_RE = re.compile(r'<script src="(https://d3e54v103j8qbb\.cloudfront\.net/js/jquery[^"]*|/js/webflow\.js)"')
 REVIEWS_RE = re.compile(r'[ \t]*<section class="myc-reviews".*?</section>\n', re.S)
 LEAD_RE = re.compile(r'[ \t]*<section class="myc-section myc-section-ivory myc-lead-section".*?</section>\n', re.S)
@@ -83,7 +83,7 @@ def apply_public_email(s):
 def refresh_cards(s, lang):
     """Re-render every fleet-card block from chrome.card() so label/price/photo edits propagate to migrated pages."""
     def rerender(m):
-        arts = re.findall(r'<article class="myc-card".*?</article>', m.group(0), re.S)
+        arts = re.findall(r'<article class="myc-(?:card|yc)".*?</article>', m.group(0), re.S)
         olds = []
         for a in arts:
             slug = re.search(r'href="/yachts/([a-z0-9-]+)"', a)
@@ -152,6 +152,26 @@ def tag_faq(s):
     return re.sub(r"<h2>((?:Frequently asked questions|Preguntas frecuentes|Perguntas frequentes)[^<]*)</h2>", r'<h2 id="faq">\1</h2>', s, count=1)
 
 
+def facts_2026_12(old, s):
+    """Owner instructions of 2026-12-13, applied to pages that are not rebuilt from data. Idempotent.
+
+    Jet skis are $200 (every "$150" on the site was the jet ski price). No guests field on any form.
+    No em or en dashes in the share-card alt text. No arrows typed as characters.
+    """
+    s = s.replace("$150", "$200")
+    s = re.sub(r'\s*<div><label for="[a-z]-guests">Guests</label><input[^>]*name="guests"[^>]*></div>', "", s)
+    s = s.replace(" for {guests} guests.", ".").replace(" for {guests} guests,", ",")
+    s = re.sub(r'(<meta (?:property="og:image:alt"|name="twitter:image:alt") content="[^"]*?) (?:—|–|&mdash;|&ndash;) ', r"\1 | ", s)
+    s = s.replace(' <span aria-hidden="true">&rarr;</span>', "").replace('<span aria-hidden="true">&rarr;</span>', "")
+    s = s.replace(" &rarr;</a>", "</a>")
+    # dashes in visible copy: the same wording the generator already uses
+    for a_, b_ in (("phone &mdash; most charters", "phone: most charters"), ("budget &mdash; no platforms", "budget: no platforms"),
+                   ("dock &mdash; about 10 minutes from Brickell and 15 from Miami Beach &mdash; and", "dock, about 10 minutes from Brickell and 15 from Miami Beach, and"),
+                   ("DRAFT &ndash; owner", "DRAFT: owner"), (" — $", ", $"), (" , $", ", $")):
+        s = s.replace(a_, b_)
+    return s
+
+
 def refresh_chrome(old, s):
     """Shared chrome only: header, footer, sticky bar, booking modal, pop-up, local Lenis. No content or <head> edits.
 
@@ -167,6 +187,7 @@ def refresh_chrome(old, s):
     s = s.replace(LENIS_CDN, LENIS_LOCAL)
     if old not in chrome.SAME_AS_SKIP:
         s = convert_hero(old, tag_faq(s), lang)
+        s = facts_2026_12(old, refresh_cards(s, lang))
     if not chrome.reviews_live():
         s = REVIEWS_RE.sub("", s)
     return s
@@ -269,6 +290,7 @@ def transform(old, s):
         s = patch_guide(old, s)
     s = refresh_cards(s, lang)
     s = convert_hero(old, tag_faq(s), lang)
+    s = facts_2026_12(old, s)
     # jQuery / webflow.js are only needed after parse: defer them (they keep their relative order)
     s = WEBFLOW_SYNC_RE.sub(r'<script defer src="\1"', s)
     s = apply_public_email(s)
@@ -362,7 +384,7 @@ def patch_about_headings(s):
     return patch_about(s)
 
 
-CONTACT_TPL = "Hi! I'm {name}. I'd like to book a private yacht in Miami on {date} for {guests} guests. You can reach me at {contact}."
+CONTACT_TPL = "Hi! I'm {name}. I'd like to book a private yacht in Miami on {date} . You can reach me at {contact}."
 
 
 def contact_lead_section():

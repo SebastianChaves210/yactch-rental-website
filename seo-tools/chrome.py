@@ -190,7 +190,7 @@ def reviews_block(lang="en"):
         <h2 id="myc-reviews-h">Google reviews</h2>
         <p class="myc-reviews-score">{stars("5.0 out of 5 stars")}<strong>{REVIEWS_RATING}</strong></p>
       </div>
-      <a class="myc-link" href="{MAPS_URL}" target="_blank" rel="noopener">{t["reviews"]} <span aria-hidden="true">&rarr;</span></a>
+      <a class="myc-link" href="{MAPS_URL}" target="_blank" rel="noopener">{t["reviews"]}</a>
     </div>
     <ul class="myc-reviews-list">
 {items}
@@ -217,7 +217,6 @@ def lead_form(old, *, prefix, page, template, yacht_options=None, button="Send o
     return f'''<form class="myc-lead-form" data-wa-form data-lead data-page="{esc(page)}" data-ok="{esc(LEAD_OK)}" data-wa-template="{esc(template)}">{yacht}
   <div class="myc-grid2">
     <div><label for="{p}-date">Date</label><input type="date" id="{p}-date" name="date" required data-min-today></div>
-    <div><label for="{p}-guests">Guests</label><input type="number" id="{p}-guests" name="guests" min="1" inputmode="numeric" placeholder="8" required></div>
   </div>
   <label for="{p}-name">Name</label><input type="text" id="{p}-name" name="name" autocomplete="name" required>
   <label for="{p}-contact">Phone or email</label><input type="text" id="{p}-contact" name="contact" autocomplete="on" placeholder="So we can reply" required>
@@ -482,7 +481,7 @@ def footer(old, lang="en"):
           <h2 id="myc-f-fleet">{t["fleet"]}</h2>
           <ul>
 {fleet}
-            <li><a href="{lurl("yacht", lang)}" class="myc-footer-more">{t["all_yachts"]} <span aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="{lurl("yacht", lang)}" class="myc-footer-more">{t["all_yachts"]}</a></li>
           </ul>
         </nav>
         <nav class="myc-footer-col" aria-labelledby="myc-f-exp">
@@ -528,12 +527,12 @@ def sticky(old, lang="en", yacht=None):
     wa = wa_for(old)
     if yacht:
         # Yacht pages (2026-12-14): one-line price, muted "4 hours" under it, 50x50 call icon, gold-outlined button.
-        return f'''<div class="myc-sticky-cta myc-sticky-yacht" aria-label="{t["book_now"]}">
+        return f'''<div class="myc-sticky-cta myc-sticky-yacht" aria-label="{t["book_this"]}">
   <div class="myc-sticky-info"><span class="myc-sticky-price">{t["from_"][:1].upper() + t["from_"][1:]} {price_str(yacht)}</span><span class="myc-sticky-sub">{t["hours4"]}</span></div>
   <a href="{TEL}" class="myc-sticky-call" aria-label="{t["call_full"]}">{ICON_PHONE}</a>
   <a href="#booking" data-book-scroll data-track-name="book_this_yacht_sticky" class="myc-sticky-wa">{t["book_this"]}</a>
 </div>'''
-    return f'''<div class="myc-sticky-cta" aria-label="{t["book_now"]}">
+    return f'''<div class="myc-sticky-cta" aria-label="{t["call"]} / {t["whatsapp"]}">
   <a href="{TEL}" class="myc-sticky-call">{ICON_PHONE}<span>{t["call"]}</span></a>
   <a href="{wa}" target="_blank" rel="noopener" class="myc-sticky-wa">{ICON_WA}<span>{t["whatsapp"]}</span></a>
 </div>'''
@@ -819,14 +818,15 @@ def card(b, lang="en", heading="h3", show_blurb=True):
     <p class="myc-card-meta">{meta}</p>
     <p class="myc-card-price"><span>{t["from_"]}</span> {price_str(b)} <span>{t["per"]}</span></p>
     {blurb}
-    <div class="myc-card-actions"><a class="myc-link" href="{url_of(b["old"])}">{t["view"]} <span aria-hidden="true">&rarr;</span></a><a class="myc-btn myc-btn-sm" href="{wa_url("Hi! I'm interested in the " + b["name"] + ". My date:")}" target="_blank" rel="noopener">{t["book_now"]}</a></div>
+    <div class="myc-card-actions"><a class="myc-link" href="{url_of(b["old"])}">{t["view"]}</a><a class="myc-btn myc-btn-sm" href="{wa_url("Hi! I'm interested in the " + b["name"] + ". My date:")}" target="_blank" rel="noopener">{t["book_now"]}</a></div>
   </div>
 </article>'''
 
 
 def cards(boat_olds, lang="en", heading="h3", show_blurb=True):
     from ia import FLEET_BY_OLD
-    return '<div class="myc-cards">\n' + "\n".join(card(FLEET_BY_OLD[o], lang, heading, show_blurb) for o in boat_olds) + "\n</div>"
+    # rebuild 2026-12: every card block on the site is the yachts-page card (no box, no buttons, no guest count)
+    return '<div class="myc-cards myc-ygrid">\n' + "\n".join(ycard(FLEET_BY_OLD[o], lang, heading) for o in boat_olds) + "\n</div>"
 
 
 def cta_band(h, p, old, lang="en", call_label=None, wa_label=None):

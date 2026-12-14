@@ -198,7 +198,7 @@ def yacht_page(b):
         duration_html = f'<option value="4 hours" selected>4 hours, {price}</option>'
         inc_html = "\n".join(f"<li>{esc(i)}</li>" for i in included)
     if old in ia.PUBLISHED_OFFERS:
-        extra_note = ' Want more than 4 hours? <a href="/contact">Contact us</a> and we will set it up. Jet skis are $150 extra on regular dates.'
+        extra_note = ' Want more than 4 hours? <a href="/contact">Contact us</a> and we will set it up. Jet skis are $200 extra on regular dates.'
         if old == "isabella":
             extra_note += " Guests may bring alcohol."
         confirm = ""
@@ -656,7 +656,7 @@ def faq_page():
         ("fleet", "The fleet", [
             ("Which yacht is right for my group?", "Small, fast groups take the 25' Yamaha 255XD or the 28' Axopar Brabus. Birthdays and bachelorettes usually land on the 50' Isabella or the 55' Azimut. Milestone celebrations and client days go to the 62' Anvera, the 65' Azimut L'chaim and the 75' Aicon, and once-only events to the 85' Empire II with Jacuzzi. Browse <a href=\"/yachts\">all nine yachts</a>."),
             ("Is there a bathroom on board?", "The 50' Isabella, 65' Azimut L'chaim and 85' Empire II have a bathroom below deck. Ask when you book and we will match the boat to your group."),
-            ("Can we add a jet ski?", "Yes. Jet skis are $150 extra. Ask for one when you book."),
+            ("Can we add a jet ski?", "Yes. Jet skis are $200 extra. Ask for one when you book."),
             ("Which yacht has the Jacuzzi?", "The <a href=\"/yachts/85-empire\">85' Empire II</a>, the largest yacht in the fleet, at $5,000 for 4 hours."),
             ("How do I pick the right boat?", "Tell us the date and the occasion when you book and we will match the right yacht to the day."),
         ]),
@@ -698,7 +698,7 @@ def faq_page():
 def addons_page():
     old = "add-ons"
     title = "Yacht Charter Add-Ons in Miami | Miami Yacht Collective"
-    desc = "What comes with every Miami Yacht Collective charter, which yacht has a Jacuzzi, jet skis at $150 extra, and how to ask for other extras."
+    desc = "What comes with every Miami Yacht Collective charter, which yacht has a Jacuzzi, jet skis at $200 extra, and how to ask for other extras."
     check_lengths(title, desc)
     trail = section_crumb(old)
     body = f'''
@@ -723,7 +723,7 @@ def addons_page():
             <li><a href="/yachts/65-azimut-lchaim">65' Azimut L'chaim</a>: an inflatable slide and water toys are available at an additional cost.</li>
           </ul>
           <h2>Jet skis</h2>
-          <p>Jet skis are $150 extra. Ask for one when you book.</p>
+          <p>Jet skis are $200 extra. Ask for one when you book.</p>
           <h2>Have something specific in mind?</h2>
           <p>Decorations for a birthday, a photographer for a proposal, or a particular start time. Tell us what you&rsquo;re planning when you call or message and we&rsquo;ll tell you what we can arrange on the yacht you&rsquo;ve chosen and what it costs. We would rather answer honestly than list things on a page.</p>
           <!-- TODO(owner): confirm which add-ons MYC actually offers (catering, decorations, photographer, DJ/sound, water toys)

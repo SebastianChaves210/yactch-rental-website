@@ -581,3 +581,10 @@ html:not(.myc-js) .myc-acc-panel > div { visibility: visible; }
 .myc-nl-consent { max-width: 560px; margin: 8px auto 0; font: 400 12px/1.5 var(--myc-ui); color: var(--myc-slate); }
 @media (max-width: 767px) { .myc-nl { padding: 64px 0; } .myc-nl-p { font-size: 17px; } }
 .myc-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+
+/* card blocks on landing pages and hubs use the yachts-page card */
+.myc-cards.myc-ygrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; }
+@media (max-width: 1119px) { .myc-cards.myc-ygrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .myc-cards.myc-ygrid { grid-template-columns: 1fr; } }
+.myc-ymain .myc-cards.myc-ygrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) { .myc-ymain .myc-cards.myc-ygrid { grid-template-columns: 1fr; } }
