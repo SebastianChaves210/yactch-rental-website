@@ -68,8 +68,11 @@ def finish(doc, old, lang):
     """Self canonical and og:url on the translated URL; hidden (noindex) until published; hreflang when published."""
     url = ia.lang_abs(old, lang)
     en = SITE + PAGES[old]["url"]
+    doc = re.sub(r'\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*">', "", doc)   # the English page's own pairs
     doc = doc.replace(f'<link rel="canonical" href="{en}">', f'<link rel="canonical" href="{url}">', 1)
     doc = doc.replace(f'<meta property="og:url" content="{en}">', f'<meta property="og:url" content="{url}">', 1)
+    if old == "index" and '"BreadcrumbList"' not in doc:
+        doc = doc.replace("</head>", chrome.breadcrumb_jsonld([(chrome.T[lang]["home"], ia.lang_url(old, lang))]) + "\n</head>", 1)
     if ia.I18N_PUBLISHED:
         alts = "".join(f'\n  <link rel="alternate" hreflang="{c}" href="{ia.lang_abs(old, c)}">' for c in ("en", "es", "pt-BR"))
         alts += f'\n  <link rel="alternate" hreflang="x-default" href="{en}">'

@@ -597,9 +597,15 @@ def write_vercel():
             u = PAGES[old]["url"]
             url = ia.LANG_PREFIX[code] + ("" if u == "/" else u)
             file = f"{d}/{PAGES[old]['file']}"
-            if (REPO / file).exists():
-                add("/" + file, url)
-                rewrites.append({"source": url, "destination": "/" + file})
+            if not (REPO / file).exists():
+                continue
+            if url in {x["source"] for x in r}:
+                # /es and /pt still 301 to the two keyword landing pages (owner decision pending, REBUILD-NOTES.md).
+                # Until then the translated homepage is only reachable for review at /es/home and /pt/home.
+                rewrites.append({"source": url + "/home", "destination": "/" + file})
+                continue
+            add("/" + file, url)
+            rewrites.append({"source": url, "destination": "/" + file})
     # cleanUrls stays off: Vercel runs its 308 (/x.html -> /x) before these redirects, which made every .html URL a two-hop chain
     sources = [x["source"] for x in r]
     assert len(sources) == len(set(sources)), "duplicate redirect source"

@@ -1226,6 +1226,26 @@
       "statusCode": 301
     },
     {
+      "source": "/es/about.html",
+      "destination": "/es/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/about.html",
+      "destination": "/pt/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/add-ons.html",
+      "destination": "/es/add-ons",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/add-ons.html",
+      "destination": "/pt/add-ons",
+      "statusCode": 301
+    },
+    {
       "source": "/es/yachts/75-aicon.html",
       "destination": "/es/yachts/75-aicon",
       "statusCode": 301
@@ -1243,6 +1263,16 @@
     {
       "source": "/pt/yachts/62-anvera.html",
       "destination": "/pt/yachts/62-anvera",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/events/art-basel-yacht-charter-miami.html",
+      "destination": "/es/events/art-basel-yacht-charter-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/events/art-basel-yacht-charter-miami.html",
+      "destination": "/pt/events/art-basel-yacht-charter-miami",
       "statusCode": 301
     },
     {
@@ -1276,6 +1306,116 @@
       "statusCode": 301
     },
     {
+      "source": "/es/experiences/bachelor-party-yacht-miami.html",
+      "destination": "/es/experiences/bachelor-party-yacht-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/experiences/bachelor-party-yacht-miami.html",
+      "destination": "/pt/experiences/bachelor-party-yacht-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/experiences/bachelorette-yacht-party-miami.html",
+      "destination": "/es/experiences/bachelorette-yacht-party-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/experiences/bachelorette-yacht-party-miami.html",
+      "destination": "/pt/experiences/bachelorette-yacht-party-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/guides/best-time-yacht-charter-miami.html",
+      "destination": "/es/guides/best-time-yacht-charter-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/guides/best-time-yacht-charter-miami.html",
+      "destination": "/pt/guides/best-time-yacht-charter-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/experiences/birthday-yacht-party-miami.html",
+      "destination": "/es/experiences/birthday-yacht-party-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/experiences/birthday-yacht-party-miami.html",
+      "destination": "/pt/experiences/birthday-yacht-party-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/boat-rental-miami.html",
+      "destination": "/es/boat-rental-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/boat-rental-miami.html",
+      "destination": "/pt/boat-rental-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/guides/boating-license-miami-boat-rental.html",
+      "destination": "/es/guides/boating-license-miami-boat-rental",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/guides/boating-license-miami-boat-rental.html",
+      "destination": "/pt/guides/boating-license-miami-boat-rental",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/book.html",
+      "destination": "/es/book",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/book.html",
+      "destination": "/pt/book",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/guides/cheap-yacht-rental-miami.html",
+      "destination": "/es/guides/cheap-yacht-rental-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/guides/cheap-yacht-rental-miami.html",
+      "destination": "/pt/guides/cheap-yacht-rental-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/contact.html",
+      "destination": "/es/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/contact.html",
+      "destination": "/pt/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/experiences/corporate-yacht-charter-miami.html",
+      "destination": "/es/experiences/corporate-yacht-charter-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/experiences/corporate-yacht-charter-miami.html",
+      "destination": "/pt/experiences/corporate-yacht-charter-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/destinations/index.html",
+      "destination": "/es/destinations",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/destinations/index.html",
+      "destination": "/pt/destinations",
+      "statusCode": 301
+    },
+    {
       "source": "/es/yachts/85-empire.html",
       "destination": "/es/yachts/85-empire",
       "statusCode": 301
@@ -1283,6 +1423,36 @@
     {
       "source": "/pt/yachts/85-empire.html",
       "destination": "/pt/yachts/85-empire",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/events/index.html",
+      "destination": "/es/events",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/events/index.html",
+      "destination": "/pt/events",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/experiences/family-yacht-charter-miami.html",
+      "destination": "/es/experiences/family-yacht-charter-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/experiences/family-yacht-charter-miami.html",
+      "destination": "/pt/experiences/family-yacht-charter-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/faq.html",
+      "destination": "/es/faq",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/faq.html",
+      "destination": "/pt/faq",
       "statusCode": 301
     },
     {
@@ -1296,6 +1466,36 @@
       "statusCode": 301
     },
     {
+      "source": "/es/gallery.html",
+      "destination": "/es/gallery",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/gallery.html",
+      "destination": "/pt/gallery",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/guides/index.html",
+      "destination": "/es/guides",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/guides/index.html",
+      "destination": "/pt/guides",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/destinations/haulover-sandbar-boat-party-miami.html",
+      "destination": "/es/destinations/haulover-sandbar-boat-party-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/destinations/haulover-sandbar-boat-party-miami.html",
+      "destination": "/pt/destinations/haulover-sandbar-boat-party-miami",
+      "statusCode": 301
+    },
+    {
       "source": "/es/yachts/50-isabella.html",
       "destination": "/es/yachts/50-isabella",
       "statusCode": 301
@@ -1306,6 +1506,166 @@
       "statusCode": 301
     },
     {
+      "source": "/es/events/miami-grand-prix-yacht-charter.html",
+      "destination": "/es/events/miami-grand-prix-yacht-charter",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/events/miami-grand-prix-yacht-charter.html",
+      "destination": "/pt/events/miami-grand-prix-yacht-charter",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/guides/miami-sandbar-guide.html",
+      "destination": "/es/guides/miami-sandbar-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/guides/miami-sandbar-guide.html",
+      "destination": "/pt/guides/miami-sandbar-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/prices.html",
+      "destination": "/es/prices",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/prices.html",
+      "destination": "/pt/prices",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/events/new-years-eve-yacht-miami.html",
+      "destination": "/es/events/new-years-eve-yacht-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/events/new-years-eve-yacht-miami.html",
+      "destination": "/pt/events/new-years-eve-yacht-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/experiences/party-boat-rental-miami.html",
+      "destination": "/es/experiences/party-boat-rental-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/experiences/party-boat-rental-miami.html",
+      "destination": "/pt/experiences/party-boat-rental-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/experiences/private-sunset-cruise-miami.html",
+      "destination": "/es/experiences/private-sunset-cruise-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/experiences/private-sunset-cruise-miami.html",
+      "destination": "/pt/experiences/private-sunset-cruise-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/experiences/proposal-yacht-charter-miami.html",
+      "destination": "/es/experiences/proposal-yacht-charter-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/experiences/proposal-yacht-charter-miami.html",
+      "destination": "/pt/experiences/proposal-yacht-charter-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/experiences/quinceanera-yacht-party-miami.html",
+      "destination": "/es/experiences/quinceanera-yacht-party-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/experiences/quinceanera-yacht-party-miami.html",
+      "destination": "/pt/experiences/quinceanera-yacht-party-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/destinations/sandbar-yacht-charter-miami.html",
+      "destination": "/es/destinations/sandbar-yacht-charter-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/destinations/sandbar-yacht-charter-miami.html",
+      "destination": "/pt/destinations/sandbar-yacht-charter-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/experiences/index.html",
+      "destination": "/es/experiences",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/experiences/index.html",
+      "destination": "/pt/experiences",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/destinations/south-beach-yacht-rental.html",
+      "destination": "/es/destinations/south-beach-yacht-rental",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/destinations/south-beach-yacht-rental.html",
+      "destination": "/pt/destinations/south-beach-yacht-rental",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/events/spring-break-yacht-miami.html",
+      "destination": "/es/events/spring-break-yacht-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/events/spring-break-yacht-miami.html",
+      "destination": "/pt/events/spring-break-yacht-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/destinations/star-island-boat-tour-miami.html",
+      "destination": "/es/destinations/star-island-boat-tour-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/destinations/star-island-boat-tour-miami.html",
+      "destination": "/pt/destinations/star-island-boat-tour-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/experiences/wedding-reception-yacht-miami.html",
+      "destination": "/es/experiences/wedding-reception-yacht-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/experiences/wedding-reception-yacht-miami.html",
+      "destination": "/pt/experiences/wedding-reception-yacht-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/experiences/wedding-yacht-charter-miami.html",
+      "destination": "/es/experiences/wedding-yacht-charter-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/experiences/wedding-yacht-charter-miami.html",
+      "destination": "/pt/experiences/wedding-yacht-charter-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/guides/what-to-bring-yacht-charter-miami.html",
+      "destination": "/es/guides/what-to-bring-yacht-charter-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/guides/what-to-bring-yacht-charter-miami.html",
+      "destination": "/pt/guides/what-to-bring-yacht-charter-miami",
+      "statusCode": 301
+    },
+    {
       "source": "/es/yachts/index.html",
       "destination": "/es/yachts",
       "statusCode": 301
@@ -1313,6 +1673,56 @@
     {
       "source": "/pt/yachts/index.html",
       "destination": "/pt/yachts",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/experiences/yacht-charter-before-cruise-miami.html",
+      "destination": "/es/experiences/yacht-charter-before-cruise-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/experiences/yacht-charter-before-cruise-miami.html",
+      "destination": "/pt/experiences/yacht-charter-before-cruise-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/experiences/yacht-party-miami.html",
+      "destination": "/es/experiences/yacht-party-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/experiences/yacht-party-miami.html",
+      "destination": "/pt/experiences/yacht-party-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/experiences/yacht-photoshoot-miami.html",
+      "destination": "/es/experiences/yacht-photoshoot-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/experiences/yacht-photoshoot-miami.html",
+      "destination": "/pt/experiences/yacht-photoshoot-miami",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/destinations/yacht-rental-brickell.html",
+      "destination": "/es/destinations/yacht-rental-brickell",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/destinations/yacht-rental-brickell.html",
+      "destination": "/pt/destinations/yacht-rental-brickell",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/destinations/yacht-rental-miami-beach.html",
+      "destination": "/es/destinations/yacht-rental-miami-beach",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/destinations/yacht-rental-miami-beach.html",
+      "destination": "/pt/destinations/yacht-rental-miami-beach",
       "statusCode": 301
     },
     {
@@ -1578,6 +1988,22 @@
       "destination": "/pay/index.html"
     },
     {
+      "source": "/es/about",
+      "destination": "/es/about.html"
+    },
+    {
+      "source": "/pt/about",
+      "destination": "/pt/about.html"
+    },
+    {
+      "source": "/es/add-ons",
+      "destination": "/es/add-ons.html"
+    },
+    {
+      "source": "/pt/add-ons",
+      "destination": "/pt/add-ons.html"
+    },
+    {
       "source": "/es/yachts/75-aicon",
       "destination": "/es/yachts/75-aicon.html"
     },
@@ -1592,6 +2018,14 @@
     {
       "source": "/pt/yachts/62-anvera",
       "destination": "/pt/yachts/62-anvera.html"
+    },
+    {
+      "source": "/es/events/art-basel-yacht-charter-miami",
+      "destination": "/es/events/art-basel-yacht-charter-miami.html"
+    },
+    {
+      "source": "/pt/events/art-basel-yacht-charter-miami",
+      "destination": "/pt/events/art-basel-yacht-charter-miami.html"
     },
     {
       "source": "/es/yachts/28-axopar-brabus",
@@ -1618,12 +2052,124 @@
       "destination": "/pt/yachts/65-azimut-lchaim.html"
     },
     {
+      "source": "/es/experiences/bachelor-party-yacht-miami",
+      "destination": "/es/experiences/bachelor-party-yacht-miami.html"
+    },
+    {
+      "source": "/pt/experiences/bachelor-party-yacht-miami",
+      "destination": "/pt/experiences/bachelor-party-yacht-miami.html"
+    },
+    {
+      "source": "/es/experiences/bachelorette-yacht-party-miami",
+      "destination": "/es/experiences/bachelorette-yacht-party-miami.html"
+    },
+    {
+      "source": "/pt/experiences/bachelorette-yacht-party-miami",
+      "destination": "/pt/experiences/bachelorette-yacht-party-miami.html"
+    },
+    {
+      "source": "/es/guides/best-time-yacht-charter-miami",
+      "destination": "/es/guides/best-time-yacht-charter-miami.html"
+    },
+    {
+      "source": "/pt/guides/best-time-yacht-charter-miami",
+      "destination": "/pt/guides/best-time-yacht-charter-miami.html"
+    },
+    {
+      "source": "/es/experiences/birthday-yacht-party-miami",
+      "destination": "/es/experiences/birthday-yacht-party-miami.html"
+    },
+    {
+      "source": "/pt/experiences/birthday-yacht-party-miami",
+      "destination": "/pt/experiences/birthday-yacht-party-miami.html"
+    },
+    {
+      "source": "/es/boat-rental-miami",
+      "destination": "/es/boat-rental-miami.html"
+    },
+    {
+      "source": "/pt/boat-rental-miami",
+      "destination": "/pt/boat-rental-miami.html"
+    },
+    {
+      "source": "/es/guides/boating-license-miami-boat-rental",
+      "destination": "/es/guides/boating-license-miami-boat-rental.html"
+    },
+    {
+      "source": "/pt/guides/boating-license-miami-boat-rental",
+      "destination": "/pt/guides/boating-license-miami-boat-rental.html"
+    },
+    {
+      "source": "/es/book",
+      "destination": "/es/book.html"
+    },
+    {
+      "source": "/pt/book",
+      "destination": "/pt/book.html"
+    },
+    {
+      "source": "/es/guides/cheap-yacht-rental-miami",
+      "destination": "/es/guides/cheap-yacht-rental-miami.html"
+    },
+    {
+      "source": "/pt/guides/cheap-yacht-rental-miami",
+      "destination": "/pt/guides/cheap-yacht-rental-miami.html"
+    },
+    {
+      "source": "/es/contact",
+      "destination": "/es/contact.html"
+    },
+    {
+      "source": "/pt/contact",
+      "destination": "/pt/contact.html"
+    },
+    {
+      "source": "/es/experiences/corporate-yacht-charter-miami",
+      "destination": "/es/experiences/corporate-yacht-charter-miami.html"
+    },
+    {
+      "source": "/pt/experiences/corporate-yacht-charter-miami",
+      "destination": "/pt/experiences/corporate-yacht-charter-miami.html"
+    },
+    {
+      "source": "/es/destinations",
+      "destination": "/es/destinations/index.html"
+    },
+    {
+      "source": "/pt/destinations",
+      "destination": "/pt/destinations/index.html"
+    },
+    {
       "source": "/es/yachts/85-empire",
       "destination": "/es/yachts/85-empire.html"
     },
     {
       "source": "/pt/yachts/85-empire",
       "destination": "/pt/yachts/85-empire.html"
+    },
+    {
+      "source": "/es/events",
+      "destination": "/es/events/index.html"
+    },
+    {
+      "source": "/pt/events",
+      "destination": "/pt/events/index.html"
+    },
+    {
+      "source": "/es/experiences/family-yacht-charter-miami",
+      "destination": "/es/experiences/family-yacht-charter-miami.html"
+    },
+    {
+      "source": "/pt/experiences/family-yacht-charter-miami",
+      "destination": "/pt/experiences/family-yacht-charter-miami.html"
+    },
+    {
+      "source": "/es/faq",
+      "destination": "/es/faq.html"
+    },
+    {
+      "source": "/pt/faq",
+      "destination": "/pt/faq.html"
     },
     {
       "source": "/es/yachts/50-flybridge",
@@ -1634,6 +2180,38 @@
       "destination": "/pt/yachts/50-flybridge.html"
     },
     {
+      "source": "/es/gallery",
+      "destination": "/es/gallery.html"
+    },
+    {
+      "source": "/pt/gallery",
+      "destination": "/pt/gallery.html"
+    },
+    {
+      "source": "/es/guides",
+      "destination": "/es/guides/index.html"
+    },
+    {
+      "source": "/pt/guides",
+      "destination": "/pt/guides/index.html"
+    },
+    {
+      "source": "/es/destinations/haulover-sandbar-boat-party-miami",
+      "destination": "/es/destinations/haulover-sandbar-boat-party-miami.html"
+    },
+    {
+      "source": "/pt/destinations/haulover-sandbar-boat-party-miami",
+      "destination": "/pt/destinations/haulover-sandbar-boat-party-miami.html"
+    },
+    {
+      "source": "/es/home",
+      "destination": "/es/index.html"
+    },
+    {
+      "source": "/pt/home",
+      "destination": "/pt/index.html"
+    },
+    {
       "source": "/es/yachts/50-isabella",
       "destination": "/es/yachts/50-isabella.html"
     },
@@ -1642,12 +2220,180 @@
       "destination": "/pt/yachts/50-isabella.html"
     },
     {
+      "source": "/es/events/miami-grand-prix-yacht-charter",
+      "destination": "/es/events/miami-grand-prix-yacht-charter.html"
+    },
+    {
+      "source": "/pt/events/miami-grand-prix-yacht-charter",
+      "destination": "/pt/events/miami-grand-prix-yacht-charter.html"
+    },
+    {
+      "source": "/es/guides/miami-sandbar-guide",
+      "destination": "/es/guides/miami-sandbar-guide.html"
+    },
+    {
+      "source": "/pt/guides/miami-sandbar-guide",
+      "destination": "/pt/guides/miami-sandbar-guide.html"
+    },
+    {
+      "source": "/es/prices",
+      "destination": "/es/prices.html"
+    },
+    {
+      "source": "/pt/prices",
+      "destination": "/pt/prices.html"
+    },
+    {
+      "source": "/es/events/new-years-eve-yacht-miami",
+      "destination": "/es/events/new-years-eve-yacht-miami.html"
+    },
+    {
+      "source": "/pt/events/new-years-eve-yacht-miami",
+      "destination": "/pt/events/new-years-eve-yacht-miami.html"
+    },
+    {
+      "source": "/es/experiences/party-boat-rental-miami",
+      "destination": "/es/experiences/party-boat-rental-miami.html"
+    },
+    {
+      "source": "/pt/experiences/party-boat-rental-miami",
+      "destination": "/pt/experiences/party-boat-rental-miami.html"
+    },
+    {
+      "source": "/es/experiences/private-sunset-cruise-miami",
+      "destination": "/es/experiences/private-sunset-cruise-miami.html"
+    },
+    {
+      "source": "/pt/experiences/private-sunset-cruise-miami",
+      "destination": "/pt/experiences/private-sunset-cruise-miami.html"
+    },
+    {
+      "source": "/es/experiences/proposal-yacht-charter-miami",
+      "destination": "/es/experiences/proposal-yacht-charter-miami.html"
+    },
+    {
+      "source": "/pt/experiences/proposal-yacht-charter-miami",
+      "destination": "/pt/experiences/proposal-yacht-charter-miami.html"
+    },
+    {
+      "source": "/es/experiences/quinceanera-yacht-party-miami",
+      "destination": "/es/experiences/quinceanera-yacht-party-miami.html"
+    },
+    {
+      "source": "/pt/experiences/quinceanera-yacht-party-miami",
+      "destination": "/pt/experiences/quinceanera-yacht-party-miami.html"
+    },
+    {
+      "source": "/es/destinations/sandbar-yacht-charter-miami",
+      "destination": "/es/destinations/sandbar-yacht-charter-miami.html"
+    },
+    {
+      "source": "/pt/destinations/sandbar-yacht-charter-miami",
+      "destination": "/pt/destinations/sandbar-yacht-charter-miami.html"
+    },
+    {
+      "source": "/es/experiences",
+      "destination": "/es/experiences/index.html"
+    },
+    {
+      "source": "/pt/experiences",
+      "destination": "/pt/experiences/index.html"
+    },
+    {
+      "source": "/es/destinations/south-beach-yacht-rental",
+      "destination": "/es/destinations/south-beach-yacht-rental.html"
+    },
+    {
+      "source": "/pt/destinations/south-beach-yacht-rental",
+      "destination": "/pt/destinations/south-beach-yacht-rental.html"
+    },
+    {
+      "source": "/es/events/spring-break-yacht-miami",
+      "destination": "/es/events/spring-break-yacht-miami.html"
+    },
+    {
+      "source": "/pt/events/spring-break-yacht-miami",
+      "destination": "/pt/events/spring-break-yacht-miami.html"
+    },
+    {
+      "source": "/es/destinations/star-island-boat-tour-miami",
+      "destination": "/es/destinations/star-island-boat-tour-miami.html"
+    },
+    {
+      "source": "/pt/destinations/star-island-boat-tour-miami",
+      "destination": "/pt/destinations/star-island-boat-tour-miami.html"
+    },
+    {
+      "source": "/es/experiences/wedding-reception-yacht-miami",
+      "destination": "/es/experiences/wedding-reception-yacht-miami.html"
+    },
+    {
+      "source": "/pt/experiences/wedding-reception-yacht-miami",
+      "destination": "/pt/experiences/wedding-reception-yacht-miami.html"
+    },
+    {
+      "source": "/es/experiences/wedding-yacht-charter-miami",
+      "destination": "/es/experiences/wedding-yacht-charter-miami.html"
+    },
+    {
+      "source": "/pt/experiences/wedding-yacht-charter-miami",
+      "destination": "/pt/experiences/wedding-yacht-charter-miami.html"
+    },
+    {
+      "source": "/es/guides/what-to-bring-yacht-charter-miami",
+      "destination": "/es/guides/what-to-bring-yacht-charter-miami.html"
+    },
+    {
+      "source": "/pt/guides/what-to-bring-yacht-charter-miami",
+      "destination": "/pt/guides/what-to-bring-yacht-charter-miami.html"
+    },
+    {
       "source": "/es/yachts",
       "destination": "/es/yachts/index.html"
     },
     {
       "source": "/pt/yachts",
       "destination": "/pt/yachts/index.html"
+    },
+    {
+      "source": "/es/experiences/yacht-charter-before-cruise-miami",
+      "destination": "/es/experiences/yacht-charter-before-cruise-miami.html"
+    },
+    {
+      "source": "/pt/experiences/yacht-charter-before-cruise-miami",
+      "destination": "/pt/experiences/yacht-charter-before-cruise-miami.html"
+    },
+    {
+      "source": "/es/experiences/yacht-party-miami",
+      "destination": "/es/experiences/yacht-party-miami.html"
+    },
+    {
+      "source": "/pt/experiences/yacht-party-miami",
+      "destination": "/pt/experiences/yacht-party-miami.html"
+    },
+    {
+      "source": "/es/experiences/yacht-photoshoot-miami",
+      "destination": "/es/experiences/yacht-photoshoot-miami.html"
+    },
+    {
+      "source": "/pt/experiences/yacht-photoshoot-miami",
+      "destination": "/pt/experiences/yacht-photoshoot-miami.html"
+    },
+    {
+      "source": "/es/destinations/yacht-rental-brickell",
+      "destination": "/es/destinations/yacht-rental-brickell.html"
+    },
+    {
+      "source": "/pt/destinations/yacht-rental-brickell",
+      "destination": "/pt/destinations/yacht-rental-brickell.html"
+    },
+    {
+      "source": "/es/destinations/yacht-rental-miami-beach",
+      "destination": "/es/destinations/yacht-rental-miami-beach.html"
+    },
+    {
+      "source": "/pt/destinations/yacht-rental-miami-beach",
+      "destination": "/pt/destinations/yacht-rental-miami-beach.html"
     },
     {
       "source": "/es/yachts/25-yamaha-255xd",
