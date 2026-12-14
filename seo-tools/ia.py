@@ -444,7 +444,7 @@ DESCRIPTIONS = {
     "miami-grand-prix-yacht-charter": "Private yacht charters for Miami Grand Prix weekend in early May: your own yacht with captain and crew on Biscayne Bay from $1,000 on the 50' Flybridge.",
     "miami-yacht-rental-prices": "Real 2026 prices for 4 hours: 50' Flybridge $1,000, 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000. Captain and crew included. Text to book.",
     "boat-rental-miami": "Rent a private boat in Miami with captain and crew included, so no boating license needed. 4 hours from $1,000 on the 50' Flybridge. Text to book.",
-    "boating-license-miami-boat-rental": "Short answer: not with a captain. Florida has no boating license, but drivers born in 1988 or later need a Boating Safety ID Card. See the 2026 rules.",
+    "boating-license-miami-boat-rental": "No license needed with a captain: the 50' Flybridge is $1,000 for 4 hours. Driving a boat or jet ski yourself in Florida? See who needs the card.",
     "cheap-yacht-rental-miami": "Looking for a cheap yacht rental in Miami? See what $1,000 gets you for 4 hours, what to ask any operator and how to keep the price low. Text to book.",
     "what-to-bring-yacht-charter-miami": 'The packing list for a Miami yacht charter: what to wear, which sunscreen to use, what shoes work on deck and what to leave at the dock.',
     "miami-sandbar-guide": "Where to find Nixon's Sandbar, Haulover and Stiltsville by private yacht. Sandbar charters in Miami from $1,000 on the 50' Flybridge, captain included.",
