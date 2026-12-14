@@ -18,7 +18,7 @@ T = {
                all_fleet="View the full fleet", all_exp="All experiences", all_dest="All destinations", from_="from",
                per="/ 4 hours", main_nav="Main", lang_nav="Language", mobile_nav="Mobile",
                footer_h="Let’s plan your private voyage now",
-               footer_p="Call or WhatsApp with your date and group size. Captain and crew included, from $1,000 for 4 hours.",
+               footer_p="Call or WhatsApp with your date and group size. Captain and crew included, from $1,000 on the <a href=\"/yachts/50-flybridge\">50' Flybridge</a> for 4 hours.",
                tagline="Private yacht charters in Miami with captain and crew included. One dock on the Miami River, nine yachts from 25 to 85 feet, booked direct.",
                fleet="Fleet", exp_dest="Experiences &amp; Destinations", company="Company", all_yachts="All yachts &amp; prices",
                events="Miami events", gallery="Gallery", faq="FAQ", addons="Add-ons", book_short="Book a yacht",
@@ -260,7 +260,7 @@ def header(old, lang="en"):
 
 def footer(old, lang="en"):
     t = T[lang]
-    # This page publishes New Year's rates from $8,000. The sitewide line quotes the regular-date rate.
+    # New Year's Eve has no published dollar rate. The sitewide line quotes the regular-date rate.
     if old == "new-years-eve-yacht-miami" and lang == "en":
         t = dict(t)
         t["footer_p"] = "Call or WhatsApp with your date and group size. Captain and crew included."

@@ -288,7 +288,7 @@ def build_all(only=None):
     pages.append(dict(
         old="party-boat-rental-miami",
         title="Miami Party Boat? Skip the Crowd, Rent a Private Yacht",
-        desc="Skip the shared party boat. Book your own private yacht: 4 hours from $1,000 with captain, crew and fuel included. Planning NYE or a birthday? Text us.",
+        desc="Skip the shared party boat. Book your own private yacht: 4 hours from $1,000 on the 50' Flybridge with captain, crew and fuel included.",
         service="Party boat rental in Miami",
         image=GALLERY["party"][0][0],
         og_alt="Flybridge of the 50' Isabella, a private party boat in Miami",
@@ -326,7 +326,7 @@ def build_all(only=None):
 
     pages.append(dict(
         old="sandbar-yacht-charter-miami",
-        title="Miami Sandbar Yacht Charter | From $1,000",
+        title="Nixon's Sandbar Miami | 50' Flybridge from $1,000",
         desc="Sandbar yacht charter in Miami at Nixon's Sandbar, off Key Biscayne. 50' Flybridge $1,000, 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000, from the Miami River.",
         service="Miami sandbar yacht charter",
         image=GALLERY["sandbar"][0][0],
@@ -420,7 +420,7 @@ def build_all(only=None):
 
     pages.append(dict(
         old="private-sunset-cruise-miami",
-        title="Sunset Yacht Cruise Miami | Private from $1,000",
+        title="Sunset Cruise Miami | 50' Flybridge from $1,000",
         desc="Private sunset yacht cruise in Miami, your group only. 50' Flybridge $1,000, 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for a 4 hour private charter.",
         service="Private sunset yacht cruise in Miami",
         image=GALLERY["sunset"][0][0],
@@ -456,7 +456,7 @@ def build_all(only=None):
 
     pages.append(dict(
         old="birthday-yacht-party-miami",
-        title="Birthday Yacht Rental Miami | Private Party from $1,000",
+        title="Birthday Yacht Miami | 50' Flybridge from $1,000",
         desc="Birthday yacht party in Miami on a private yacht with captain and crew. 50' Flybridge $1,000, 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours.",
         service="Birthday yacht party in Miami",
         image=GALLERY["birthday"][0][0],
@@ -498,8 +498,8 @@ def build_all(only=None):
 
     pages.append(dict(
         old="wedding-yacht-charter-miami",
-        title="Wedding Yacht Rental Miami [2026] | Private From $1,000",
-        desc="Say I do on the water. Private wedding yacht charters in Miami with captain and crew. 4 hours from $1,000. The 50' Isabella is $1,500.",
+        title="Wedding Yacht Miami | 50' Flybridge from $1,000",
+        desc="Say I do on the water. Private wedding yacht charters in Miami with captain and crew. 4 hours from $1,000 on the 50' Flybridge. The 50' Isabella is $1,500.",
         service="Wedding yacht rentals in Miami",
         service_type="Wedding yacht charter in Miami",
         image=GALLERY["wedding"][0][0],
@@ -557,7 +557,7 @@ def build_all(only=None):
 
     pages.append(dict(
         old="wedding-reception-yacht-miami",
-        title="Wedding Reception on a Yacht Miami | From $1,000",
+        title="Yacht Reception Miami | 50' Flybridge from $1,000",
         desc="Wedding reception on a yacht in Miami after a ceremony on land. 50' Flybridge $1,000, 50' Isabella $1,500, 75' Aicon $3,500, 85' Empire II $5,000 for 4 hours.",
         service="Wedding reception on a yacht in Miami",
         image=GALLERY["reception"][0][0],
@@ -647,7 +647,7 @@ def build_all(only=None):
     pages.append(dict(
         old="star-island-boat-tour-miami",
         title="Star Island Boat Tour Miami | See Celebrity Homes [Private]",
-        desc="Skip the crowded tour boat. See the Star Island celebrity homes from your own private yacht, captain and crew included. 4 hours from $1,000. Text us.",
+        desc="Skip the crowded tour boat. See the Star Island celebrity homes from your own private yacht. 4 hours from $1,000 on the 50' Flybridge.",
         service="Star Island celebrity homes boat tour",
         image=GALLERY["star"][0][0],
         og_alt="View from the bow of the 50' Isabella on a Star Island boat tour",
@@ -701,7 +701,7 @@ def build_all(only=None):
 
     pages.append(dict(
         old="bachelorette-yacht-party-miami",
-        title="Bachelorette Party Boat Miami | No Strangers, From $1,000",
+        title="Bachelorette Yacht Miami | 50' Flybridge from $1,000",
         desc="A private yacht for the bride and her friends only, not a shared party boat. 50' Flybridge $1,000, Isabella $1,500, Aicon $3,500, Empire II $5,000.",
         service="Bachelorette yacht party in Miami",
         image=GALLERY["bachelorette"][0][0],
