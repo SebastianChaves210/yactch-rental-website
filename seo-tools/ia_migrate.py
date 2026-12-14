@@ -200,6 +200,9 @@ STEPS_HTML = """<div class="myc-steps">
 
 
 def patch_index(s):
+    # Homepage hero (2026-12-14): re-rendered from chrome.home_hero between its markers on every run
+    s = re.sub(r'(<!-- myc-home-hero START -->\n        ).*?(\n        <!-- myc-home-hero END -->)',
+               lambda m: m.group(1) + chrome.home_hero("index", "en") + m.group(2), s, count=1, flags=re.S)
     if 'href="/destinations"' not in s:
         s = s.replace('<h2>Explore the Fleet &amp; Experiences</h2>',
                       '<h2>Explore the Fleet &amp; Experiences</h2>\n          <p>Choose by place on the <a href="/destinations">destinations</a> pages, the sandbar, Star Island, Miami Beach, South Beach and Brickell, or by date on the <a href="/events">Miami event weeks</a> pages. Questions first? The <a href="/faq">FAQ</a> answers the ones we hear most, and <a href="/book">booking</a> takes one message.</p>', 1)

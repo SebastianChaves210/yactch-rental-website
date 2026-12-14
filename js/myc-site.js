@@ -12,7 +12,12 @@
   /* ---------------- header ---------------- */
   var header = document.getElementById('myc-header');
   if (header) {
-    var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 24); };
+    // Homepage: the header is transparent over the hero and turns solid once the hero is scrolled past.
+    var hero = document.querySelector('.myc-hh');
+    var onScroll = function () {
+      header.classList.toggle('is-scrolled', window.scrollY > 24);
+      if (hero) header.classList.toggle('is-solid', hero.getBoundingClientRect().bottom <= header.offsetHeight + 1);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
 
