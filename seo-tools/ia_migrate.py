@@ -587,7 +587,8 @@ def write_vercel():
     # every page served today: .html URL -> clean URL, clean URL -> file
     for old, p in PAGES.items():
         serve(p["url"], p["file"])
-    for name in ("401", "search"):
+    # "review" is the standalone post-trip Google review page: noindex, not in PAGES, not in the sitemap
+    for name in ("401", "search", "review"):
         serve(f"/{name}", f"{name}.html")
     for f in sorted((REPO / "pay").glob("*.html")):
         serve("/pay" if f.name == "index.html" else f"/pay/{f.stem}", f"pay/{f.name}")

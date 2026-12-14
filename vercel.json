@@ -1196,6 +1196,11 @@
       "statusCode": 301
     },
     {
+      "source": "/review.html",
+      "destination": "/review",
+      "statusCode": 301
+    },
+    {
       "source": "/pay/anvera.html",
       "destination": "/pay/anvera",
       "statusCode": 301
@@ -1970,6 +1975,10 @@
     {
       "source": "/search",
       "destination": "/search.html"
+    },
+    {
+      "source": "/review",
+      "destination": "/review.html"
     },
     {
       "source": "/pay/anvera",

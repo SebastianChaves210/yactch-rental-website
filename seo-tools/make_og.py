@@ -61,6 +61,7 @@ PAGES = {
     "gallery": ("lchaim-guests", "Gallery", "Life on board, Miami style", "9 yachts  ·  50' Flybridge from $1,000 / 4 hours"),
     "guides": ("lchaim-bow", "Guides", "Miami yacht charter guides", "Planning tips from the Miami River dock"),
     "404": ("hero", "Miami Yacht Collective", "Private yacht rentals in Miami", "50' Flybridge from $1,000 / 4 hours  ·  " + STD),
+    "review": ("85-empire", "Thank you for sailing with us", "How was your time on the water?", "Share a quick Google review"),  # link preview in the post-trip text message
     # ---- 2026-10-28 information architecture: hubs, FAQ, add-ons, legal drafts ----
     "destinations": ("lchaim-fisher", "Destinations", "Where a Miami yacht charter goes", "Sandbar  ·  Star Island  ·  Miami Beach  ·  Brickell"),
     "events": ("empire-deck", "Miami event weeks", "One clear price for every event week", "Art Basel  ·  New Year’s Eve  ·  Spring break  ·  Grand Prix"),

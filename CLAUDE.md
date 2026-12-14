@@ -94,10 +94,18 @@ These supersede older lines in this file where they conflict.
 - **Serving:** `cleanUrls` is off; every URL is a generated rewrite in `vercel.json`. Run `ia_migrate.py --write` after adding a page.
 - **Forms:** the lead pop-up, yacht request form and newsletter post to the existing formsubmit.co handler (`LEAD_ENDPOINT` in `js/myc-site.js`) with the `company` honeypot, then offer WhatsApp.
 
+## Post-trip review page (2026-12-14, see REVIEW-PAGE-NOTES.md)
+
+- `/review` → `review.html`: standalone page customers open from a text message to draft and post a Google review. Deliberately outside the site system: not in `PAGES`, not in the sitemap, `noindex, nofollow`, no header/footer/modal chrome (only the logo, plus Call and WhatsApp links in its footer), its own inline CSS with the site tokens copied by value, and excluded from `seo_validate.py`. `ia_migrate.py` only writes its rewrite and `.html` redirect.
+- All copy and the phrase bank live in `js/myc-review-strings.js`; logic and the URL parameter contract (`name`, `boat`, `trip`, `captain`) in `js/myc-review.js`. The boat slug → name JSON inside `review.html` is generated from `FLEET`: run `python3 seo-tools/build_review.py` after a fleet change.
+- After editing a phrase run `node seo-tools/test_review_engine.js`. Drafts may only mention what the customer tapped, never a price, a headcount, a discount or a reward, and never a dash.
+- GA4 on this page is sent without the query string (the link carries the customer's first name). Do not add the Vercel insights script or any other tracker here.
+
 ## Pages
 
 | Page | URL → file | Notes |
 |------|------|-------|
+| Post-trip review | `/review` → `review.html` | Standalone, `noindex`, not in the sitemap. See the section above |
 | Homepage | `/` → `index.html` | Hero video (poster only on phones), fleet grid, FAQ, CTA. The H1 holds a `.myc-h1-kicker` span plus the headline. Keeps jQuery/webflow.js for its interactions |
 | Fleet hub | `/yachts` → `yachts/index.html` | Generated (`build_site.py fleet`): filterable cards (size, budget, feature), at-a-glance table, how to choose, FAQ, ItemList schema |
 | Yacht detail pages | `/yachts/85-empire`, `/yachts/75-aicon`, `/yachts/65-azimut-lchaim`, `/yachts/62-anvera`, `/yachts/55-azimut`, `/yachts/50-isabella`, `/yachts/28-axopar-brabus`, `/yachts/25-yamaha-255xd` → `yachts/<slug>.html` | 8 boats, generated (`build_site.py yachts`) from `FLEET` + `fleet_content.json`: stat strip, lightbox gallery, pricing tiers, specs `<dl>`, included + amenities (from the photos only), sample itinerary, occasion chips, FAQ, WhatsApp booking widget, similar yachts, sticky price bar. The 90' Acgua Alberti was removed 2026-10-04; its URLs redirect to the Deep Blue. The 48' Isabella and 46' Maxum were merged into the 50' Isabella 2026-11-30 (no jet ski included; jet skis are $150 extra); their page and `/pay` URLs redirect to it. Fleet count "8"/"eight" sitewide, top price $5,000 |

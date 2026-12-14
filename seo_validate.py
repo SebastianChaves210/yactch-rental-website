@@ -22,7 +22,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parent
 SITE = "https://miamiyachtcollective.com"
 EXCLUDE_DIRS = {"pay", "utility", "node_modules", "app", "public", "seo-audit-output", "seo-tools", "scripts", "screenshots", ".next", ".playwright-mcp", "current-site"}
-EXCLUDE_FILES = {"logo-preview.html", "search.html", "401.html"}
+EXCLUDE_FILES = {"logo-preview.html", "search.html", "401.html", "review.html"}  # review.html: standalone noindex page, no site chrome by design
 HUBS = {"/", "/yachts", "/experiences", "/destinations", "/events", "/guides", "/prices", "/faq"}
 ALLOWED_TEL = {"tel:+17876645040", "tel:7876645040"}
 COMPETITORS = ["royal"]
