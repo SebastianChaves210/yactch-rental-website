@@ -198,7 +198,7 @@ PAGES.append(dict(
 {{GALLERY}}
 
 <h2>The three charters for a South Beach day</h2>
-<p>Everything starts at $1,000. The <a href="isabella.html">50' Isabella</a> is $1,500, the <a href="aicon.html">75' Aicon</a> is $3,500 and the <a href="empire.html">85' Empire II</a> is $5,000. On all three, the rate includes a licensed captain, fuel, taxes and fees, ice, towels, floaties and a Bluetooth sound system, and the price is for the whole boat, not per person. Pick a date and <a href="booking.html">book your charter</a>.</p>
+<p>From $1,000 for 4 hours on the <a href="flybridge.html">50' Flybridge</a>. The <a href="isabella.html">50' Isabella</a> is $1,500, the <a href="aicon.html">75' Aicon</a> is $3,500 and the <a href="empire.html">85' Empire II</a> is $5,000. On all three, the rate includes a licensed captain, fuel, taxes and fees, ice, towels, floaties and a Bluetooth sound system, and the price is for the whole boat, not per person. Pick a date and <a href="booking.html">book your charter</a>.</p>
 
 <h2>Boats popular with South Beach guests</h2>
 {{TABLE}}

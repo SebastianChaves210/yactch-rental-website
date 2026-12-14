@@ -588,3 +588,70 @@ html .modal-close { width: 44px; height: 44px; display: flex; align-items: cente
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+/* Break the hero subline after the first sentence on wide screens. */
+@media (min-width: 768px) {
+  .home-hero-section .home-hero-intro {
+    max-width: 22em;
+  }
+}
+
+/* Phone homepage hero: smaller headline, open spacing, clear of the sticky bar.
+   Scoped to .home-hero-section so the gallery intro is unchanged. */
+@media (max-width: 480px) {
+  .home-hero-section .w-background-video::after {
+    background:
+      linear-gradient(180deg,
+        rgba(8, 21, 36, 0.48) 0%,
+        rgba(8, 21, 36, 0.28) 42%,
+        rgba(8, 21, 36, 0.58) 100%),
+      linear-gradient(100deg,
+        rgba(8, 21, 36, 0.5) 0%,
+        rgba(8, 21, 36, 0.22) 58%,
+        rgba(8, 21, 36, 0.05) 100%);
+  }
+
+  .home-hero-section .hero-block {
+    box-sizing: border-box;
+    height: 100vh;
+    height: 100dvh;
+    justify-content: center;
+    padding-top: 84px;
+    padding-bottom: calc(108px + env(safe-area-inset-bottom));
+  }
+
+  .home-hero-section .home-hero-block {
+    align-items: flex-start;
+    height: 100%;
+    padding-bottom: 0;
+  }
+
+  .home-hero-section .home-hero-text-block {
+    width: 100%;
+    max-width: none;
+    justify-content: center;
+    gap: 0;
+    padding-bottom: 0;
+  }
+
+  .home-hero-section .home-hero-title-block > h1.myc-h1-kicker {
+    margin: 0 0 18px;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    line-height: 1.35;
+  }
+
+  .home-hero-section .home-hero-title-block > .home-hero-title {
+    margin: 0 0 18px;
+    max-width: 10.6em;
+    font-size: clamp(2.05rem, 8.6vw, 2.4rem);
+    line-height: 1.02;
+  }
+
+  .home-hero-section .home-hero-intro {
+    margin: 0 0 24px;
+    max-width: 22rem;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+}
