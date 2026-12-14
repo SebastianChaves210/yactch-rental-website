@@ -1224,6 +1224,106 @@
       "source": "/pay.html",
       "destination": "/pay",
       "statusCode": 301
+    },
+    {
+      "source": "/es/yachts/75-aicon.html",
+      "destination": "/es/yachts/75-aicon",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/yachts/75-aicon.html",
+      "destination": "/pt/yachts/75-aicon",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/yachts/62-anvera.html",
+      "destination": "/es/yachts/62-anvera",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/yachts/62-anvera.html",
+      "destination": "/pt/yachts/62-anvera",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/yachts/28-axopar-brabus.html",
+      "destination": "/es/yachts/28-axopar-brabus",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/yachts/28-axopar-brabus.html",
+      "destination": "/pt/yachts/28-axopar-brabus",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/yachts/55-azimut.html",
+      "destination": "/es/yachts/55-azimut",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/yachts/55-azimut.html",
+      "destination": "/pt/yachts/55-azimut",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/yachts/65-azimut-lchaim.html",
+      "destination": "/es/yachts/65-azimut-lchaim",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/yachts/65-azimut-lchaim.html",
+      "destination": "/pt/yachts/65-azimut-lchaim",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/yachts/85-empire.html",
+      "destination": "/es/yachts/85-empire",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/yachts/85-empire.html",
+      "destination": "/pt/yachts/85-empire",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/yachts/50-flybridge.html",
+      "destination": "/es/yachts/50-flybridge",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/yachts/50-flybridge.html",
+      "destination": "/pt/yachts/50-flybridge",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/yachts/50-isabella.html",
+      "destination": "/es/yachts/50-isabella",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/yachts/50-isabella.html",
+      "destination": "/pt/yachts/50-isabella",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/yachts/index.html",
+      "destination": "/es/yachts",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/yachts/index.html",
+      "destination": "/pt/yachts",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/yachts/25-yamaha-255xd.html",
+      "destination": "/es/yachts/25-yamaha-255xd",
+      "statusCode": 301
+    },
+    {
+      "source": "/pt/yachts/25-yamaha-255xd.html",
+      "destination": "/pt/yachts/25-yamaha-255xd",
+      "statusCode": 301
     }
   ],
   "cleanUrls": false,
@@ -1476,6 +1576,86 @@
     {
       "source": "/pay",
       "destination": "/pay/index.html"
+    },
+    {
+      "source": "/es/yachts/75-aicon",
+      "destination": "/es/yachts/75-aicon.html"
+    },
+    {
+      "source": "/pt/yachts/75-aicon",
+      "destination": "/pt/yachts/75-aicon.html"
+    },
+    {
+      "source": "/es/yachts/62-anvera",
+      "destination": "/es/yachts/62-anvera.html"
+    },
+    {
+      "source": "/pt/yachts/62-anvera",
+      "destination": "/pt/yachts/62-anvera.html"
+    },
+    {
+      "source": "/es/yachts/28-axopar-brabus",
+      "destination": "/es/yachts/28-axopar-brabus.html"
+    },
+    {
+      "source": "/pt/yachts/28-axopar-brabus",
+      "destination": "/pt/yachts/28-axopar-brabus.html"
+    },
+    {
+      "source": "/es/yachts/55-azimut",
+      "destination": "/es/yachts/55-azimut.html"
+    },
+    {
+      "source": "/pt/yachts/55-azimut",
+      "destination": "/pt/yachts/55-azimut.html"
+    },
+    {
+      "source": "/es/yachts/65-azimut-lchaim",
+      "destination": "/es/yachts/65-azimut-lchaim.html"
+    },
+    {
+      "source": "/pt/yachts/65-azimut-lchaim",
+      "destination": "/pt/yachts/65-azimut-lchaim.html"
+    },
+    {
+      "source": "/es/yachts/85-empire",
+      "destination": "/es/yachts/85-empire.html"
+    },
+    {
+      "source": "/pt/yachts/85-empire",
+      "destination": "/pt/yachts/85-empire.html"
+    },
+    {
+      "source": "/es/yachts/50-flybridge",
+      "destination": "/es/yachts/50-flybridge.html"
+    },
+    {
+      "source": "/pt/yachts/50-flybridge",
+      "destination": "/pt/yachts/50-flybridge.html"
+    },
+    {
+      "source": "/es/yachts/50-isabella",
+      "destination": "/es/yachts/50-isabella.html"
+    },
+    {
+      "source": "/pt/yachts/50-isabella",
+      "destination": "/pt/yachts/50-isabella.html"
+    },
+    {
+      "source": "/es/yachts",
+      "destination": "/es/yachts/index.html"
+    },
+    {
+      "source": "/pt/yachts",
+      "destination": "/pt/yachts/index.html"
+    },
+    {
+      "source": "/es/yachts/25-yamaha-255xd",
+      "destination": "/es/yachts/25-yamaha-255xd.html"
+    },
+    {
+      "source": "/pt/yachts/25-yamaha-255xd",
+      "destination": "/pt/yachts/25-yamaha-255xd.html"
     }
   ]
 }

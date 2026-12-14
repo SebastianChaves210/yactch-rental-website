@@ -582,6 +582,15 @@ def write_vercel():
         serve(f"/{name}", f"{name}.html")
     for f in sorted((REPO / "pay").glob("*.html")):
         serve("/pay" if f.name == "index.html" else f"/pay/{f.stem}", f"pay/{f.name}")
+    # translated pages (rebuild 2026-12): /es/<path> and /pt/<path>, served by rewrite like every other page
+    for old in sorted(ia.I18N_PAGES):
+        for code, d in ia.LANG_DIR.items():
+            u = PAGES[old]["url"]
+            url = ia.LANG_PREFIX[code] + ("" if u == "/" else u)
+            file = f"{d}/{PAGES[old]['file']}"
+            if (REPO / file).exists():
+                add("/" + file, url)
+                rewrites.append({"source": url, "destination": "/" + file})
     # cleanUrls stays off: Vercel runs its 308 (/x.html -> /x) before these redirects, which made every .html URL a two-hop chain
     sources = [x["source"] for x in r]
     assert len(sources) == len(set(sources)), "duplicate redirect source"
