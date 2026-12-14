@@ -704,6 +704,10 @@ MODAL_CSS = '''<style>
   .modal-btn-wa { background: #25D366; color: #fff; }
 </style>'''
 
+# The rebuilt templates (yacht pages, /yachts) use no Webflow class, so they skip the two Webflow stylesheets (170 KB).
+WEBFLOW_CSS = '''  <link href="/css/webflow.css" rel="stylesheet" type="text/css">
+  <link href="/css/miami-yacht-collective.webflow.css" rel="stylesheet" type="text/css">
+'''
 FONTS = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600&family=Inter+Tight:wght@300;400;500;600;700&display=swap"
 
 
@@ -866,7 +870,7 @@ def cta_band(h, p, old, lang="en", call_label=None, wa_label=None):
 
 
 def shell(old, *, title, desc, body, lang="en", og_image=None, head_extra="", noindex=False, body_class="", yacht=None,
-          hreflang=None, webflow=False, og_alt=None):
+          hreflang=None, webflow=False, og_alt=None, lean=False):
     """Full document for a generated page. `body` is the content inside <main>."""
     from ia import og_card, abs_url
     url = abs_url(old)
@@ -913,9 +917,7 @@ def shell(old, *, title, desc, body, lang="en", og_image=None, head_extra="", no
   <meta name="twitter:image" content="{og}">
   <meta content="width=device-width, initial-scale=1" name="viewport">
   <link href="/css/normalize.css" rel="stylesheet" type="text/css">
-  <link href="/css/webflow.css" rel="stylesheet" type="text/css">
-  <link href="/css/miami-yacht-collective.webflow.css" rel="stylesheet" type="text/css">
-  <link href="/css/myc-theme.css" rel="stylesheet" type="text/css">
+{"" if lean else WEBFLOW_CSS}  <link href="/css/myc-theme.css" rel="stylesheet" type="text/css">
   <link href="/css/myc-pages.css" rel="stylesheet" type="text/css">
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="anonymous">

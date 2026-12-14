@@ -329,7 +329,7 @@ def yacht_page(b, lang="en"):
     title = c.get("title") or en["title"]
     desc = (c.get("desc") if lang != "en" else None) or ia.DESCRIPTIONS[old]
     return chrome.shell(old, title=title, desc=desc, body=body, head_extra=head_extra, yacht=b, lang=lang, og_alt=en["og_alt"],
-                        body_class="myc-page-yacht")
+                        body_class="myc-page-yacht", lean=True)
 
 
 # =============================================================================== /yachts
@@ -440,4 +440,4 @@ def fleet_hub(lang="en"):
         {"@type": "ListItem", "position": i + 1, "name": b["name"], "url": ia.lang_abs(b["old"], lang)} for i, b in enumerate(FLEET)]})
     head_extra = "\n".join([PH.preload(chrome.page_photo(old)[0], "hero", chrome.page_photo(old)[1]), items, chrome.breadcrumb_jsonld(ia.section_crumb(old)), faq_ld, chrome.org_jsonld()])
     return chrome.shell(old, title=hub["title"], desc=hub.get("desc") or ia.DESCRIPTIONS[old], body=body, head_extra=head_extra, lang=lang,
-                        og_alt=hub["og_alt"], body_class="myc-page-yachts")
+                        og_alt=hub["og_alt"], body_class="myc-page-yachts", lean=True)
