@@ -59,17 +59,37 @@ with sync_playwright() as p:
     check(pg.evaluate("() => document.querySelector('.myc-lb-count').textContent.startsWith('2 /')"), "ArrowRight advances the lightbox")
     pg.keyboard.press("Escape"); pg.wait_for_timeout(200)
     check(not pg.evaluate("() => document.querySelector('dialog.myc-lightbox').open"), "Escape closes the lightbox")
-    # booking widget builds a WhatsApp URL
-    pg.fill("#w-date", "2026-12-20"); pg.fill("#w-guests", "8")
-    with pg.expect_popup() as pop:
-        pg.click(".myc-widget form button[type=submit]")
-    url = pop.value.url  # wa.me redirects to api.whatsapp.com/send/?phone=...&text=... (spaces become '+')
-    from urllib.parse import urlsplit, parse_qs, unquote_plus
-    q = parse_qs(urlsplit(url).query)
-    text = unquote_plus(q.get("text", [""])[0])
-    phone_ok = "17876645040" in url
-    check(phone_ok and "Isabella" in text and "8 guests" in text and "Dec 20" in text, f"booking widget opens WhatsApp with the details ({text[:80]})")
-    pop.value.close()
+    # request form: validates, posts the lead to the existing handler, then offers WhatsApp
+    posted = []
+    pg.route("**/formsubmit.co/**", lambda r: (posted.append(r.request.post_data), r.fulfill(status=200, content_type="application/json", body='{"success":"true"}')))
+    pg.click("#booking button[type=submit]"); pg.wait_for_timeout(200)
+    check(pg.evaluate("() => document.querySelectorAll('#booking .myc-field.is-error').length") == 4 and not posted, "empty request form shows four required errors and sends nothing")
+    pg.fill("#bk-name", "Test Lead"); pg.fill("#bk-phone", "305 555 0100"); pg.fill("#bk-email", "test@example.com"); pg.fill("#bk-date", "2027-01-20")
+    pg.click("#booking button[type=submit]"); pg.wait_for_timeout(600)
+    check(len(posted) == 1 and "Test Lead" in posted[0] and "Isabella" in posted[0], "request form posts the lead (name and yacht) to the form handler")
+    check(pg.evaluate("() => !document.querySelector('.myc-bk-done').hidden && document.querySelector('.myc-bk-done [data-thanks]').textContent.includes('Test')"), "success message greets the lead by first name")
+    check("wa.me/17876645040" in pg.evaluate("() => document.querySelector('.myc-bk-done [data-wa]').href"), "success state offers WhatsApp")
+    # nav labels are links; the arrow is its own button
+    check(pg.evaluate("() => [...document.querySelectorAll('.myc-has-menu > a.myc-nav-link')].map(a => a.getAttribute('href')).join()") == "/yachts,/experiences,/destinations", "Fleet, Experiences and Destinations labels are links")
+    # lead pop-up: opens from the header, traps focus, posts, shows success, Escape closes and returns focus
+    pg.goto(BASE + "/prices", wait_until="networkidle")
+    pg.route("**/formsubmit.co/**", lambda r: (posted.append(r.request.post_data), r.fulfill(status=200, content_type="application/json", body='{"success":"true"}')))
+    pg.click(".myc-header .myc-cta"); pg.wait_for_timeout(500)
+    check(pg.evaluate("() => !document.getElementById('myc-pop').hidden && document.activeElement.id === 'ld-name'"), "header button opens the pop-up and focuses the first field")
+    for _ in range(14): pg.keyboard.press("Tab")
+    check(pg.evaluate("() => document.querySelector('.myc-pop-panel').contains(document.activeElement)"), "focus stays inside the pop-up")
+    pg.fill("#ld-name", "Pop Up"); pg.fill("#ld-phone", "3055550100"); pg.fill("#ld-email", "pop@example.com")
+    pg.click("#myc-pop button[type=submit]"); pg.wait_for_timeout(600)
+    check(len(posted) == 2 and "Pop Up" in posted[1], "pop-up posts the lead to the form handler")
+    check(pg.evaluate("() => !document.querySelector('.myc-pop-done').hidden"), "pop-up shows the success state")
+    pg.keyboard.press("Escape"); pg.wait_for_timeout(500)
+    check(pg.evaluate("() => document.getElementById('myc-pop').hidden && document.activeElement.classList.contains('myc-cta')"), "Escape closes the pop-up and returns focus to the button")
+    # yachts page: filters read from the URL and update the count
+    pg.goto(BASE + "/yachts?size=large&sort=price-asc", wait_until="networkidle")
+    check(pg.evaluate("() => document.querySelector('[data-filter-count]').textContent") == "2", "filters are read from the URL (2 yachts of 70 ft and over)")
+    pg.select_option("#flt-budget", "b1"); pg.wait_for_timeout(200)
+    check(pg.evaluate("() => !document.querySelector('[data-filter-empty]').hidden && location.search.includes('budget=b1')"), "no match shows the empty state and the URL mirrors the filter")
+    check(pg.evaluate("() => !/guest/i.test(document.querySelector('.myc-flt').textContent)"), "no guests filter")
     pg.close()
 
     # ---------------- phone touch
@@ -80,6 +100,7 @@ with sync_playwright() as p:
     check(pg.evaluate("() => !document.getElementById('myc-mobile').hidden"), "tap on the hamburger opens the mobile menu")
     check(pg.evaluate("() => document.documentElement.classList.contains('myc-menu-open')"), "page scroll is locked behind the menu")
     pg.tap(".myc-m-toggle"); pg.wait_for_timeout(200)
+    check(pg.evaluate("() => document.querySelector('.myc-m-has-sub a.myc-m-link').getAttribute('href')") == "/yachts", "mobile menu label is a link, the arrow expands")
     check(pg.evaluate("() => !document.getElementById('myc-m-yachts').hidden"), "tap on Yachts expands the accordion")
     check(pg.evaluate("() => { const a = document.querySelector('#myc-m-yachts a'); const r = a.getBoundingClientRect(); return r.top > 60 && r.bottom < 844 }"), "accordion links are on screen")
     pg.keyboard.press("Escape"); pg.wait_for_timeout(200)

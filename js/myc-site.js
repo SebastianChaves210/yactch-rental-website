@@ -133,9 +133,9 @@
       '<div class="myc-lb-inner">' +
       '<div class="myc-lb-stage"><img class="myc-lb-img" alt=""></div>' +
       '<div class="myc-lb-bar"><p class="myc-lb-cap"></p><p class="myc-lb-count"></p></div>' +
-      '<button type="button" class="myc-lb-btn myc-lb-close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>' +
-      '<button type="button" class="myc-lb-btn myc-lb-prev" aria-label="Previous photo"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
-      '<button type="button" class="myc-lb-btn myc-lb-next" aria-label="Next photo"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+      '<button type="button" class="myc-lb-btn myc-lb-close" aria-label="' + (gal.getAttribute('data-lb-close') || 'Close') + '"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>' +
+      '<button type="button" class="myc-lb-btn myc-lb-prev" aria-label="' + (gal.getAttribute('data-lb-prev') || 'Previous photo') + '"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+      '<button type="button" class="myc-lb-btn myc-lb-next" aria-label="' + (gal.getAttribute('data-lb-next') || 'Next photo') + '"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
       '</div>';
     document.body.appendChild(dlg);
     var img = dlg.querySelector('.myc-lb-img'), cap = dlg.querySelector('.myc-lb-cap'), count = dlg.querySelector('.myc-lb-count');
@@ -267,42 +267,190 @@
     dateInputs.forEach(function (i) { i.min = iso; });
   }
 
-  /* ---------------- fleet filters ---------------- */
+  /* ---------------- yachts page: filter + sort in the browser, state mirrored in the URL ---------------- */
   var grid = document.querySelector('[data-filter-grid]');
   if (grid) {
-    var cards = Array.prototype.slice.call(grid.querySelectorAll('.myc-card'));
-    var state = { size: 'all', budget: 'all', feature: 'all' };
-    var status = document.querySelector('[data-filter-status]');
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.myc-yc'));
+    var ctrls = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+    var countEl = document.querySelector('[data-filter-count]');
+    var countLabel = document.querySelector('[data-filter-count-label]');
+    var countWrap = countEl && countEl.closest('[data-count-one]');
     var empty = document.querySelector('[data-filter-empty]');
-    function matches(card) {
-      var len = +card.getAttribute('data-length'), price = +card.getAttribute('data-price'), feat = card.getAttribute('data-feature') || '';
-      var okSize = state.size === 'all' || (state.size === 'small' && len < 40) || (state.size === 'mid' && len >= 40 && len < 70) || (state.size === 'large' && len >= 70);
-      var okBudget = state.budget === 'all' || (state.budget === 'b1' && price < 1500) || (state.budget === 'b2' && price >= 1500 && price <= 3000) || (state.budget === 'b3' && price > 3000);
-      var okFeat = state.feature === 'all' || feat.indexOf(state.feature) !== -1;
+    var KEYS = ['size', 'budget', 'feature', 'sort'];
+    var state = { size: '', budget: '', feature: '', sort: '' };
+    var allowed = {};
+    ctrls.forEach(function (c) { allowed[c.getAttribute('data-filter')] = Array.prototype.map.call(c.options, function (o) { return o.value; }); });
+    var readUrl = function () {
+      var q = new URLSearchParams(location.search);
+      KEYS.forEach(function (k) { var v = q.get(k) || ''; state[k] = allowed[k] && allowed[k].indexOf(v) !== -1 ? v : ''; });
+      ctrls.forEach(function (c) { c.value = state[c.getAttribute('data-filter')]; });
+    };
+    var writeUrl = function () {
+      var q = new URLSearchParams(location.search);
+      KEYS.forEach(function (k) { if (state[k]) q.set(k, state[k]); else q.delete(k); });
+      var qs = q.toString();
+      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+    };
+    var matches = function (card) {
+      var len = +card.getAttribute('data-length'), price = +card.getAttribute('data-price');
+      var feats = (card.getAttribute('data-feature') || '').split(' ');
+      var okSize = !state.size || (state.size === 'small' && len < 40) || (state.size === 'mid' && len >= 40 && len < 70) || (state.size === 'large' && len >= 70);
+      var okBudget = !state.budget || (state.budget === 'b1' && price < 1500) || (state.budget === 'b2' && price >= 1500 && price <= 3000) || (state.budget === 'b3' && price >= 3000);
+      var okFeat = !state.feature || feats.indexOf(state.feature) !== -1;
       return okSize && okBudget && okFeat;
-    }
-    function apply() {
+    };
+    var apply = function () {
       var shown = 0;
-      cards.forEach(function (c) { var m = matches(c); c.hidden = !m; if (m) shown++; });
-      if (status) status.textContent = shown === cards.length ? 'Showing all ' + shown + ' yachts' : 'Showing ' + shown + ' of ' + cards.length + ' yachts';
+      var sorted = cards.slice().sort(function (x, y) {
+        var lx = +x.getAttribute('data-length'), ly = +y.getAttribute('data-length');
+        var px = +x.getAttribute('data-price'), py = +y.getAttribute('data-price');
+        if (state.sort === 'size-asc') return lx - ly || px - py;
+        if (state.sort === 'price-asc') return px - py || lx - ly;
+        if (state.sort === 'price-desc') return py - px || ly - lx;
+        return ly - lx || py - px;
+      });
+      sorted.forEach(function (c) { var m = matches(c); c.hidden = !m; if (m) shown++; grid.appendChild(c); });
+      if (countEl) countEl.textContent = String(shown);
+      if (countLabel && countWrap) countLabel.textContent = countWrap.getAttribute(shown === 1 ? 'data-count-one' : 'data-count-many');
       if (empty) empty.hidden = shown !== 0;
-    }
-    document.querySelectorAll('.myc-filter').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var group = b.getAttribute('data-group'), val = b.getAttribute('data-value');
-        state[group] = val;
-        document.querySelectorAll('.myc-filter[data-group="' + group + '"]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
-        apply();
+      grid.hidden = shown === 0;
+    };
+    ctrls.forEach(function (c) {
+      c.addEventListener('change', function () {
+        var k = c.getAttribute('data-filter');
+        state[k] = c.value;
+        ctrls.forEach(function (o) { if (o !== c && o.getAttribute('data-filter') === k) o.value = c.value; });
+        writeUrl(); apply();
+        track('filter_change', { link_location: 'filters', filter: k, filter_value: c.value || 'any', language: LANG }, c);
       });
     });
-    var reset = document.querySelector('[data-filter-reset]');
-    if (reset) reset.addEventListener('click', function () {
-      state = { size: 'all', budget: 'all', feature: 'all' };
-      document.querySelectorAll('.myc-filter').forEach(function (o) { o.setAttribute('aria-pressed', String(o.getAttribute('data-value') === 'all')); });
-      apply();
+    document.querySelectorAll('[data-filter-reset]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.size = state.budget = state.feature = '';
+        ctrls.forEach(function (c) { if (c.getAttribute('data-filter') !== 'sort') c.value = ''; });
+        writeUrl(); apply();
+      });
     });
-    apply();
+    // phones: the filter column is a bottom sheet; the sort select moves into it
+    var sheet = document.getElementById('myc-filters');
+    var opener = document.querySelector('[data-filter-open]');
+    var sortBox = document.querySelector('.myc-rbar-sort .myc-sort');
+    var sortSlotM = document.querySelector('.myc-flt-sort-m');
+    var sortSlotD = document.querySelector('.myc-rbar-sort');
+    var mqSheet = window.matchMedia('(max-width: 991px)');
+    var placeSort = function () {
+      if (!sortBox) return;
+      (mqSheet.matches ? sortSlotM : sortSlotD).appendChild(sortBox);
+      if (!mqSheet.matches) setSheet(false);
+    };
+    var setSheet = function (open) {
+      if (!sheet) return;
+      sheet.classList.toggle('is-open', open);
+      html.classList.toggle('myc-sheet-open', open);
+      if (opener) opener.setAttribute('aria-expanded', String(open));
+      if (window.mycLenis) { if (open) window.mycLenis.stop(); else window.mycLenis.start(); }
+      if (open) { var f = sheet.querySelector('select'); if (f) f.focus(); } else if (opener && document.activeElement && sheet.contains(document.activeElement)) opener.focus();
+    };
+    if (opener) opener.addEventListener('click', function () { setSheet(true); });
+    document.querySelectorAll('[data-filter-close]').forEach(function (b) { b.addEventListener('click', function () { setSheet(false); }); });
+    if (sheet) sheet.addEventListener('click', function (e) { if (e.target === sheet) setSheet(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sheet && sheet.classList.contains('is-open')) setSheet(false); });
+    if (mqSheet.addEventListener) mqSheet.addEventListener('change', placeSort); else mqSheet.addListener(placeSort);
+    placeSort();
+    readUrl(); apply();
   }
+
+  /* ---------------- yacht card photo slider: later photos load on demand ---------------- */
+  document.querySelectorAll('.myc-yc-media[data-slides]').forEach(function (media) {
+    var track = media.querySelector('.myc-yc-track');
+    var prev = media.querySelector('.myc-yc-prev'), next = media.querySelector('.myc-yc-next');
+    if (!track || !next) return;
+    var dots = media.querySelectorAll('.myc-yc-dot');
+    var later = [];
+    try { later = JSON.parse(media.getAttribute('data-slides') || '[]'); } catch (e) { later = []; }
+    var built = false, i = 0, total = 1 + later.length;
+    var build = function () {
+      if (built) return; built = true;
+      later.forEach(function (ph) {
+        var d = document.createElement('div'); d.className = 'myc-yc-slide';
+        var im = document.createElement('img'); im.src = ph.src; im.alt = ph.alt; im.decoding = 'async';
+        d.appendChild(im); track.appendChild(d);
+      });
+    };
+    var go = function (n) {
+      build();
+      i = (n + total) % total;
+      track.style.transform = 'translateX(' + (-100 * i) + '%)';
+      Array.prototype.forEach.call(dots, function (d, k) { d.classList.toggle('is-on', k === i); });
+    };
+    prev.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); go(i - 1); });
+    next.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); go(i + 1); });
+    var x0 = null, moved = false;
+    media.addEventListener('touchstart', function (e) { x0 = e.changedTouches[0].clientX; moved = false; }, { passive: true });
+    media.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { moved = true; go(dx < 0 ? i + 1 : i - 1); }
+    }, { passive: true });
+    media.closest('.myc-yc').addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
+  });
+
+  /* ---------------- carousels (native scroll + snap, arrows) ---------------- */
+  document.querySelectorAll('[data-carousel]').forEach(function (car) {
+    var track = car.querySelector('.myc-car-track');
+    var root = car.closest('section') || document;
+    var prev = root.querySelector('[data-car-prev]'), next = root.querySelector('[data-car-next]');
+    if (!track) return;
+    var step = function () { var it = track.querySelector('.myc-car-item'); return it ? it.getBoundingClientRect().width + 20 : track.clientWidth; };
+    var sync = function () {
+      if (prev) prev.disabled = track.scrollLeft < 4;
+      if (next) next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
+    };
+    if (prev) prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: REDUCED ? 'auto' : 'smooth' }); });
+    if (next) next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: REDUCED ? 'auto' : 'smooth' }); });
+    track.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  });
+
+  /* ---------------- yacht page: Book this yacht (scroll + focus, pinned copy), share ---------------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-book-scroll]') : null;
+    if (!b) return;
+    var target = document.getElementById('booking');
+    if (!target) return;
+    e.preventDefault();
+    var y = target.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0) + 1;
+    if (window.mycLenis && !REDUCED) window.mycLenis.scrollTo(y, { duration: 1 }); else window.scrollTo({ top: y, behavior: REDUCED ? 'auto' : 'smooth' });
+    var first = target.querySelector('input:not([type=hidden]), select, textarea');
+    if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, REDUCED ? 0 : 900);
+  });
+  var pin = document.querySelector('.myc-book-pin');
+  var heroBtn = document.querySelector('.myc-ph-yacht .myc-book-btn');
+  if (pin && heroBtn && 'IntersectionObserver' in window) {
+    pin.hidden = false;
+    var bookSec = document.getElementById('booking');
+    var heroGone = false, bookIn = false;
+    var syncPin = function () { pin.classList.toggle('is-on', heroGone && !bookIn); pin.tabIndex = heroGone && !bookIn ? 0 : -1; };
+    new IntersectionObserver(function (en) { heroGone = !en[0].isIntersecting && en[0].boundingClientRect.top < 0; syncPin(); }).observe(heroBtn);
+    if (bookSec) new IntersectionObserver(function (en) { bookIn = en[0].isIntersecting; syncPin(); }, { rootMargin: '-30% 0px -30% 0px' }).observe(bookSec);
+    syncPin();
+  }
+  document.querySelectorAll('[data-share]').forEach(function (box) {
+    var url = box.getAttribute('data-url') || location.href, title = box.getAttribute('data-title') || document.title;
+    var msg = box.querySelector('.myc-share-msg');
+    var copy = box.querySelector('[data-share-copy]');
+    if (copy) copy.addEventListener('click', function () {
+      var done = function () { if (msg) { msg.textContent = box.getAttribute('data-copied') || 'Link copied'; setTimeout(function () { msg.textContent = ''; }, 2400); } };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () {});
+      else { var ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { /* ignore */ } ta.remove(); }
+    });
+    var nat = box.querySelector('[data-share-native]');
+    if (nat && navigator.share) {
+      box.classList.add('has-native');
+      nat.addEventListener('click', function () { navigator.share({ title: title, url: url }).catch(function () {}); });
+    }
+  });
 
   /* ---------------- scroll reveal (once) ---------------- */
   var revealEls = document.querySelectorAll('[data-reveal], [data-stagger]');
@@ -511,6 +659,62 @@
       });
     });
   }
+
+  /* ---------------- yacht request form: save the lead first, then offer WhatsApp ---------------- */
+  document.querySelectorAll('form[data-request-form]').forEach(function (form) {
+    var fname = form.getAttribute('data-form-name') || 'request';
+    var msgs2 = { required: form.getAttribute('data-err-required'), email: form.getAttribute('data-err-email'), phone: form.getAttribute('data-err-phone') };
+    var err = form.querySelector('.myc-form-err');
+    var done = form.parentNode.querySelector('.myc-bk-done');
+    trackFormStart(form, fname);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (form.elements.company && form.elements.company.value) return;   // honeypot
+      if (!validate(form, msgs2)) return;
+      var btn = form.querySelector('button[type=submit]');
+      var label = btn.innerHTML;
+      btn.disabled = true; btn.textContent = btn.getAttribute('data-sending') || label;
+      if (err) err.hidden = true;
+      var yacht = form.elements.yacht ? form.elements.yacht.value : '';
+      var payload = leadPayload(form, 'New yacht request: ' + yacht + ' - miamiyachtcollective.com');
+      var vals = { name: form.elements.name.value.trim(), date: form.elements.date.value ? fmtDate(form.elements.date.value) : '', duration: form.elements.duration ? form.elements.duration.value : '' };
+      var wa = (form.getAttribute('data-wa-after') || '').replace(/\{(\w+)\}/g, function (_, k) { return vals[k] || ''; }).replace(/\s+/g, ' ').replace(/\s([.,])/g, '$1').trim();
+      postLead(payload).then(function (ok) {
+        btn.disabled = false; btn.innerHTML = label;
+        if (!ok) { if (err) err.hidden = false; track('form_error', { form_name: fname, language: LANG }, form); return; }
+        form.hidden = true;
+        if (done) {
+          done.hidden = false;
+          done.querySelector('[data-thanks]').textContent = (form.getAttribute('data-ok') || '').replace('{name}', vals.name.split(/\s+/)[0]);
+          done.querySelector('[data-wa]').href = WA + encodeURIComponent(wa);
+          done.focus();
+        }
+        track('form_submit', { form_name: fname, yacht_name: yacht, language: LANG, link_location: 'booking_form' }, form);
+        if (typeof gtag === 'function') { try { gtag('event', 'generate_lead', { form_name: fname, page_location: location.href, language: LANG }); } catch (e2) { /* ignore */ } }
+      });
+    });
+  });
+
+  /* ---------------- newsletter: uses the existing form handler until an email tool is connected ---------------- */
+  document.querySelectorAll('form[data-newsletter]').forEach(function (form) {
+    var out = form.querySelector('.myc-nl-msg');
+    trackFormStart(form, 'newsletter');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (form.elements.company && form.elements.company.value) return;
+      var email = form.elements.email.value.trim();
+      out.classList.remove('is-error');
+      if (!EMAIL_RE.test(email)) { out.textContent = form.getAttribute('data-err-email'); out.classList.add('is-error'); form.elements.email.focus(); return; }
+      var btn = form.querySelector('button[type=submit]'); btn.disabled = true;
+      postLead({ _subject: 'Newsletter sign-up - miamiyachtcollective.com', _template: 'table', _captcha: 'false', Email: email, Language: LANG, Page: location.href, List: 'Join the Collective' }).then(function (ok) {
+        btn.disabled = false;
+        if (!ok) { out.textContent = form.getAttribute('data-err-send'); out.classList.add('is-error'); return; }
+        out.textContent = out.getAttribute('data-ok');
+        form.reset();
+        track('form_submit', { form_name: 'newsletter', language: LANG, link_location: 'newsletter' }, form);
+      });
+    });
+  });
 
   /* ---------------- named buttons: one analytics event each (name, page, language) ---------------- */
   document.addEventListener('click', function (e) {

@@ -891,12 +891,32 @@ def not_found_page():
     write(old, doc)
 
 
-if __name__ == "__main__":
-    if want("yachts"):
+# =============================================================================== rebuilt templates (2026-12) + languages
+def write_lang(old, lang, doc):
+    """Write a translated page to es/<path> or pt/<path>. Hidden (noindex, no hreflang) until ia.I18N_PUBLISHED."""
+    file = PAGES[old]["file"]
+    path = REPO / ia.LANG_DIR[lang] / file
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(doc, encoding="utf-8")
+    print("wrote", f"{ia.LANG_DIR[lang]}/{file}")
+
+
+def build_rebuilt(groups):
+    import yacht_tpl
+    if "yachts" in groups:
         for b in FLEET:
-            yacht_page(b)
-    if want("fleet"):
-        fleet_hub()
+            write(b["old"], yacht_tpl.yacht_page(b))
+    if "fleet" in groups:
+        write("yacht", yacht_tpl.fleet_hub())
+    if "i18n" in groups:
+        import i18n_build
+        i18n_build.build_all(write_lang)
+
+
+SAFE = ("yachts", "fleet", "i18n")          # rendered from the rebuilt templates and the captured live copy
+STALE = ("destinations", "events", "faq", "addons", "legal", "book", "404", "occasions")  # live files carry hand edits
+
+def build_stale():
     if want("destinations"):
         destinations_hub()
     if want("events"):
@@ -914,3 +934,15 @@ if __name__ == "__main__":
     if want("occasions"):
         import occasions
         occasions.build_all()
+
+
+if __name__ == "__main__":
+    if not ONLY:
+        print("Building the rebuilt templates only:", ", ".join(SAFE))
+        print("Not rebuilt (their live HTML has hand edits the generator does not know):", ", ".join(STALE))
+        print("Name a group explicitly to rebuild it, then review the diff.")
+        build_rebuilt(SAFE)
+    else:
+        build_rebuilt(ONLY & set(SAFE))
+        if ONLY - set(SAFE):
+            build_stale()

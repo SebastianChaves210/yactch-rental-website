@@ -43,7 +43,7 @@ def _crop(im, ratio, focus):
     return im.crop((0, top, w, top + nh))
 
 
-def derive(src, kind, focus=(0.5, 0.5), widths=None):
+def derive(src, kind, focus=(0.5, 0.5), widths=None, formats=("avif", "webp"), fallback=True):
     """Create the derivatives for `src`. Returns {"avif": [(path, w)], "webp": [...], "jpg": (path, w, h)}."""
     from PIL import Image
     ratio = RATIOS[kind]
@@ -57,7 +57,7 @@ def derive(src, kind, focus=(0.5, 0.5), widths=None):
     im = None
     for w in want:
         h = round(w * ratio[1] / ratio[0])
-        for ext in ("avif", "webp"):
+        for ext in formats:
             rel = f"{OUT}/{kind}/{slug}-{w}.{ext}"
             if not (REPO / rel).exists():
                 if im is None:
@@ -69,6 +69,8 @@ def derive(src, kind, focus=(0.5, 0.5), widths=None):
                 else:
                     r.save(REPO / rel, "WEBP", quality=QUALITY["webp"], method=6)
             res[ext].append((rel, w))
+    if not fallback:
+        return res
     # one JPEG fallback at the middle width
     w = want[min(1, len(want) - 1)]
     h = round(w * ratio[1] / ratio[0])

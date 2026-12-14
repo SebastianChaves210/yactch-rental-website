@@ -531,7 +531,7 @@ def sticky(old, lang="en", yacht=None):
         return f'''<div class="myc-sticky-cta myc-sticky-yacht" aria-label="{t["book_now"]}">
   <div class="myc-sticky-info"><span class="myc-sticky-price">{t["from_"][:1].upper() + t["from_"][1:]} {price_str(yacht)}</span><span class="myc-sticky-sub">{t["hours4"]}</span></div>
   <a href="{TEL}" class="myc-sticky-call" aria-label="{t["call_full"]}">{ICON_PHONE}</a>
-  <a href="{wa}" target="_blank" rel="noopener" class="myc-sticky-wa">{t["book_now"]}</a>
+  <a href="#booking" data-book-scroll data-track-name="book_this_yacht_sticky" class="myc-sticky-wa">{t["book_this"]}</a>
 </div>'''
     return f'''<div class="myc-sticky-cta" aria-label="{t["book_now"]}">
   <a href="{TEL}" class="myc-sticky-call">{ICON_PHONE}<span>{t["call"]}</span></a>
@@ -950,3 +950,165 @@ def shell(old, *, title, desc, body, lang="en", og_image=None, head_extra="", no
 </body>
 </html>
 '''
+
+
+# =============================================================================== rebuild 2026-12: cards, rates, trust, newsletter
+ICON_CHECK = '<svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+ICON_ARROW_L = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+ICON_ARROW_R = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+ICON_FB = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.5 21v-7.5H16l.5-3h-3V8.6c0-.9.3-1.6 1.6-1.6H16.600V4.300C16.300 4.200 15.400 4 14.300 4 12 4 10.500 5.400 10.500 8v2.500H8v3h2.500V21z"/></svg>'
+ICON_MAIL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.500 7l8.500 6.500L20.500 7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+ICON_LINK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1"/><path d="M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></svg>'
+ICON_SHARE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V4M8 7.500L12 3.500l4 4M5 12v7h14v-7"/></svg>'
+ICON_FUNNEL = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 3h12l-4.500 5.500V13l-3-1.500V8.500z"/></svg>'
+ICON_SEARCH = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4.500"/><path d="M10.500 10.500L14 14"/></svg>'
+ICON_COMPASS = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"/><path d="M10.500 5.500l-1.500 3.500-3.500 1.500 1.500-3.500z"/></svg>'
+ICON_PLUS = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"/><path d="M8 5.500v5M5.500 8h5"/></svg>'
+ICON_HELP = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6"/><path d="M6.300 6.300a1.800 1.800 0 1 1 2.600 1.600c-.600.300-.900.700-.900 1.300"/><circle cx="8" cy="11.300" r=".500" fill="currentColor"/></svg>'
+
+
+def money(n):
+    return "${:,}".format(n)
+
+
+def rate(old, hours):
+    """Owner-confirmed rate for `hours` (4, 6 or 8) or None."""
+    return RATES["yachts"][old].get(str(hours))
+
+
+def inclusion(old, lang="en"):
+    return T[lang]["inc_" + RATES["yachts"][old]["inclusion"]]
+
+
+def features(b):
+    """Filter features that the existing amenity copy supports. Nothing here is a new claim."""
+    text = " ".join(b["amenities"]).lower() + " " + (b.get("feature") or "").lower()
+    f = []
+    if "jacuzzi" in text:
+        f.append("jacuzzi")
+    if "flybridge" in text:
+        f.append("flybridge")
+    if b.get("cabins"):
+        f.append("cabin")
+    if "swim platform" in text:
+        f.append("swim-platform")
+    return f
+
+
+FEATURE_LABELS = {
+    "en": {"jacuzzi": "Jacuzzi", "flybridge": "Flybridge", "cabin": "Cabin on board", "swim-platform": "Swim platform"},
+    "es": {"jacuzzi": "Jacuzzi", "flybridge": "Flybridge", "cabin": "Camarote a bordo", "swim-platform": "Plataforma de baño"},
+    "pt-BR": {"jacuzzi": "Jacuzzi", "flybridge": "Flybridge", "cabin": "Cabine a bordo", "swim-platform": "Plataforma de banho"},
+}
+TYPE_LABELS = {
+    "es": {"Flybridge yacht": "Yate flybridge", "Motor yacht": "Yate a motor", "Sport yacht": "Yate deportivo", "Sport boat": "Lancha deportiva", "Jet boat": "Lancha jet"},
+    "pt-BR": {"Flybridge yacht": "Iate flybridge", "Motor yacht": "Iate a motor", "Sport yacht": "Iate esportivo", "Sport boat": "Lancha esportiva", "Jet boat": "Lancha a jato"},
+}
+
+
+def type_label(b, lang="en"):
+    return TYPE_LABELS.get(lang, {}).get(b["type"], b["type"])
+
+
+_FC = None
+
+
+def gallery(old):
+    global _FC
+    if _FC is None:
+        _FC = json.loads((Path(__file__).parent / "fleet_content.json").read_text(encoding="utf-8"))
+    return _FC[old]["gallery"]
+
+
+def yacht_photos(old):
+    """(hero photo, card photo, hero focus) for a yacht, from data/rates.json 'photos'."""
+    g = gallery(old)
+    c = RATES["photos"][old]
+    return g[c["hero"]], g[c["card"]], tuple(c.get("hero_focus", (0.5, 0.5)))
+
+
+def ycard(b, lang="en", heading="h3", eager=False, sizes="(max-width: 640px) 100vw, (max-width: 1119px) 50vw, 420px"):
+    """Yacht card (rebuild 2.1): no box, no buttons, the whole card links to the yacht page.
+
+    3:2 photo slider (first photo rendered, the rest loaded on demand), length | make, inclusion line,
+    yacht type, price for 4 hours. Never a guest count.
+    """
+    t = T[lang]
+    old = b["old"]
+    href = lurl(old, lang)
+    _, card_photo, _ = yacht_photos(old)
+    g = gallery(old)
+    rest = [x for x in g if x["src"] != card_photo["src"]][:5]
+    first = PH.picture(card_photo["src"], "card", alt_for(card_photo, lang), sizes=sizes, eager=eager)
+    later = []
+    for x in rest:
+        d = PH.derive(x["src"], "card", widths=(800,), formats=("webp",), fallback=False)
+        later.append({"src": "/" + d["webp"][-1][0], "alt": alt_for(x, lang)})
+    n = 1 + len(later)
+    slider = ""
+    if later:
+        dots = "".join(f'<span class="myc-yc-dot{" is-on" if i == 0 else ""}"></span>' for i in range(n))
+        slider = (f'<button type="button" class="myc-yc-arrow myc-yc-prev" aria-label="{t["prev"]}">{ICON_ARROW_L}</button>'
+                  f'<button type="button" class="myc-yc-arrow myc-yc-next" aria-label="{t["next"]}">{ICON_ARROW_R}</button>'
+                  f'<div class="myc-yc-dots" aria-hidden="true">{dots}</div>')
+    length, make = b["name"].split("' ", 1)
+    make = make.replace(" with Jacuzzi", "").replace(" Edition", "")  # short display name; the link carries the full name
+    feats = " ".join(features(b))
+    return f"""<article class="myc-yc" data-yacht="{esc(b["name"])}" data-length="{b["length"]}" data-price="{b["price"]}" data-feature="{feats}">
+  <div class="myc-yc-media" data-slides="{esc(json.dumps(later, ensure_ascii=False))}">
+    <div class="myc-yc-track"><div class="myc-yc-slide">{first}</div></div>
+    {slider}
+  </div>
+  <div class="myc-yc-body">
+    <{heading} class="myc-yc-name"><a href="{href}" aria-label="{esc(b["name"])}"><span class="myc-yc-len">{length}'</span><span class="myc-yc-bar" aria-hidden="true"></span><span class="myc-visually-hidden"> </span><span class="myc-yc-make">{esc(make)}</span></a></{heading}>
+    <p class="myc-yc-inc">{inclusion(old, lang)}</p>
+    <p class="myc-yc-type">{type_label(b, lang)}</p>
+    <p class="myc-yc-price"><span class="p">{money(rate(old, 4))}</span> <span class="u">{t["per4"]}</span></p>
+  </div>
+</article>"""
+
+
+ALT_I18N = {}
+for _code in ("es", "pt-BR"):
+    _f = Path(__file__).parent / "i18n" / f"alt.{_code}.json"
+    ALT_I18N[_code] = json.loads(_f.read_text(encoding="utf-8")) if _f.exists() else {}
+
+
+def alt_for(photo, lang="en"):
+    """Alt text of a gallery photo in `lang` (i18n/alt.<lang>.json), English until translated."""
+    return ALT_I18N.get(lang, {}).get(photo["src"], photo["alt"])
+
+
+TRUST = {
+    "en": ["Licensed USCG captain and crew on every charter", "Booked direct, no broker markup", "Answered 24/7, confirmed in minutes",
+           "One price on every regular date", "One private dock on the Miami River", "Service in English and Spanish"],
+    "es": ["Capitán con licencia USCG y tripulación en cada charter", "Reserva directa, sin comisión de intermediarios", "Respuesta 24/7, confirmación en minutos",
+           "Un solo precio en todas las fechas regulares", "Un muelle privado en el río Miami", "Atención en inglés y español"],
+    "pt-BR": ["Capitão licenciado pela USCG e tripulação em todo charter", "Reserva direta, sem comissão de intermediários", "Atendimento 24/7, confirmação em minutos",
+              "Um só preço em todas as datas regulares", "Um píer privativo no Miami River", "Atendimento em inglês e espanhol"],
+}
+
+
+def trust_row(lang="en"):
+    """The six claims already made on the site, as a row of small check items (rebuild 6.3)."""
+    return '<ul class="myc-trust" data-stagger>' + "".join(f"<li>{ICON_CHECK}<span>{esc(x)}</span></li>" for x in TRUST[lang]) + "</ul>"
+
+
+def newsletter(lang="en"):
+    """Newsletter block (rebuild 6.4). Posts the address to the existing lead handler until an email tool is chosen."""
+    t = T[lang]
+    return f"""<section class="myc-nl myc-light" aria-labelledby="myc-nl-h" data-track-location="newsletter">
+        <div class="myc-wrap myc-nl-inner" data-reveal>
+          <h2 class="myc-h2" id="myc-nl-h">{t["nl_h"]}</h2>
+          <p class="myc-nl-p">{t["nl_p"]}</p>
+          <form class="myc-nl-form" data-newsletter novalidate data-err-email="{esc(t["err_email"])}" data-err-send="{esc(t["err_send"])}">
+            <label class="myc-visually-hidden" for="nl-email">{t["nl_label"]}</label>
+            <input type="email" id="nl-email" name="email" placeholder="{esc(t["nl_ph"])}" autocomplete="email" inputmode="email" required>
+            <label class="myc-hp" for="nl-company">Leave this field empty<input type="text" id="nl-company" name="company" tabindex="-1" autocomplete="off"></label>
+            <input type="hidden" name="language" value="{lang}">
+            <button type="submit" class="myc-tlink myc-nl-btn">{t["nl_btn"]}{ICON_CHEV_R}</button>
+            <p class="myc-nl-msg" role="status" aria-live="polite" data-ok="{esc(t["nl_ok"])}"></p>
+          </form>
+          <p class="myc-nl-consent">{t["nl_consent"]}</p>
+        </div>
+      </section>"""

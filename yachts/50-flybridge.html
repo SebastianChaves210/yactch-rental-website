@@ -19,8 +19,8 @@
   <meta property="og:image" content="https://miamiyachtcollective.com/photos/og/50-flybridge.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="50&#x27; Flybridge | Miami Yacht Collective">
-  <meta name="twitter:image:alt" content="50&#x27; Flybridge | Miami Yacht Collective">
+  <meta property="og:image:alt" content="50&amp;#x27; Flybridge | Miami Yacht Collective">
+  <meta name="twitter:image:alt" content="50&amp;#x27; Flybridge | Miami Yacht Collective">
   <meta property="og:site_name" content="Miami Yacht Collective">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
@@ -61,7 +61,7 @@
   .modal-btn-wa { background: #25D366; color: #fff; }
 </style>
   <script defer src="/_vercel/insights/script.js"></script>
-<link rel="preload" as="image" href="/photos/50-flybridge/flybridge50-01-800.webp" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" imagesrcset="/photos/d/hero/50-flybridge-flybridge50-01-800.avif 800w, /photos/d/hero/50-flybridge-flybridge50-01-1200.avif 1200w, /photos/d/hero/50-flybridge-flybridge50-01-1600.avif 1600w, /photos/d/hero/50-flybridge-flybridge50-01-1920.avif 1920w" imagesizes="100vw" fetchpriority="high">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -106,50 +106,96 @@
   },
   "serviceUrl": "https://miamiyachtcollective.com/yachts/50-flybridge"
  },
- "offers": {
-  "@type": "Offer",
-  "name": "4-hour 50' Flybridge charter",
-  "price": "1000",
-  "priceCurrency": "USD",
-  "priceSpecification": {
-   "@type": "UnitPriceSpecification",
+ "offers": [
+  {
+   "@type": "Offer",
+   "name": "4-hour 50' Flybridge charter",
    "price": "1000",
    "priceCurrency": "USD",
-   "unitText": "4 hours",
-   "referenceQuantity": {
-    "@type": "QuantitativeValue",
-    "value": 4,
-    "unitCode": "HUR"
+   "priceSpecification": {
+    "@type": "UnitPriceSpecification",
+    "price": "1000",
+    "priceCurrency": "USD",
+    "unitText": "4 hours",
+    "referenceQuantity": {
+     "@type": "QuantitativeValue",
+     "value": 4,
+     "unitCode": "HUR"
+    }
+   },
+   "availability": "https://schema.org/InStock",
+   "url": "https://miamiyachtcollective.com/yachts/50-flybridge",
+   "seller": {
+    "@id": "https://miamiyachtcollective.com/#business"
+   },
+   "additionalProperty": [
+    {
+     "@type": "PropertyValue",
+     "name": "Length",
+     "value": "50 feet"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Yacht type",
+     "value": "Flybridge yacht"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Crew",
+     "value": "Licensed captain and mate"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Departure",
+     "value": "Miami River"
+    }
+   ]
+  },
+  {
+   "@type": "Offer",
+   "name": "6-hour 50' Flybridge charter",
+   "price": "1700",
+   "priceCurrency": "USD",
+   "priceSpecification": {
+    "@type": "UnitPriceSpecification",
+    "price": "1700",
+    "priceCurrency": "USD",
+    "unitText": "6 hours",
+    "referenceQuantity": {
+     "@type": "QuantitativeValue",
+     "value": 6,
+     "unitCode": "HUR"
+    }
+   },
+   "availability": "https://schema.org/InStock",
+   "url": "https://miamiyachtcollective.com/yachts/50-flybridge",
+   "seller": {
+    "@id": "https://miamiyachtcollective.com/#business"
    }
   },
-  "availability": "https://schema.org/InStock",
-  "url": "https://miamiyachtcollective.com/yachts/50-flybridge",
-  "seller": {
-   "@id": "https://miamiyachtcollective.com/#business"
-  },
-  "additionalProperty": [
-   {
-    "@type": "PropertyValue",
-    "name": "Length",
-    "value": "50 feet"
+  {
+   "@type": "Offer",
+   "name": "8-hour 50' Flybridge charter",
+   "price": "2400",
+   "priceCurrency": "USD",
+   "priceSpecification": {
+    "@type": "UnitPriceSpecification",
+    "price": "2400",
+    "priceCurrency": "USD",
+    "unitText": "8 hours",
+    "referenceQuantity": {
+     "@type": "QuantitativeValue",
+     "value": 8,
+     "unitCode": "HUR"
+    }
    },
-   {
-    "@type": "PropertyValue",
-    "name": "Yacht type",
-    "value": "Flybridge yacht"
-   },
-   {
-    "@type": "PropertyValue",
-    "name": "Crew",
-    "value": "Licensed captain and mate"
-   },
-   {
-    "@type": "PropertyValue",
-    "name": "Departure",
-    "value": "Miami River"
+   "availability": "https://schema.org/InStock",
+   "url": "https://miamiyachtcollective.com/yachts/50-flybridge",
+   "seller": {
+    "@id": "https://miamiyachtcollective.com/#business"
    }
-  ]
- }
+  }
+ ]
 }
 </script>
 <script type="application/ld+json">
@@ -333,7 +379,7 @@
 }
 </script>
 </head>
-<body class="" data-yacht="50&#x27; Flybridge">
+<body class="myc-page-yacht" data-yacht="50&#x27; Flybridge">
   <div class="page-wrapper">
     <div class="global-scripts w-embed w-script">
       <style>
@@ -488,257 +534,246 @@
     </header>
     <main id="main" class="main-wrapper">
 
-      <section class="myc-yhero">
-        <div class="myc-wrap">
-          <nav class="myc-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/yachts">Yachts</a></li><li aria-current="page">50' Flybridge</li></ol></nav>
-          <h1>50&#x27; Flybridge, Private Yacht Charter in Miami</h1>
-          <p class="myc-lede">A 50 foot flybridge yacht with a bedroom, a bathroom with a shower, and a licensed captain and mate. On board: flybridge under a hardtop and floating pool mat.</p>
-          <ul class="myc-stats">
-<li><span class="k">Length</span><span class="v">50 ft</span></li>
-<li><span class="k">Guests</span><span class="v">Based on your needs</span></li>
-<li><span class="k">From</span><span class="v">$1,000 <span style="font-size:.8em;color:var(--myc-mist)">/ 4 h</span></span></li>
-<li><span class="k">Crew</span><span class="v">Captain and mate included</span></li>
-<li><span class="k">Departs</span><span class="v">Miami River dock</span></li>
-          </ul>
-          <div class="myc-btn-row">
-            <a class="myc-btn myc-btn-gold" href="https://wa.me/17876645040?text=Hi%21%20I%27m%20interested%20in%20the%2050%27%20Flybridge%20for%20%241%2C000%20%284%20hours%29." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4-.1-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1-1.1 2.5 1.1 2.9 1.3 3.1c.2.2 2.2 3.3 5.3 4.6 2.5 1 3 .8 3.6.8.6 0 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3.1 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>Book on WhatsApp</a>
-            <a class="myc-btn myc-btn-ghost" href="tel:+17876645040"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.51 13.21l-2.51-2.51c-.9-.9-2.42-.54-2.78.63-.27.8-1.17 1.25-1.97 1.07-1.8-.45-4.22-2.78-4.66-4.66-.27-.81.27-1.7 1.07-1.97 1.17-.36 1.53-1.88.63-2.78l-2.51-2.51c-.72-.63-1.8-.63-2.42 0L.81 2.18c-1.7 1.79.18 6.55 4.4 10.76 4.21 4.21 8.97 6.19 10.76 4.4l1.7-1.7c.63-.72.63-1.79 0-2.42z"/></svg>Call (787) 664-5040</a>
+      <div class="myc-yd">
+      <section class="myc-ph myc-ph-yacht" data-track-location="hero">
+        <div class="myc-ph-media"><picture><source type="image/avif" srcset="/photos/d/hero/50-flybridge-flybridge50-01-800.avif 800w, /photos/d/hero/50-flybridge-flybridge50-01-1200.avif 1200w, /photos/d/hero/50-flybridge-flybridge50-01-1600.avif 1600w, /photos/d/hero/50-flybridge-flybridge50-01-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="/photos/d/hero/50-flybridge-flybridge50-01-800.webp 800w, /photos/d/hero/50-flybridge-flybridge50-01-1200.webp 1200w, /photos/d/hero/50-flybridge-flybridge50-01-1600.webp 1600w, /photos/d/hero/50-flybridge-flybridge50-01-1920.webp 1920w" sizes="100vw"><img src="/photos/d/hero/50-flybridge-flybridge50-01-1200.jpg" width="1200" height="675" alt="Aerial view of the white 50&#x27; Flybridge on the water, with a green floating pool mat at the stern" loading="eager" fetchpriority="high" decoding="async" style="object-position:40% 45%"></picture></div>
+        <div class="myc-wrap myc-ph-top"><nav class="myc-crumbs" aria-label="Breadcrumb"><ol><li><a href="/" aria-label="Home"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 7.5L8 2.5l6 5V14H9.8v-4H6.2v4H2z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></a></li><li><a href="/yachts">Yachts</a></li><li aria-current="page">50' Flybridge</li></ol></nav></div>
+        <div class="myc-wrap myc-ph-bottom">
+          <h1 class="myc-h1 myc-yh-h1"><span class="myc-yh-name">50&#x27; Flybridge</span><span class="myc-visually-hidden">, </span><span class="myc-yh-eyebrow">Private Yacht Charter in Miami</span></h1>
+          
+          
+          
+          <div class="myc-yh-row">
+            <ul class="myc-rates"><li><span class="p">$1,000</span> <span class="d"><span class="sl">/ </span>4 hours</span></li><li><span class="p">$1,700</span> <span class="d"><span class="sl">/ </span>6 hours</span></li><li><span class="p">$2,400</span> <span class="d"><span class="sl">/ </span>8 hours</span></li></ul>
+            <a class="myc-b myc-b-gold myc-book-btn" href="#booking" data-book-scroll data-track-name="book_this_yacht_hero">Book this yacht<svg class="myc-b-chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M5 2.5l4.5 4.5L5 11.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
+          <p class="myc-yh-inc"><span>Captain, mate, fuel, ice and water included</span></p>
         </div>
       </section>
-      <section class="myc-ygallery" aria-label="Photo gallery">
-        <div class="myc-wrap">
-          <div class="myc-gal" data-lightbox data-lightbox-label="50&#x27; Flybridge photos">
-<a href="/photos/50-flybridge/flybridge50-01.jpg" data-full data-alt="Aerial view of the white 50&#x27; Flybridge on the water, with a green floating pool mat at the stern"><img src="/photos/50-flybridge/flybridge50-01-800.webp" width="800" height="600" alt="Aerial view of the white 50&#x27; Flybridge on the water, with a green floating pool mat at the stern" loading="eager" fetchpriority="high" decoding="async"></a>
-<a href="/photos/50-flybridge/flybridge50-02.jpg" data-full data-alt="Stern of the 50&#x27; Flybridge at night, with the flybridge hardtop lit blue and the salon doors open"><img src="/photos/50-flybridge/flybridge50-02-800.webp" width="800" height="1067" alt="Stern of the 50&#x27; Flybridge at night, with the flybridge hardtop lit blue and the salon doors open" loading="lazy" decoding="async"></a>
-<a href="/photos/50-flybridge/flybridge50-03.jpg" data-full data-alt="Side deck steps on the 50&#x27; Flybridge at night, with a speaker by the steps and the salon door open"><img src="/photos/50-flybridge/flybridge50-03-800.webp" width="800" height="1067" alt="Side deck steps on the 50&#x27; Flybridge at night, with a speaker by the steps and the salon door open" loading="lazy" decoding="async"></a>
-<a href="/photos/50-flybridge/flybridge50-04.jpg" data-full data-alt="Salon of the 50&#x27; Flybridge with white leather seating on a marble-look floor"><img src="/photos/50-flybridge/flybridge50-04-800.webp" width="800" height="1067" alt="Salon of the 50&#x27; Flybridge with white leather seating on a marble-look floor" loading="lazy" decoding="async"></a>
-<a href="/photos/50-flybridge/flybridge50-05.jpg" data-full data-alt="Large flat-screen TV in the salon of the 50&#x27; Flybridge, with balloon decorations beside it"><img src="/photos/50-flybridge/flybridge50-05-800.webp" width="800" height="1067" alt="Large flat-screen TV in the salon of the 50&#x27; Flybridge, with balloon decorations beside it" loading="lazy" decoding="async"></a>
-            <button type="button" class="myc-gal-more" data-lightbox-open>View all 10 photos</button>
-          </div>
-          <ul class="myc-gal-rest" hidden><li><a href="/photos/50-flybridge/flybridge50-06.jpg" data-full data-alt="Galley on the 50&#x27; Flybridge with balloon decorations, a sink, and hanging glasses">Galley on the 50&#x27; Flybridge with balloon decorations, a sink, and hanging glasses</a></li>
-<li><a href="/photos/50-flybridge/flybridge50-07.jpg" data-full data-alt="Galley counter and hanging glasses on the 50&#x27; Flybridge">Galley counter and hanging glasses on the 50&#x27; Flybridge</a></li>
-<li><a href="/photos/50-flybridge/flybridge50-08.jpg" data-full data-alt="Bedroom on the 50&#x27; Flybridge with a bed and dark pillows">Bedroom on the 50&#x27; Flybridge with a bed and dark pillows</a></li>
-<li><a href="/photos/50-flybridge/flybridge50-09.jpg" data-full data-alt="Bathroom on the 50&#x27; Flybridge with a vanity, a mirror, and a shower">Bathroom on the 50&#x27; Flybridge with a vanity, a mirror, and a shower</a></li>
-<li><a href="/photos/50-flybridge/flybridge50-10.jpg" data-full data-alt="Bow of the 50&#x27; Flybridge at night, with purple lights under the flybridge hardtop">Bow of the 50&#x27; Flybridge at night, with purple lights under the flybridge hardtop</a></li></ul>
+      <div class="myc-wrap myc-yd-body">
+        <div class="myc-share" data-share data-url="https://miamiyachtcollective.com/yachts/50-flybridge" data-title="50&#x27; Flybridge | Miami Yacht Collective" data-copied="Link copied">
+          <p class="myc-share-l">Share</p>
+          <a class="myc-share-b" href="https://wa.me/?text=50%27%20Flybridge%20%7C%20Miami%20Yacht%20Collective%20https%3A%2F%2Fmiamiyachtcollective.com%2Fyachts%2F50-flybridge" target="_blank" rel="noopener" aria-label="Share on WhatsApp" data-track-name="share_whatsapp" data-track-location="share"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4-.1-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1-1.1 2.5 1.1 2.9 1.3 3.1c.2.2 2.2 3.3 5.3 4.6 2.5 1 3 .8 3.6.8.6 0 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3.1 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg></a>
+          <a class="myc-share-b" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmiamiyachtcollective.com%2Fyachts%2F50-flybridge" target="_blank" rel="noopener" aria-label="Share on Facebook" data-track-name="share_facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.5 21v-7.5H16l.5-3h-3V8.6c0-.9.3-1.6 1.6-1.6H16.600V4.300C16.300 4.200 15.400 4 14.300 4 12 4 10.500 5.400 10.500 8v2.500H8v3h2.500V21z"/></svg></a>
+          <a class="myc-share-b" href="mailto:?subject=50%27%20Flybridge%20%7C%20Miami%20Yacht%20Collective&amp;body=https%3A%2F%2Fmiamiyachtcollective.com%2Fyachts%2F50-flybridge" aria-label="Share by email" data-track-name="share_email" data-track-location="share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.500 7l8.500 6.500L20.500 7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <button type="button" class="myc-share-b" data-share-copy aria-label="Copy link" data-track-name="share_copy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1"/><path d="M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></svg></button>
+          <span class="myc-share-msg" role="status" aria-live="polite"></span>
+          <button type="button" class="myc-b myc-b-line-dark myc-share-native" data-share-native data-track-name="share_native"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V4M8 7.500L12 3.500l4 4M5 12v7h14v-7"/></svg>Share</button>
         </div>
-      </section>
-      <div class="myc-wrap myc-ybody">
-        <div class="myc-ymain">
-          <section id="overview">
-            <h2>A 50 foot flybridge yacht for $1,000</h2>
+        <dl class="myc-strip"><div><dt>Length</dt><dd>50 ft</dd></div><div><dt>Type</dt><dd>Flybridge yacht</dd></div><div><dt>Crew</dt><dd>Captain and mate</dd></div><div><dt>Departs</dt><dd>Miami River</dd></div></dl>
+        <section class="myc-hl" aria-labelledby="hl-h">
+          <h2 class="myc-label" id="hl-h">Highlights</h2>
+          <ul class="myc-hl-list" data-stagger><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Flybridge under a hardtop</span></li><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Floating pool mat</span></li><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bluetooth speakers</span></li><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>75 inch TV</span></li><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Decorations</span></li></ul>
+        </section>
+        <div class="myc-acc "><div class="myc-acc-item is-open" id="about">
+            <h2 class="myc-acc-head"><button type="button" class="myc-acc-btn" aria-expanded="true" aria-controls="about-panel"><span>About this yacht</span><svg class="myc-acc-chev" width="16" height="16" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+            <div class="myc-acc-panel" id="about-panel" role="region"><div><div class="myc-acc-body">
+<p class="myc-acc-lede">A 50 foot flybridge yacht with a bedroom, a bathroom with a shower, and a licensed captain and mate. On board: flybridge under a hardtop and floating pool mat.</p>
+<h3>A 50 foot flybridge yacht for $1,000</h3>
 <p>The 50' Flybridge is a 50 ft yacht rental Miami groups book when they want a private yacht with captain and mate, for $1,000 for 4 hours. Fuel, ice and water are included. The yacht leaves from the Miami River. On board there is a flybridge under a hardtop, a salon with a 75 inch TV, Bluetooth speakers, a galley, one bedroom and one bathroom with a shower. Decorations and a floating mat are included.</p>
 <p>It is a different yacht from the <a href="/yachts/50-isabella">50' Isabella</a>, the step up at $1,500 for 4 hours. Compare rates on the <a href="/prices">price guide</a>, or read <a href="/guides/cheap-yacht-rental-miami">what $1,000 gets you on a yacht in Miami</a>. It also works as a <a href="/experiences/party-boat-rental-miami">private party boat</a> and as a <a href="/boat-rental-miami">boat rental with a captain</a>. <a href="/destinations/yacht-rental-brickell">Brickell</a> is a short ride from the river. Questions go to the <a href="/contact">contact page</a>.</p>
-          </section>
-          <section id="pricing">
-            <h2>Pricing</h2>
-            <div class="myc-tiers is-single">
-              <div class="myc-tier is-main"><span class="d">4 hours</span><span class="p">$1,000</span><span class="n">Private charter, captain and mate included</span></div>
-            </div>
-            <h3>What the price includes</h3>
-            <ul class="myc-check">
-<li>The whole yacht, private to your group: no tickets, no strangers</li>
-<li>Licensed captain and mate</li>
-<li>Fuel</li>
-<li>Ice and water</li>
-<li>Decorations</li>
-<li>Floating pool mat</li>
-<li>Bluetooth speakers</li>
-<li>75 inch TV</li>
-<li>1 bedroom</li>
-<li>1 bathroom with a shower</li>
-<li>4 hours on the water, departing the Miami River</li>
-            </ul>
-            <p class="myc-note">The rate is the same on every regular date of the year, including event weeks. Want more than 4 hours? <a href="/contact">Contact us</a> and we will set it up.</p>
-            
-          </section>
-          <section id="specifications">
-            <h2>Specifications</h2>
-            <dl class="myc-specs">
-<dt>Length</dt><dd>50 ft</dd>
-<dt>Type</dt><dd>Flybridge yacht</dd>
-<dt>Guests</dt><dd>Based on your needs</dd>
-<dt>Crew</dt><dd>Licensed captain and mate</dd>
-<dt>Cabins</dt><dd>1 bedroom and 1 bathroom with a shower</dd>
-<dt>Departure</dt><dd>Miami River</dd>
-<dt>Minimum charter</dt><dd>4 hours</dd>
-<dt>Booking</dt><dd><a href="tel:+17876645040">(787) 664-5040</a> or WhatsApp, 24/7</dd>
-            </dl>
-            <!-- TODO(owner): builder, model and year for the 50&#x27; Flybridge are not published yet -->
-          </section>
-          <section id="on-board">
-            <h2>On board the 50&#x27; Flybridge</h2>
+<h3>On board the 50&#x27; Flybridge</h3>
 <p>Up top, the flybridge sits under a hardtop. At the stern, a floating pool mat goes in the water for a swim stop.</p>
 <p>Inside, the salon has white leather seating and a 75 inch TV. Bluetooth speakers are on board. The galley has a counter, a sink, and hanging glasses. There is 1 bedroom and 1 bathroom with a shower. Decorations can be set up in the salon.</p>
-            <h3>Amenities and water toys</h3>
-            <ul class="myc-check">
-<li>Flybridge under a hardtop</li>
-<li>Floating pool mat</li>
-<li>Bluetooth speakers</li>
-<li>75 inch TV</li>
-<li>Decorations</li>
-<li>Salon with white leather seating</li>
-<li>Galley with a sink</li>
-<li>1 bedroom</li>
-<li>1 bathroom with a shower</li>
-<li>Ice and water</li>
-            </ul>
-          </section>
-          <section id="itinerary">
-            <h2>A sample 4-hour charter on the Flybridge</h2>
-            <p>Every charter is private, so this is a starting point rather than a schedule. Tell your captain what matters most: the swim stop, the skyline, the sunset. The day bends around it.</p>
-            <ol class="myc-timeline">
-<li><span class="t">0:00</span><strong>Board on the Miami River</strong><p>Meet your captain and mate on the Miami River. Welcome aboard, a short safety briefing, music on.</p></li>
-<li><span class="t">0:15</span><strong>Down the river into the bay</strong><p>Under the bridges and past the Brickell towers into Biscayne Bay. The skyline opens up behind you.</p></li>
-<li><span class="t">1:00</span><strong>The islands loop</strong><p>Loop <a href="/destinations/star-island-boat-tour-miami">Star Island</a>, Palm and Hibiscus Islands and run down past Fisher Island with the skyline behind you.</p></li>
-<li><span class="t">1:45</span><strong>Anchor and swim</strong><p>Anchor in the bay and use the floating pool mat. Nixon's Sandbar off Key Biscayne is the classic stop; your captain picks the spot for the day's wind and tide.</p></li>
-<li><span class="t">3:15</span><strong>The slow ride home</strong><p>Back along the skyline with the city lighting up. Book the late slot and this leg is your sunset cruise.</p></li>
-<li><span class="t">4:00</span><strong>Back at the dock</strong><p>Four hours on the water, door to door from the Miami River.</p></li>
-            </ol>
-          </section>
-          <section id="occasions">
-            <h2>Popular occasions on the Flybridge</h2>
-            <ul class="myc-chips">
-<li><a href="/experiences/birthday-yacht-party-miami">Birthday Parties</a></li>
-<li><a href="/experiences/yacht-party-miami">Private Yacht Parties</a></li>
-<li><a href="/experiences/bachelorette-yacht-party-miami">Bachelorette Parties</a></li>
-<li><a href="/experiences/bachelor-party-yacht-miami">Bachelor Parties</a></li>
-<li><a href="/experiences/private-sunset-cruise-miami">Private Sunset Cruises</a></li>
-<li><a href="/destinations/sandbar-yacht-charter-miami">Sandbar Charters</a></li>
-              <li><a href="/experiences">All experiences <span aria-hidden="true">&rarr;</span></a></li>
-            </ul>
-          </section>
-          <section id="faq">
-            <h2>Frequently asked questions</h2>
-<div class="myc-faq-item">
-<h3>How much does the 50&#x27; Flybridge cost to rent in Miami?</h3>
-<p>$1,000 for a 4 hour private charter. That is the only published price. The rate includes a licensed captain and mate, fuel, ice and water. Call or text (787) 664-5040 to check the date.</p>
-</div>
-<div class="myc-faq-item">
-<h3>What is included on the 50&#x27; Flybridge?</h3>
-<p>A licensed captain and mate, fuel, ice and water, decorations, a floating pool mat, Bluetooth speakers, a 75 inch TV, 1 bedroom, and 1 bathroom with a shower. The charter is 4 hours and leaves from the Miami River.</p>
-</div>
-<div class="myc-faq-item">
-<h3>What is on board the 50&#x27; Flybridge?</h3>
-<p>A flybridge under a hardtop, a salon with white leather seating and a 75 inch TV, Bluetooth speakers, a galley, 1 bedroom, and 1 bathroom with a shower. A floating pool mat is included.</p>
-</div>
-<div class="myc-faq-item">
-<h3>Can the 50&#x27; Flybridge charter be longer than 4 hours?</h3>
-<p>The only published price is $1,000 for 4 hours. Want more than 4 hours? <a href="/contact">Contact us</a> and we will set it up.</p>
-</div>
-<div class="myc-faq-item">
-<h3>Where does the 50&#x27; Flybridge depart from?</h3>
-<p>From the Miami River. Your captain and mate meet you there, and the charter runs out into Biscayne Bay.</p>
-</div>
-<div class="myc-faq-item">
-<h3>How much does it cost to rent the 50&#x27; Flybridge in Miami?</h3>
-<p>The 50' Flybridge is $1,000 for a private 4 hour charter. The price is for the whole yacht and includes the captain, mate, fuel, ice and water.</p>
-</div>
-<div class="myc-faq-item">
-<h3>Where does the 50&#x27; Flybridge leave from?</h3>
-<p>It leaves from the Miami River and heads out to Biscayne Bay. Text us your date and we confirm the exact boarding details.</p>
-</div>
-<div class="myc-faq-item">
-<h3>How do I pay the deposit?</h3>
-<p>Pay by Zelle or Venmo with no fee, or by card through a Stripe link, where card payments carry a 2.9% fee.</p>
-</div>
-<div class="myc-faq-item">
-<h3>Is this a private charter?</h3>
-<p>Yes. The yacht is only for your group, not a ticketed or shared party boat.</p>
-</div>
-          </section>
-        </div>
-        <aside class="myc-yaside" aria-label="Book the 50&#x27; Flybridge">
-          <div class="myc-widget">
-            <div class="myc-widget-head"><span class="price">$1,000</span><span class="per">/ 4 hours</span></div>
-            <p class="inc">Licensed captain and mate included &middot; departs the Miami River</p>
-            <form data-wa-form data-wa-template="Hi! I&#x27;m interested in the 50&#x27; Flybridge for $1,000 (4 hours).">
-              <label for="w-date">Date</label>
-              <input type="date" id="w-date" name="date" required data-min-today>
-              <div class="myc-grid2">
-                <div><label for="w-guests">Guests</label><input type="number" id="w-guests" name="guests" min="1" inputmode="numeric" required></div>
-                <div><label for="w-duration">Duration</label>
-                  <select id="w-duration" name="duration">
-                    <option value="4 hours" selected>4 hours, $1,000</option>
-                  </select>
-                </div>
-              </div>
-              <input type="hidden" name="yacht" value="50&#x27; Flybridge">
-              <button type="submit" class="myc-btn myc-btn-wa"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4-.1-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1-1.1 2.5 1.1 2.9 1.3 3.1c.2.2 2.2 3.3 5.3 4.6 2.5 1 3 .8 3.6.8.6 0 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3.1 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>Book on WhatsApp</button>
-            </form>
-            <a class="myc-btn myc-btn-ink" href="tel:+17876645040"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.51 13.21l-2.51-2.51c-.9-.9-2.42-.54-2.78.63-.27.8-1.17 1.25-1.97 1.07-1.8-.45-4.22-2.78-4.66-4.66-.27-.81.27-1.7 1.07-1.97 1.17-.36 1.53-1.88.63-2.78l-2.51-2.51c-.72-.63-1.8-.63-2.42 0L.81 2.18c-1.7 1.79.18 6.55 4.4 10.76 4.21 4.21 8.97 6.19 10.76 4.4l1.7-1.7c.63-.72.63-1.79 0-2.42z"/></svg>Call (787) 664-5040</a>
-            <p class="myc-widget-note">We answer 24/7 and confirm most charters in under 10 minutes. No platform fees, no broker markup.</p>
-            <!-- TODO(owner): the maximum guest count for the 50&#x27; Flybridge is not published, so the guests field is not capped -->
-            <details class="myc-fallback">
-              <summary>Prefer to send your details?</summary>
-              <!-- TODO(owner): there is no form handler on this site; this form composes a WhatsApp message until one is connected -->
-              <form data-wa-form data-wa-template="Hi! I&#x27;m interested in the 50&#x27; Flybridge for $1,000 (4 hours).">
-                <label for="f-name">Name</label><input type="text" id="f-name" name="name" autocomplete="name" required>
-                <label for="f-email">Email</label><input type="email" id="f-email" name="email" autocomplete="email" required>
-                <label for="f-phone">Phone</label><input type="tel" id="f-phone" name="phone" autocomplete="tel" required>
-                <div class="myc-grid2">
-                  <div><label for="f-date">Date</label><input type="date" id="f-date" name="date" required data-min-today></div>
-                  <div><label for="f-guests">Guests</label><input type="number" id="f-guests" name="guests" min="1" required></div>
-                </div>
-                <label for="f-message">Message</label><textarea id="f-message" name="message" rows="3" placeholder="Occasion, start time, anything we should know"></textarea>
-                <label class="myc-hp" for="f-company">Leave this field empty<input type="text" id="f-company" name="company" tabindex="-1" autocomplete="off"></label>
-                <button type="submit" class="myc-btn myc-btn-ink">Send via WhatsApp</button>
-              </form>
-            </details>
+
+<h3>Specifications</h3>
+<dl class="myc-specs"><dt>Length</dt><dd>50 ft</dd><dt>Type</dt><dd>Flybridge yacht</dd><dt>Crew</dt><dd>Licensed captain and mate</dd><dt>Cabins</dt><dd>1 bedroom and 1 bathroom with a shower</dd><dt>Departure</dt><dd>Miami River</dd><dt>Minimum charter</dt><dd>4 hours</dd><dt>Booking</dt><dd><a href="tel:+17876645040">(787) 664-5040</a> or WhatsApp, 24/7</dd></dl>
+<h3>Popular occasions on the Flybridge</h3>
+<ul class="myc-chips"><li><a href="/experiences/birthday-yacht-party-miami">Birthday Parties</a></li><li><a href="/experiences/yacht-party-miami">Private Yacht Parties</a></li><li><a href="/experiences/bachelorette-yacht-party-miami">Bachelorette Parties</a></li><li><a href="/experiences/bachelor-party-yacht-miami">Bachelor Parties</a></li><li><a href="/experiences/private-sunset-cruise-miami">Private Sunset Cruises</a></li><li><a href="/destinations/sandbar-yacht-charter-miami">Sandbar Charters</a></li><li><a href="/experiences">All experiences</a></li></ul>
+
+            </div></div></div>
           </div>
-        </aside>
+<div class="myc-acc-item" id="included">
+            <h2 class="myc-acc-head"><button type="button" class="myc-acc-btn" aria-expanded="false" aria-controls="included-panel"><span>What is included</span><svg class="myc-acc-chev" width="16" height="16" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+            <div class="myc-acc-panel" id="included-panel" role="region"><div><div class="myc-acc-body">
+<p><strong>4 hours, $1,000.</strong> Private charter, captain and mate included.</p>
+<ul class="myc-checks-l"><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The whole yacht, private to your group: no tickets, no strangers</span></li><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Licensed captain and mate</span></li><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Fuel</span></li><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ice and water</span></li><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Decorations</span></li><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Floating pool mat</span></li><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bluetooth speakers</span></li><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>75 inch TV</span></li><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 bedroom</span></li><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 bathroom with a shower</span></li><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>4 hours on the water, departing the Miami River</span></li></ul>
+<p class="myc-note">The rate is the same on every regular date of the year, including event weeks. Want more than 4 hours? <a href="/contact">Contact us</a> and we will set it up.</p>
+<p class="myc-note">Card payments have a 2.9% fee.</p>
+            </div></div></div>
+          </div>
+<div class="myc-acc-item" id="amenities">
+            <h2 class="myc-acc-head"><button type="button" class="myc-acc-btn" aria-expanded="false" aria-controls="amenities-panel"><span>Amenities and water toys</span><svg class="myc-acc-chev" width="16" height="16" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+            <div class="myc-acc-panel" id="amenities-panel" role="region"><div><div class="myc-acc-body">
+<ul class="myc-checks-l myc-checks-2"><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Flybridge under a hardtop</span></li><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Floating pool mat</span></li><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bluetooth speakers</span></li><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>75 inch TV</span></li><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Decorations</span></li><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Salon with white leather seating</span></li><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Galley with a sink</span></li><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 bedroom</span></li><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1 bathroom with a shower</span></li><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ice and water</span></li></ul>
+            </div></div></div>
+          </div>
+<div class="myc-acc-item" id="itinerary">
+            <h2 class="myc-acc-head"><button type="button" class="myc-acc-btn" aria-expanded="false" aria-controls="itinerary-panel"><span>A sample 4-hour charter</span><svg class="myc-acc-chev" width="16" height="16" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+            <div class="myc-acc-panel" id="itinerary-panel" role="region"><div><div class="myc-acc-body">
+<h3>A sample 4-hour charter on the Flybridge</h3>
+<p>Every charter is private, so this is a starting point rather than a schedule. Tell your captain what matters most: the swim stop, the skyline, the sunset. The day bends around it.</p>
+<ol class="myc-tl"><li><span class="t">0:00</span><strong>Board on the Miami River</strong><p>Meet your captain and mate on the Miami River. Welcome aboard, a short safety briefing, music on.</p></li><li><span class="t">0:15</span><strong>Down the river into the bay</strong><p>Under the bridges and past the Brickell towers into Biscayne Bay. The skyline opens up behind you.</p></li><li><span class="t">1:00</span><strong>The islands loop</strong><p>Loop <a href="/destinations/star-island-boat-tour-miami">Star Island</a>, Palm and Hibiscus Islands and run down past Fisher Island with the skyline behind you.</p></li><li><span class="t">1:45</span><strong>Anchor and swim</strong><p>Anchor in the bay and use the floating pool mat. Nixon's Sandbar off Key Biscayne is the classic stop; your captain picks the spot for the day's wind and tide.</p></li><li><span class="t">3:15</span><strong>The slow ride home</strong><p>Back along the skyline with the city lighting up. Book the late slot and this leg is your sunset cruise.</p></li><li><span class="t">4:00</span><strong>Back at the dock</strong><p>Four hours on the water, door to door from the Miami River.</p></li></ol>
+
+            </div></div></div>
+          </div>
+<div class="myc-acc-item" id="faq">
+            <h2 class="myc-acc-head"><button type="button" class="myc-acc-btn" aria-expanded="false" aria-controls="faq-panel"><span>Questions</span><svg class="myc-acc-chev" width="16" height="16" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+            <div class="myc-acc-panel" id="faq-panel" role="region"><div><div class="myc-acc-body">
+<div class="myc-qa"><h3>How much does the 50&#x27; Flybridge cost to rent in Miami?</h3><p>$1,000 for a 4 hour private charter. That is the only published price. The rate includes a licensed captain and mate, fuel, ice and water. Call or text (787) 664-5040 to check the date.</p></div>
+<div class="myc-qa"><h3>What is included on the 50&#x27; Flybridge?</h3><p>A licensed captain and mate, fuel, ice and water, decorations, a floating pool mat, Bluetooth speakers, a 75 inch TV, 1 bedroom, and 1 bathroom with a shower. The charter is 4 hours and leaves from the Miami River.</p></div>
+<div class="myc-qa"><h3>What is on board the 50&#x27; Flybridge?</h3><p>A flybridge under a hardtop, a salon with white leather seating and a 75 inch TV, Bluetooth speakers, a galley, 1 bedroom, and 1 bathroom with a shower. A floating pool mat is included.</p></div>
+<div class="myc-qa"><h3>Can the 50&#x27; Flybridge charter be longer than 4 hours?</h3><p>The only published price is $1,000 for 4 hours. Want more than 4 hours? <a href="/contact">Contact us</a> and we will set it up.</p></div>
+<div class="myc-qa"><h3>Where does the 50&#x27; Flybridge depart from?</h3><p>From the Miami River. Your captain and mate meet you there, and the charter runs out into Biscayne Bay.</p></div>
+<div class="myc-qa"><h3>How much does it cost to rent the 50&#x27; Flybridge in Miami?</h3><p>The 50' Flybridge is $1,000 for a private 4 hour charter. The price is for the whole yacht and includes the captain, mate, fuel, ice and water.</p></div>
+<div class="myc-qa"><h3>Where does the 50&#x27; Flybridge leave from?</h3><p>It leaves from the Miami River and heads out to Biscayne Bay. Text us your date and we confirm the exact boarding details.</p></div>
+<div class="myc-qa"><h3>How do I pay the deposit?</h3><p>Pay by Zelle or Venmo with no fee, or by card through a Stripe link, where card payments carry a 2.9% fee.</p></div>
+<div class="myc-qa"><h3>Is this a private charter?</h3><p>Yes. The yacht is only for your group, not a ticketed or shared party boat.</p></div>
+            </div></div></div>
+          </div></div>
+        <section class="myc-photos" aria-label="50&#x27; Flybridge photos">
+          <div class="myc-pg" data-lightbox data-lightbox-label="50&#x27; Flybridge photos"
+             data-lb-close="Close" data-lb-prev="Previous photo" data-lb-next="Next photo">
+<a href="/photos/50-flybridge/flybridge50-01.jpg" data-full data-alt="Aerial view of the white 50&#x27; Flybridge on the water, with a green floating pool mat at the stern"><picture><source type="image/avif" srcset="/photos/d/gallery/50-flybridge-flybridge50-01-480.avif 480w, /photos/d/gallery/50-flybridge-flybridge50-01-800.avif 800w, /photos/d/gallery/50-flybridge-flybridge50-01-1200.avif 1200w" sizes="(max-width: 767px) 50vw, 640px"><source type="image/webp" srcset="/photos/d/gallery/50-flybridge-flybridge50-01-480.webp 480w, /photos/d/gallery/50-flybridge-flybridge50-01-800.webp 800w, /photos/d/gallery/50-flybridge-flybridge50-01-1200.webp 1200w" sizes="(max-width: 767px) 50vw, 640px"><img src="/photos/d/gallery/50-flybridge-flybridge50-01-800.jpg" width="800" height="600" alt="Aerial view of the white 50&#x27; Flybridge on the water, with a green floating pool mat at the stern" loading="eager" decoding="async"></picture></a>
+<a href="/photos/50-flybridge/flybridge50-02.jpg" data-full data-alt="Stern of the 50&#x27; Flybridge at night, with the flybridge hardtop lit blue and the salon doors open"><picture><source type="image/avif" srcset="/photos/d/gallery/50-flybridge-flybridge50-02-480.avif 480w, /photos/d/gallery/50-flybridge-flybridge50-02-800.avif 800w, /photos/d/gallery/50-flybridge-flybridge50-02-1200.avif 1200w" sizes="(max-width: 767px) 50vw, 640px"><source type="image/webp" srcset="/photos/d/gallery/50-flybridge-flybridge50-02-480.webp 480w, /photos/d/gallery/50-flybridge-flybridge50-02-800.webp 800w, /photos/d/gallery/50-flybridge-flybridge50-02-1200.webp 1200w" sizes="(max-width: 767px) 50vw, 640px"><img src="/photos/d/gallery/50-flybridge-flybridge50-02-800.jpg" width="800" height="600" alt="Stern of the 50&#x27; Flybridge at night, with the flybridge hardtop lit blue and the salon doors open" loading="eager" decoding="async"></picture></a>
+<a href="/photos/50-flybridge/flybridge50-03.jpg" data-full data-alt="Side deck steps on the 50&#x27; Flybridge at night, with a speaker by the steps and the salon door open"><picture><source type="image/avif" srcset="/photos/d/gallery/50-flybridge-flybridge50-03-480.avif 480w, /photos/d/gallery/50-flybridge-flybridge50-03-800.avif 800w, /photos/d/gallery/50-flybridge-flybridge50-03-1200.avif 1200w" sizes="(max-width: 767px) 50vw, 640px"><source type="image/webp" srcset="/photos/d/gallery/50-flybridge-flybridge50-03-480.webp 480w, /photos/d/gallery/50-flybridge-flybridge50-03-800.webp 800w, /photos/d/gallery/50-flybridge-flybridge50-03-1200.webp 1200w" sizes="(max-width: 767px) 50vw, 640px"><img src="/photos/d/gallery/50-flybridge-flybridge50-03-800.jpg" width="800" height="600" alt="Side deck steps on the 50&#x27; Flybridge at night, with a speaker by the steps and the salon door open" loading="lazy" decoding="async"></picture></a>
+<a href="/photos/50-flybridge/flybridge50-04.jpg" data-full data-alt="Salon of the 50&#x27; Flybridge with white leather seating on a marble-look floor"><picture><source type="image/avif" srcset="/photos/d/gallery/50-flybridge-flybridge50-04-480.avif 480w, /photos/d/gallery/50-flybridge-flybridge50-04-800.avif 800w, /photos/d/gallery/50-flybridge-flybridge50-04-1200.avif 1200w" sizes="(max-width: 767px) 50vw, 640px"><source type="image/webp" srcset="/photos/d/gallery/50-flybridge-flybridge50-04-480.webp 480w, /photos/d/gallery/50-flybridge-flybridge50-04-800.webp 800w, /photos/d/gallery/50-flybridge-flybridge50-04-1200.webp 1200w" sizes="(max-width: 767px) 50vw, 640px"><img src="/photos/d/gallery/50-flybridge-flybridge50-04-800.jpg" width="800" height="600" alt="Salon of the 50&#x27; Flybridge with white leather seating on a marble-look floor" loading="lazy" decoding="async"></picture></a>
+<a href="/photos/50-flybridge/flybridge50-05.jpg" data-full data-alt="Large flat-screen TV in the salon of the 50&#x27; Flybridge, with balloon decorations beside it"><picture><source type="image/avif" srcset="/photos/d/gallery/50-flybridge-flybridge50-05-480.avif 480w, /photos/d/gallery/50-flybridge-flybridge50-05-800.avif 800w, /photos/d/gallery/50-flybridge-flybridge50-05-1200.avif 1200w" sizes="(max-width: 767px) 50vw, 640px"><source type="image/webp" srcset="/photos/d/gallery/50-flybridge-flybridge50-05-480.webp 480w, /photos/d/gallery/50-flybridge-flybridge50-05-800.webp 800w, /photos/d/gallery/50-flybridge-flybridge50-05-1200.webp 1200w" sizes="(max-width: 767px) 50vw, 640px"><img src="/photos/d/gallery/50-flybridge-flybridge50-05-800.jpg" width="800" height="600" alt="Large flat-screen TV in the salon of the 50&#x27; Flybridge, with balloon decorations beside it" loading="lazy" decoding="async"></picture></a>
+<a href="/photos/50-flybridge/flybridge50-06.jpg" data-full data-alt="Galley on the 50&#x27; Flybridge with balloon decorations, a sink, and hanging glasses"><picture><source type="image/avif" srcset="/photos/d/gallery/50-flybridge-flybridge50-06-480.avif 480w, /photos/d/gallery/50-flybridge-flybridge50-06-800.avif 800w, /photos/d/gallery/50-flybridge-flybridge50-06-1200.avif 1200w" sizes="(max-width: 767px) 50vw, 640px"><source type="image/webp" srcset="/photos/d/gallery/50-flybridge-flybridge50-06-480.webp 480w, /photos/d/gallery/50-flybridge-flybridge50-06-800.webp 800w, /photos/d/gallery/50-flybridge-flybridge50-06-1200.webp 1200w" sizes="(max-width: 767px) 50vw, 640px"><img src="/photos/d/gallery/50-flybridge-flybridge50-06-800.jpg" width="800" height="600" alt="Galley on the 50&#x27; Flybridge with balloon decorations, a sink, and hanging glasses" loading="lazy" decoding="async"></picture></a>
+          </div>
+          <ul class="myc-gal-rest" hidden><li><a href="/photos/50-flybridge/flybridge50-07.jpg" data-full data-alt="Galley counter and hanging glasses on the 50&#x27; Flybridge">Galley counter and hanging glasses on the 50&#x27; Flybridge</a></li><li><a href="/photos/50-flybridge/flybridge50-08.jpg" data-full data-alt="Bedroom on the 50&#x27; Flybridge with a bed and dark pillows">Bedroom on the 50&#x27; Flybridge with a bed and dark pillows</a></li><li><a href="/photos/50-flybridge/flybridge50-09.jpg" data-full data-alt="Bathroom on the 50&#x27; Flybridge with a vanity, a mirror, and a shower">Bathroom on the 50&#x27; Flybridge with a vanity, a mirror, and a shower</a></li><li><a href="/photos/50-flybridge/flybridge50-10.jpg" data-full data-alt="Bow of the 50&#x27; Flybridge at night, with purple lights under the flybridge hardtop">Bow of the 50&#x27; Flybridge at night, with purple lights under the flybridge hardtop</a></li></ul>
+          <button type="button" class="myc-gal-all" data-lightbox-open data-track-name="see_all_photos">See all photos (10)</button>
+        </section>
       </div>
-      <section class="myc-section myc-section-ivory" id="similar">
+      </div>
+      <a class="myc-b myc-b-gold myc-book-pin" href="#booking" data-book-scroll data-track-name="book_this_yacht_pinned" hidden>Book this yacht<svg class="myc-b-chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M5 2.5l4.5 4.5L5 11.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <section class="myc-sec myc-light myc-booking" id="booking" aria-labelledby="booking-h" data-track-location="booking_form">
         <div class="myc-wrap">
-          <div class="myc-section-head">
-            <h2>Similar yachts</h2>
-            <p>The <a href="/yachts/50-isabella">50' Isabella</a> is the step up. Compare every rate on the <a href="/prices">price guide</a>, or read <a href="/guides/cheap-yacht-rental-miami">the guide to renting a yacht in Miami on a budget</a>.</p>
-            <a class="myc-link" href="/yachts">See the full fleet <span aria-hidden="true">&rarr;</span></a>
+          <div data-reveal>
+            <p class="myc-eyebrow">Request this yacht</p>
+            <h2 class="myc-h2" id="booking-h">Book the <em>50&#x27; Flybridge</em></h2>
           </div>
-          <div class="myc-cards">
-<article class="myc-card" data-yacht="50&#x27; Isabella" data-length="50" data-price="1500" data-feature="flybridge">
-  <a class="myc-card-media" href="/yachts/50-isabella" tabindex="-1" aria-hidden="true"><img src="/photos/50-isabella/isabella50-01-800.webp" width="800" height="480" alt="50&#x27; Isabella" loading="lazy" decoding="async"></a>
-  <div class="myc-card-body">
-    <h3 class="myc-card-title"><a href="/yachts/50-isabella">50&#x27; Isabella</a></h3>
-    <p class="myc-card-meta">50 ft &middot; Motor yacht &middot; Flybridge</p>
-    <p class="myc-card-price"><span>from</span> $1,500 <span>/ 4 hours</span></p>
-    <p class="myc-card-blurb">A 50 foot flybridge yacht with a bow sunpad, a salon and a cabin below deck.</p>
-    <div class="myc-card-actions"><a class="myc-link" href="/yachts/50-isabella">View yacht <span aria-hidden="true">&rarr;</span></a><a class="myc-btn myc-btn-sm" href="https://wa.me/17876645040?text=Hi%21%20I%27m%20interested%20in%20the%2050%27%20Flybridge%20for%20%241%2C000%20%284%20hours%29." target="_blank" rel="noopener">Check availability</a></div>
-  </div>
-</article>
-<article class="myc-card" data-yacht="55&#x27; Azimut" data-length="55" data-price="1600" data-feature="">
-  <a class="myc-card-media" href="/yachts/55-azimut" tabindex="-1" aria-hidden="true"><img src="/photos/legacy/azimut-800.webp" width="800" height="552" alt="55&#x27; Azimut" loading="lazy" decoding="async"></a>
-  <div class="myc-card-body">
-    <h3 class="myc-card-title"><a href="/yachts/55-azimut">55&#x27; Azimut</a></h3>
-    <p class="myc-card-meta">55 ft &middot; Motor yacht</p>
-    <p class="myc-card-price"><span>from</span> $1,600 <span>/ 4 hours</span></p>
-    <p class="myc-card-blurb">Italian lines at a mid-size price.</p>
-    <div class="myc-card-actions"><a class="myc-link" href="/yachts/55-azimut">View yacht <span aria-hidden="true">&rarr;</span></a><a class="myc-btn myc-btn-sm" href="https://wa.me/17876645040?text=Hi%21%20I%27m%20interested%20in%20the%2050%27%20Flybridge%20for%20%241%2C000%20%284%20hours%29." target="_blank" rel="noopener">Check availability</a></div>
-  </div>
-</article>
-<article class="myc-card" data-yacht="62&#x27; Anvera" data-length="62" data-price="1700" data-feature="fold-down terraces">
-  <a class="myc-card-media" href="/yachts/62-anvera" tabindex="-1" aria-hidden="true"><img src="/photos/anvera-62/anveras-8.jpg1-800.webp" width="800" height="600" alt="62&#x27; Anvera" loading="lazy" decoding="async"></a>
-  <div class="myc-card-body">
-    <h3 class="myc-card-title"><a href="/yachts/62-anvera">62&#x27; Anvera</a></h3>
-    <p class="myc-card-meta">62 ft &middot; Sport yacht &middot; Fold-down terraces</p>
-    <p class="myc-card-price"><span>from</span> $1,700 <span>/ 4 hours</span></p>
-    <p class="myc-card-blurb">The sport yacht of the fleet: low, sleek and fast.</p>
-    <div class="myc-card-actions"><a class="myc-link" href="/yachts/62-anvera">View yacht <span aria-hidden="true">&rarr;</span></a><a class="myc-btn myc-btn-sm" href="https://wa.me/17876645040?text=Hi%21%20I%27m%20interested%20in%20the%2050%27%20Flybridge%20for%20%241%2C000%20%284%20hours%29." target="_blank" rel="noopener">Check availability</a></div>
-  </div>
-</article>
-</div>
+          <div class="myc-bk-rates">
+            <ul class="myc-rates myc-rates-light"><li><span class="p">$1,000</span> <span class="d"><span class="sl">/ </span>4 hours</span></li><li><span class="p">$1,700</span> <span class="d"><span class="sl">/ </span>6 hours</span></li><li><span class="p">$2,400</span> <span class="d"><span class="sl">/ </span>8 hours</span></li></ul>
+            <p class="myc-bk-inc">Captain, mate, fuel, ice and water included</p>
+          </div>
+          <ul class="myc-trust" data-stagger><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Licensed USCG captain and crew on every charter</span></li><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Booked direct, no broker markup</span></li><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Answered 24/7, confirmed in minutes</span></li><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One price on every regular date</span></li><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One private dock on the Miami River</span></li><li><svg class="myc-ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Service in English and Spanish</span></li></ul>
+          <form class="myc-form myc-form-3 myc-bk-form" data-request-form data-form-name="yacht_request" data-wa-after="Hi! I&#x27;m interested in the 50&#x27; Flybridge for $1,000 (4 hours)." novalidate
+                data-err-required="Please fill in this field." data-err-email="Please enter a valid email address." data-err-phone="Please enter a valid phone number." data-ok="Thank you, {name}.">
+            <div class="myc-field"><input type="text" id="bk-name" name="name" autocomplete="name" required><label for="bk-name">Full name <span class="myc-req">(required)</span></label></div>
+            <div class="myc-field"><input type="tel" id="bk-phone" name="phone" autocomplete="tel" inputmode="tel" required><label for="bk-phone">Phone or WhatsApp <span class="myc-req">(required)</span></label></div>
+            <div class="myc-field"><input type="email" id="bk-email" name="email" autocomplete="email" inputmode="email" required><label for="bk-email">Email <span class="myc-req">(required)</span></label></div>
+            <div class="myc-field"><input type="date" id="bk-date" name="date" required data-min-today><label for="bk-date">Date <span class="myc-req">(required)</span></label></div>
+            <div class="myc-field"><select id="bk-duration" name="duration"><option value="4 hours" selected>4 hours, $1,000</option><option value="6 hours">6 hours, $1,700</option><option value="8 hours">8 hours, $2,400</option></select><label for="bk-duration">Duration</label></div>
+            
+            <fieldset class="myc-checks"><legend>Add-ons</legend><div class="myc-checks-list"><label class="myc-check-item"><input type="checkbox" name="addons" value="Jet ski ($200)">Jet ski ($200)</label><a class="myc-tlink" href="/add-ons">Learn more about add-ons</a></div></fieldset>
+            <div class="myc-field myc-field-wide"><textarea id="bk-message" name="message" rows="3" placeholder="Occasion, start time, anything we should know"></textarea><label for="bk-message">Message</label></div>
+            <input type="hidden" name="yacht" value="50&#x27; Flybridge">
+            <input type="hidden" name="page_url" value="https://miamiyachtcollective.com/yachts/50-flybridge">
+            <input type="hidden" name="language" value="en">
+            <label class="myc-hp" for="bk-company">Leave this field empty<input type="text" id="bk-company" name="company" tabindex="-1" autocomplete="off"></label>
+            <p class="myc-form-err" role="alert" hidden>We could not send your request. Please message us on WhatsApp or call and we will take it from there.</p>
+            <div class="myc-field-wide"><button type="submit" class="myc-b myc-b-gold myc-b-block" data-sending="Sending" data-track-name="request_this_yacht">Request this yacht<svg class="myc-b-chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M5 2.5l4.5 4.5L5 11.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          </form>
+          <div class="myc-bk-done" hidden tabindex="-1" role="status">
+            <p class="myc-h3" data-thanks></p>
+            <p>We reply within minutes, 24/7.</p>
+            <a class="myc-btn myc-btn-wa" data-wa href="https://wa.me/17876645040?text=Hi%21%20I%27m%20interested%20in%20the%2050%27%20Flybridge%20for%20%241%2C000%20%284%20hours%29." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4-.1-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1-1.1 2.5 1.1 2.9 1.3 3.1c.2.2 2.2 3.3 5.3 4.6 2.5 1 3 .8 3.6.8.6 0 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3.1 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>WhatsApp us</a>
+          </div>
+          <div class="myc-bk-foot">
+            <p class="myc-bk-note">We answer 24/7 and confirm most charters in under 10 minutes. Card payments have a 2.9% fee.</p>
+            <p class="myc-bk-alt"><a class="myc-tlink" href="https://wa.me/17876645040?text=Hi%21%20I%27m%20interested%20in%20the%2050%27%20Flybridge%20for%20%241%2C000%20%284%20hours%29." target="_blank" rel="noopener">Or book on WhatsApp</a><a class="myc-tlink" href="tel:+17876645040">Call (787) 664-5040</a></p>
+          </div>
+          
         </div>
       </section>
-      <section class="myc-section">
+      <hr class="myc-rule">
+      <section class="myc-sec myc-similar" id="similar" aria-labelledby="similar-h">
         <div class="myc-wrap">
-          <div class="myc-cta-band">
-  <h2>Check the Flybridge&rsquo;s availability</h2>
-  <p>One call or WhatsApp message: captain and mate included, from $1,000 on the <a href="/yachts/50-flybridge">50' Flybridge</a> for 4 hours.</p>
-  <div class="myc-cta-buttons">
-    <a href="tel:+17876645040" class="myc-btn-primary">Call (787) 664-5040</a>
-    <a href="https://wa.me/17876645040?text=Hi%21%20I%27m%20interested%20in%20the%2050%27%20Flybridge%20for%20%241%2C000%20%284%20hours%29." target="_blank" rel="noopener" class="myc-btn-wa">WhatsApp Us</a>
+          <div class="myc-car-head" data-reveal>
+            <h2 class="myc-h2" id="similar-h">Similar yachts to the <em>50&#x27; Flybridge</em></h2>
+            <div class="myc-car-nav"><button type="button" class="myc-car-arrow" data-car-prev aria-label="Previous"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="myc-car-arrow" data-car-next aria-label="Next"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          </div>
+          <p>The <a href="/yachts/50-isabella">50' Isabella</a> is the step up. Compare every rate on the <a href="/prices">price guide</a>, or read <a href="/guides/cheap-yacht-rental-miami">the guide to renting a yacht in Miami on a budget</a>.</p>
+          <div class="myc-car" data-carousel><div class="myc-car-track">
+<div class="myc-car-item"><article class="myc-yc" data-yacht="50&#x27; Isabella" data-length="50" data-price="1500" data-feature="flybridge cabin swim-platform">
+  <div class="myc-yc-media" data-slides="[{&quot;src&quot;: &quot;/photos/d/card/50-isabella-isabella50-02-800.webp&quot;, &quot;alt&quot;: &quot;50&#x27; Isabella on Biscayne Bay seen from above, bow sunpad and flybridge&quot;}, {&quot;src&quot;: &quot;/photos/d/card/50-isabella-isabella50-03-800.webp&quot;, &quot;alt&quot;: &quot;Bow of the 50&#x27; Isabella with the sunpad and the Miami skyline behind&quot;}, {&quot;src&quot;: &quot;/photos/d/card/50-isabella-isabella50-04-800.webp&quot;, &quot;alt&quot;: &quot;Flybridge lounge with blue and white seating and a table on the 50&#x27; Isabella&quot;}, {&quot;src&quot;: &quot;/photos/d/card/50-isabella-isabella50-05-800.webp&quot;, &quot;alt&quot;: &quot;Salon of the 50&#x27; Isabella with a cream sofa, a wood table and a TV&quot;}, {&quot;src&quot;: &quot;/photos/d/card/50-isabella-isabella50-06-800.webp&quot;, &quot;alt&quot;: &quot;50&#x27; Isabella from the stern, cruising toward the Miami skyline&quot;}]">
+    <div class="myc-yc-track"><div class="myc-yc-slide"><picture><source type="image/avif" srcset="/photos/d/card/50-isabella-isabella50-01-480.avif 480w, /photos/d/card/50-isabella-isabella50-01-800.avif 800w" sizes="(max-width: 640px) 87vw, (max-width: 1119px) 50vw, 320px"><source type="image/webp" srcset="/photos/d/card/50-isabella-isabella50-01-480.webp 480w, /photos/d/card/50-isabella-isabella50-01-800.webp 800w" sizes="(max-width: 640px) 87vw, (max-width: 1119px) 50vw, 320px"><img src="/photos/d/card/50-isabella-isabella50-01-800.jpg" width="800" height="533" alt="Aerial view of the 50&#x27; Isabella on Biscayne Bay with guests on the flybridge" loading="lazy" decoding="async"></picture></div></div>
+    <button type="button" class="myc-yc-arrow myc-yc-prev" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="myc-yc-arrow myc-yc-next" aria-label="Next"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="myc-yc-dots" aria-hidden="true"><span class="myc-yc-dot is-on"></span><span class="myc-yc-dot"></span><span class="myc-yc-dot"></span><span class="myc-yc-dot"></span><span class="myc-yc-dot"></span><span class="myc-yc-dot"></span></div>
   </div>
-</div>
+  <div class="myc-yc-body">
+    <h3 class="myc-yc-name"><a href="/yachts/50-isabella" aria-label="50&#x27; Isabella"><span class="myc-yc-len">50'</span><span class="myc-yc-bar" aria-hidden="true"></span><span class="myc-visually-hidden"> </span><span class="myc-yc-make">Isabella</span></a></h3>
+    <p class="myc-yc-inc">Captain, crew, fuel, taxes and fees included</p>
+    <p class="myc-yc-type">Motor yacht</p>
+    <p class="myc-yc-price"><span class="p">$1,500</span> <span class="u">/ 4 hours</span></p>
+  </div>
+</article></div>
+<div class="myc-car-item"><article class="myc-yc" data-yacht="55&#x27; Azimut" data-length="55" data-price="1600" data-feature="flybridge swim-platform">
+  <div class="myc-yc-media" data-slides="[]">
+    <div class="myc-yc-track"><div class="myc-yc-slide"><picture><source type="image/avif" srcset="/photos/d/card/legacy-azimut-480.avif 480w, /photos/d/card/legacy-azimut-800.avif 800w" sizes="(max-width: 640px) 87vw, (max-width: 1119px) 50vw, 320px"><source type="image/webp" srcset="/photos/d/card/legacy-azimut-480.webp 480w, /photos/d/card/legacy-azimut-800.webp 800w" sizes="(max-width: 640px) 87vw, (max-width: 1119px) 50vw, 320px"><img src="/photos/d/card/legacy-azimut-800.jpg" width="800" height="533" alt="55-foot Azimut yacht rental Miami: elegant Italian performance cruiser" loading="lazy" decoding="async"></picture></div></div>
+    
+  </div>
+  <div class="myc-yc-body">
+    <h3 class="myc-yc-name"><a href="/yachts/55-azimut" aria-label="55&#x27; Azimut"><span class="myc-yc-len">55'</span><span class="myc-yc-bar" aria-hidden="true"></span><span class="myc-visually-hidden"> </span><span class="myc-yc-make">Azimut</span></a></h3>
+    <p class="myc-yc-inc">Captain and crew included</p>
+    <p class="myc-yc-type">Motor yacht</p>
+    <p class="myc-yc-price"><span class="p">$1,600</span> <span class="u">/ 4 hours</span></p>
+  </div>
+</article></div>
+<div class="myc-car-item"><article class="myc-yc" data-yacht="62&#x27; Anvera" data-length="62" data-price="1700" data-feature="">
+  <div class="myc-yc-media" data-slides="[{&quot;src&quot;: &quot;/photos/d/card/anvera-62-anveras-9-800.webp&quot;, &quot;alt&quot;: &quot;Aerial view of the 62-foot Anvera with the Miami skyline behind&quot;}, {&quot;src&quot;: &quot;/photos/d/card/anvera-62-anveras-11-800.webp&quot;, &quot;alt&quot;: &quot;Top-down view of the Anvera 62 open deck&quot;}, {&quot;src&quot;: &quot;/photos/d/card/anvera-62-anveras-12-800.webp&quot;, &quot;alt&quot;: &quot;Aft sun loungers on the 62-foot Anvera yacht&quot;}, {&quot;src&quot;: &quot;/photos/d/card/anvera-62-anveras-16-800.webp&quot;, &quot;alt&quot;: &quot;Dining table under the hardtop of the Anvera 62&quot;}, {&quot;src&quot;: &quot;/photos/d/card/anvera-62-anveras-17-800.webp&quot;, &quot;alt&quot;: &quot;Shaded cockpit seating on the Anvera 62 yacht&quot;}]">
+    <div class="myc-yc-track"><div class="myc-yc-slide"><picture><source type="image/avif" srcset="/photos/d/card/anvera-62-anveras-8-jpg1-480.avif 480w, /photos/d/card/anvera-62-anveras-8-jpg1-800.avif 800w, /photos/d/card/anvera-62-anveras-8-jpg1-1200.avif 1200w" sizes="(max-width: 640px) 87vw, (max-width: 1119px) 50vw, 320px"><source type="image/webp" srcset="/photos/d/card/anvera-62-anveras-8-jpg1-480.webp 480w, /photos/d/card/anvera-62-anveras-8-jpg1-800.webp 800w, /photos/d/card/anvera-62-anveras-8-jpg1-1200.webp 1200w" sizes="(max-width: 640px) 87vw, (max-width: 1119px) 50vw, 320px"><img src="/photos/d/card/anvera-62-anveras-8-jpg1-800.jpg" width="800" height="533" alt="62-foot Anvera sport yacht at anchor with side terrace lowered" loading="lazy" decoding="async"></picture></div></div>
+    <button type="button" class="myc-yc-arrow myc-yc-prev" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="myc-yc-arrow myc-yc-next" aria-label="Next"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="myc-yc-dots" aria-hidden="true"><span class="myc-yc-dot is-on"></span><span class="myc-yc-dot"></span><span class="myc-yc-dot"></span><span class="myc-yc-dot"></span><span class="myc-yc-dot"></span><span class="myc-yc-dot"></span></div>
+  </div>
+  <div class="myc-yc-body">
+    <h3 class="myc-yc-name"><a href="/yachts/62-anvera" aria-label="62&#x27; Anvera"><span class="myc-yc-len">62'</span><span class="myc-yc-bar" aria-hidden="true"></span><span class="myc-visually-hidden"> </span><span class="myc-yc-make">Anvera</span></a></h3>
+    <p class="myc-yc-inc">Captain and crew included</p>
+    <p class="myc-yc-type">Sport yacht</p>
+    <p class="myc-yc-price"><span class="p">$1,700</span> <span class="u">/ 4 hours</span></p>
+  </div>
+</article></div>
+<div class="myc-car-item"><article class="myc-yc" data-yacht="28&#x27; Axopar Brabus Edition" data-length="28" data-price="1500" data-feature="">
+  <div class="myc-yc-media" data-slides="[{&quot;src&quot;: &quot;/photos/d/card/axopar-brabus-28-1-800.webp&quot;, &quot;alt&quot;: &quot;28-foot Axopar Brabus Edition sport boat on Biscayne Bay&quot;}, {&quot;src&quot;: &quot;/photos/d/card/axopar-brabus-28-photo-feb-17-2026-3-18-28-pm-1-800.webp&quot;, &quot;alt&quot;: &quot;Axopar 28 Brabus running at speed off Miami&quot;}, {&quot;src&quot;: &quot;/photos/d/card/axopar-brabus-28-photo-feb-17-2026-3-18-28-pm-2-800.webp&quot;, &quot;alt&quot;: &quot;Twin outboard engines on the Axopar 28 Brabus&quot;}, {&quot;src&quot;: &quot;/photos/d/card/axopar-brabus-28-photo-feb-17-2026-3-18-28-pm-3-800.webp&quot;, &quot;alt&quot;: &quot;Aft deck and twin outboards of the Axopar 28&quot;}, {&quot;src&quot;: &quot;/photos/d/card/axopar-brabus-28-photo-feb-17-2026-3-18-28-pm-4-800.webp&quot;, &quot;alt&quot;: &quot;Diamond-stitched helm seats on the Axopar 28 Brabus&quot;}]">
+    <div class="myc-yc-track"><div class="myc-yc-slide"><picture><source type="image/avif" srcset="/photos/d/card/axopar-brabus-28-photo-feb-17-2026-3-18-28-pm-480.avif 480w, /photos/d/card/axopar-brabus-28-photo-feb-17-2026-3-18-28-pm-800.avif 800w, /photos/d/card/axopar-brabus-28-photo-feb-17-2026-3-18-28-pm-1200.avif 1200w" sizes="(max-width: 640px) 87vw, (max-width: 1119px) 50vw, 320px"><source type="image/webp" srcset="/photos/d/card/axopar-brabus-28-photo-feb-17-2026-3-18-28-pm-480.webp 480w, /photos/d/card/axopar-brabus-28-photo-feb-17-2026-3-18-28-pm-800.webp 800w, /photos/d/card/axopar-brabus-28-photo-feb-17-2026-3-18-28-pm-1200.webp 1200w" sizes="(max-width: 640px) 87vw, (max-width: 1119px) 50vw, 320px"><img src="/photos/d/card/axopar-brabus-28-photo-feb-17-2026-3-18-28-pm-800.jpg" width="800" height="533" alt="Side profile of the Axopar 28 Brabus with T-top" loading="lazy" decoding="async"></picture></div></div>
+    <button type="button" class="myc-yc-arrow myc-yc-prev" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="myc-yc-arrow myc-yc-next" aria-label="Next"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="myc-yc-dots" aria-hidden="true"><span class="myc-yc-dot is-on"></span><span class="myc-yc-dot"></span><span class="myc-yc-dot"></span><span class="myc-yc-dot"></span><span class="myc-yc-dot"></span><span class="myc-yc-dot"></span></div>
+  </div>
+  <div class="myc-yc-body">
+    <h3 class="myc-yc-name"><a href="/yachts/28-axopar-brabus" aria-label="28&#x27; Axopar Brabus Edition"><span class="myc-yc-len">28'</span><span class="myc-yc-bar" aria-hidden="true"></span><span class="myc-visually-hidden"> </span><span class="myc-yc-make">Axopar Brabus</span></a></h3>
+    <p class="myc-yc-inc">Captain and crew included</p>
+    <p class="myc-yc-type">Sport boat</p>
+    <p class="myc-yc-price"><span class="p">$1,500</span> <span class="u">/ 4 hours</span></p>
+  </div>
+</article></div>
+<div class="myc-car-item"><article class="myc-yc" data-yacht="25&#x27; Yamaha 255XD" data-length="25" data-price="1500" data-feature="">
+  <div class="myc-yc-media" data-slides="[{&quot;src&quot;: &quot;/photos/d/card/yamaha-255xd-25-14692488-1-1-800.webp&quot;, &quot;alt&quot;: &quot;Yamaha 255XD sport jet boat for rent in Miami&quot;}, {&quot;src&quot;: &quot;/photos/d/card/yamaha-255xd-25-14692488-4-800.webp&quot;, &quot;alt&quot;: &quot;Yamaha 255XD bow seating, Miami boat rental&quot;}, {&quot;src&quot;: &quot;/photos/d/card/yamaha-255xd-25-14692488-6-800.webp&quot;, &quot;alt&quot;: &quot;Yamaha 255XD helm and cockpit, Miami charter&quot;}, {&quot;src&quot;: &quot;/photos/d/card/yamaha-255xd-25-easyfowey-4-800.webp&quot;, &quot;alt&quot;: &quot;Yamaha 255XD cruising Biscayne Bay in Miami&quot;}, {&quot;src&quot;: &quot;/photos/d/card/yamaha-255xd-25-easyfowey-9-800.webp&quot;, &quot;alt&quot;: &quot;Yamaha 255XD anchored at a Miami sandbar&quot;}]">
+    <div class="myc-yc-track"><div class="myc-yc-slide"><picture><source type="image/avif" srcset="/photos/d/card/yamaha-255xd-25-61eaa632-1da8-48db-9a3f-736a6d2333a0-480.avif 480w, /photos/d/card/yamaha-255xd-25-61eaa632-1da8-48db-9a3f-736a6d2333a0-800.avif 800w" sizes="(max-width: 640px) 87vw, (max-width: 1119px) 50vw, 320px"><source type="image/webp" srcset="/photos/d/card/yamaha-255xd-25-61eaa632-1da8-48db-9a3f-736a6d2333a0-480.webp 480w, /photos/d/card/yamaha-255xd-25-61eaa632-1da8-48db-9a3f-736a6d2333a0-800.webp 800w" sizes="(max-width: 640px) 87vw, (max-width: 1119px) 50vw, 320px"><img src="/photos/d/card/yamaha-255xd-25-61eaa632-1da8-48db-9a3f-736a6d2333a0-800.jpg" width="800" height="533" alt="25-foot Yamaha 255XD jet boat rental in Miami" loading="lazy" decoding="async"></picture></div></div>
+    <button type="button" class="myc-yc-arrow myc-yc-prev" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="myc-yc-arrow myc-yc-next" aria-label="Next"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="myc-yc-dots" aria-hidden="true"><span class="myc-yc-dot is-on"></span><span class="myc-yc-dot"></span><span class="myc-yc-dot"></span><span class="myc-yc-dot"></span><span class="myc-yc-dot"></span><span class="myc-yc-dot"></span></div>
+  </div>
+  <div class="myc-yc-body">
+    <h3 class="myc-yc-name"><a href="/yachts/25-yamaha-255xd" aria-label="25&#x27; Yamaha 255XD"><span class="myc-yc-len">25'</span><span class="myc-yc-bar" aria-hidden="true"></span><span class="myc-visually-hidden"> </span><span class="myc-yc-make">Yamaha 255XD</span></a></h3>
+    <p class="myc-yc-inc">Captain and crew included</p>
+    <p class="myc-yc-type">Jet boat</p>
+    <p class="myc-yc-price"><span class="p">$1,500</span> <span class="u">/ 4 hours</span></p>
+  </div>
+</article></div>
+<div class="myc-car-item"><article class="myc-yc" data-yacht="65&#x27; Azimut L&#x27;chaim" data-length="65" data-price="3000" data-feature="flybridge cabin">
+  <div class="myc-yc-media" data-slides="[{&quot;src&quot;: &quot;/photos/d/card/azimut-lchaim-65-1-800.webp&quot;, &quot;alt&quot;: &quot;65-foot Azimut L&#x27;chaim yacht cruising at speed off Miami&quot;}, {&quot;src&quot;: &quot;/photos/d/card/azimut-lchaim-65-0-800.webp&quot;, &quot;alt&quot;: &quot;Aerial view of the Azimut L&#x27;chaim under way&quot;}, {&quot;src&quot;: &quot;/photos/d/card/azimut-lchaim-65-001-800.webp&quot;, &quot;alt&quot;: &quot;Side profile of the 65-foot Azimut L&#x27;chaim cruising&quot;}, {&quot;src&quot;: &quot;/photos/d/card/azimut-lchaim-65-01-800.webp&quot;, &quot;alt&quot;: &quot;Azimut L&#x27;chaim cruising with the Miami coastline behind&quot;}, {&quot;src&quot;: &quot;/photos/d/card/azimut-lchaim-65-10-800.webp&quot;, &quot;alt&quot;: &quot;Guests on an inflatable water toy beside the Azimut L&#x27;chaim&quot;}]">
+    <div class="myc-yc-track"><div class="myc-yc-slide"><picture><source type="image/avif" srcset="/photos/d/card/azimut-lchaim-65-0001-480.avif 480w, /photos/d/card/azimut-lchaim-65-0001-800.avif 800w, /photos/d/card/azimut-lchaim-65-0001-1200.avif 1200w" sizes="(max-width: 640px) 87vw, (max-width: 1119px) 50vw, 320px"><source type="image/webp" srcset="/photos/d/card/azimut-lchaim-65-0001-480.webp 480w, /photos/d/card/azimut-lchaim-65-0001-800.webp 800w, /photos/d/card/azimut-lchaim-65-0001-1200.webp 1200w" sizes="(max-width: 640px) 87vw, (max-width: 1119px) 50vw, 320px"><img src="/photos/d/card/azimut-lchaim-65-0001-800.jpg" width="800" height="533" alt="Azimut L&#x27;chaim at anchor in Biscayne Bay" loading="lazy" decoding="async"></picture></div></div>
+    <button type="button" class="myc-yc-arrow myc-yc-prev" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="myc-yc-arrow myc-yc-next" aria-label="Next"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="myc-yc-dots" aria-hidden="true"><span class="myc-yc-dot is-on"></span><span class="myc-yc-dot"></span><span class="myc-yc-dot"></span><span class="myc-yc-dot"></span><span class="myc-yc-dot"></span><span class="myc-yc-dot"></span></div>
+  </div>
+  <div class="myc-yc-body">
+    <h3 class="myc-yc-name"><a href="/yachts/65-azimut-lchaim" aria-label="65&#x27; Azimut L&#x27;chaim"><span class="myc-yc-len">65'</span><span class="myc-yc-bar" aria-hidden="true"></span><span class="myc-visually-hidden"> </span><span class="myc-yc-make">Azimut L&#x27;chaim</span></a></h3>
+    <p class="myc-yc-inc">Captain and crew included</p>
+    <p class="myc-yc-type">Motor yacht</p>
+    <p class="myc-yc-price"><span class="p">$3,000</span> <span class="u">/ 4 hours</span></p>
+  </div>
+</article></div>
+          </div></div>
+        </div>
+      </section>
+      <section class="myc-nl myc-light" aria-labelledby="myc-nl-h" data-track-location="newsletter">
+        <div class="myc-wrap myc-nl-inner" data-reveal>
+          <h2 class="myc-h2" id="myc-nl-h">Join the <em>Collective</em></h2>
+          <p class="myc-nl-p">New yachts, open dates and Miami event weeks, a few times a year.</p>
+          <form class="myc-nl-form" data-newsletter novalidate data-err-email="Please enter a valid email address." data-err-send="We could not send your request. Please message us on WhatsApp or call and we will take it from there.">
+            <label class="myc-visually-hidden" for="nl-email">Email address</label>
+            <input type="email" id="nl-email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required>
+            <label class="myc-hp" for="nl-company">Leave this field empty<input type="text" id="nl-company" name="company" tabindex="-1" autocomplete="off"></label>
+            <input type="hidden" name="language" value="en">
+            <button type="submit" class="myc-tlink myc-nl-btn">Step aboard<svg class="myc-b-chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M5 2.5l4.5 4.5L5 11.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <p class="myc-nl-msg" role="status" aria-live="polite" data-ok="You are on the list."></p>
+          </form>
+          <p class="myc-nl-consent">By signing up you agree to receive occasional emails from Miami Yacht Collective. Unsubscribe at any time.</p>
         </div>
       </section>
 
@@ -837,7 +872,7 @@
 <div class="myc-sticky-cta myc-sticky-yacht" aria-label="Check availability">
   <div class="myc-sticky-info"><span class="myc-sticky-price">From $1,000</span><span class="myc-sticky-sub">4 hours</span></div>
   <a href="tel:+17876645040" class="myc-sticky-call" aria-label="Call (787) 664-5040"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.51 13.21l-2.51-2.51c-.9-.9-2.42-.54-2.78.63-.27.8-1.17 1.25-1.97 1.07-1.8-.45-4.22-2.78-4.66-4.66-.27-.81.27-1.7 1.07-1.97 1.17-.36 1.53-1.88.63-2.78l-2.51-2.51c-.72-.63-1.8-.63-2.42 0L.81 2.18c-1.7 1.79.18 6.55 4.4 10.76 4.21 4.21 8.97 6.19 10.76 4.4l1.7-1.7c.63-.72.63-1.79 0-2.42z"/></svg></a>
-  <a href="https://wa.me/17876645040?text=Hi%21%20I%27m%20interested%20in%20the%2050%27%20Flybridge%20for%20%241%2C000%20%284%20hours%29." target="_blank" rel="noopener" class="myc-sticky-wa">Check availability</a>
+  <a href="#booking" data-book-scroll data-track-name="book_this_yacht_sticky" class="myc-sticky-wa">Book this yacht</a>
 </div>
 <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
   <div class="modal-booking">

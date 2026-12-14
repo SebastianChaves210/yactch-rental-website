@@ -50,7 +50,7 @@ def page_lastmod(old):
 REBUILT = {"yacht", "booking", "404"} | {b["old"] for b in FLEET} | set(OCCASION_SLUGS)
 # pages build_site.py renders from the rebuilt (2026-12) templates; ia_migrate leaves them alone.
 # Every other generated page carries hand edits made after its last build, so only its chrome is refreshed.
-REBUILT_NOW = set()  # filled in as each template is rebuilt
+REBUILT_NOW = {"yacht"} | {b["old"] for b in FLEET}
 # generated pages with no legacy source
 NEW = {k for k, p in PAGES.items() if p["new"]}
 # legacy files left untouched (template artifacts, redirected away)
