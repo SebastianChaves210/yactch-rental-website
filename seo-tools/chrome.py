@@ -53,28 +53,23 @@ T = {
 # Header, homepage hero and trust strip labels (redesign 2026-12-14).
 # nav_fleet / nav_journal are the main-nav labels for /yachts and /guides (the URLs are unchanged).
 # hero_eyebrow and hero_sub are (text, optional middle, end): the middle part is hidden on phones.
-# rating_l is the one place to add the Google review count later, e.g. "from 24 Google reviews".
-# Never write a count that has not been checked on the live Google profile.
 T["en"].update(nav_fleet="Fleet", nav_journal="Journal", book="Book a yacht",
                hero_eyebrow=("Private", " yacht", " charters · Miami"),
                hero_l1="Miami nights", hero_l2="start on a yacht",
                hero_sub=("Private day, sunset and evening charters across Biscayne Bay", ", planned around your guests and your night", "."),
                hero_fleet="Browse the fleet", price_v="From {price}", price_l="4 hour charter", price_m="From {price} / 4 hrs",
-               rating_v="5.0", rating_sr="out of 5 stars", rating_l="on Google",
                contact_call="Call", contact_or="or", contact_wa="WhatsApp")
 T["es"].update(nav_fleet="Flota", nav_journal="Revista",
                hero_eyebrow=("Charters privados", " en yate", " · Miami"),
                hero_l1="Las noches de Miami", hero_l2="empiezan en un yate",
                hero_sub=("Charters privados de día, al atardecer y de noche por la bahía de Biscayne", ", pensados para sus invitados y su noche", "."),
                hero_fleet="Ver la flota", price_v="Desde {price}", price_l="Charter de 4 horas", price_m="Desde {price} / 4 h",
-               rating_v="5.0", rating_sr="de 5 estrellas", rating_l="en Google",
                contact_call="Llame", contact_or="o escriba por", contact_wa="WhatsApp")
 T["pt-BR"].update(nav_fleet="Frota", nav_journal="Revista",
                hero_eyebrow=("Charters privados", " de iate", " · Miami"),
                hero_l1="As noites de Miami", hero_l2="começam em um iate",
                hero_sub=("Charters privados de dia, ao pôr do sol e à noite pela Baía de Biscayne", ", planejados para os seus convidados e a sua noite", "."),
                hero_fleet="Ver a frota", price_v="A partir de {price}", price_l="Charter de 4 horas", price_m="A partir de {price} / 4 h",
-               rating_v="5.0", rating_sr="de 5 estrelas", rating_l="no Google",
                contact_call="Ligue", contact_or="ou chame no", contact_wa="WhatsApp")
 
 # dropdown / footer labels for the occasion and destination pages
@@ -400,8 +395,6 @@ def home_hero(old="index", lang="en"):
     price = price_str(min(FLEET, key=lambda b: b["price"]))
     e1, e2, e3 = t["hero_eyebrow"]
     s1, s2, s3 = t["hero_sub"]
-    rating = (f'{t["rating_v"]} <span aria-hidden="true">★</span>'
-              f'<span class="myc-visually-hidden"> {t["rating_sr"]}</span>')
     js = ("""
             // Phones and reduced-motion users get the poster only; wider screens load the hero video.
             (function () {
@@ -428,13 +421,12 @@ def home_hero(old="index", lang="en"):
                 <a class="myc-hh-btn myc-hh-btn-gold" href="{wa}" target="_blank" rel="noopener">{t["book_now"]}</a>
                 <a class="myc-hh-btn myc-hh-btn-line" href="{url_of("yacht")}">{t["hero_fleet"]}{ICON_ARROW}</a>
               </div>
-              <p class="myc-hh-trust-m"><span>{t["price_m"].format(price=price)}</span><span aria-hidden="true">·</span><span>{rating}</span></p>
+              <p class="myc-hh-trust-m"><span>{t["price_m"].format(price=price)}</span></p>
             </div>
           </div>
           <div class="myc-hh-trust">
             <ul class="myc-hh-stats">
               <li><span class="myc-hh-v">{t["price_v"].format(price=price)}</span><span class="myc-hh-l">{t["price_l"]}</span></li>
-              <li><span class="myc-hh-v">{rating}</span><span class="myc-hh-l">{t["rating_l"]}</span></li>
             </ul>
             <p class="myc-hh-contact">{ICON_PHONE}<a href="{TEL}">{t["contact_call"]}</a> {t["contact_or"]} <a href="{wa}" target="_blank" rel="noopener">{t["contact_wa"]}</a> <a href="{TEL}" class="myc-hh-num">{PHONE_DISPLAY}</a></p>
           </div>
