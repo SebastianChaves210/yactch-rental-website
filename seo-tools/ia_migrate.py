@@ -167,6 +167,9 @@ def facts_2026_12(old, s):
     # dashes in visible copy: the same wording the generator already uses
     for a_, b_ in (("phone &mdash; most charters", "phone: most charters"), ("budget &mdash; no platforms", "budget: no platforms"),
                    ("dock &mdash; about 10 minutes from Brickell and 15 from Miami Beach &mdash; and", "dock, about 10 minutes from Brickell and 15 from Miami Beach, and"),
+                   ("group size &mdash; most charters", "group size: most charters"), ("Open 24/7 — call", "Open 24/7: call"),
+                   ("WhatsApp — tell us", "WhatsApp: tell us"), ("</strong> &mdash; no third-party", "</strong>, no third-party"),
+                   ("668 NW N River Dr &mdash; 10 minutes", "668 NW N River Dr, 10 minutes"),
                    ("DRAFT &ndash; owner", "DRAFT: owner"), (" — $", ", $"), (" , $", ", $")):
         s = s.replace(a_, b_)
     return s

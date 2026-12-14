@@ -79,6 +79,20 @@ Every page must include the booking modal markup and JS inline. It's not in an e
 
 `python3 seo_validate.py --base http://localhost:8000` (dev server running) is the acceptance suite: one H1, unique title ≤60 and description ≤155, self canonical, OG/Twitter, lang, JSON-LD validity and BreadcrumbList, alt text, final-URL-only internal links, heading order, phone numbers, competitor names, crawl + orphan check, sitemap hygiene, and (with `--base`) every old sitemap URL = 200 or exactly one 301. `python3 -I seo-tools/check_ui.py` covers keyboard/touch behaviour of the header, mobile menu, lightbox and booking widget. `seo-reference.json` is stale and unused. See `SEO-NOTES.md` for the running log.
 
+## Rebuild 2026-12 (branch `rebuild/master-2026-12`, see REBUILD-NOTES.md)
+
+These supersede older lines in this file where they conflict.
+
+- **Owner facts, 2026-12-13:** 4 / 6 / 8 hour rates are published for the 50' Flybridge ($1,000 / $1,700 / $2,400), 50' Isabella ($1,500 / $2,200 / $2,900), 75' Aicon ($3,500 / $4,900 / $6,000) and 85' Empire II ($5,000 / $7,000 / $9,000); every other yacht shows "ask us" for 6 and 8 hours. Jet skis are $200. Card payments have a 2.9% fee. All rates live in `seo-tools/data/rates.json`; never type a rate anywhere else.
+- **Guests:** no guest count, Guests field, column, filter or "Based on your needs" row anywhere, in any language. The optional "Group size" form field is off (`show_group_size_field`).
+- **Copy rules:** no em or en dashes, no arrows typed as characters, no year in titles, "Check availability" is retired outside the homepage hero.
+- **Reviews:** nothing renders, and no "X on Google" rating, unless `seo-tools/data/reviews.json` has `"verified": true`. Never write or edit a review.
+- **Shared code:** design system and components in `seo-tools/ds_block.css` (minified into `css/myc-theme.css` after `ia_block.css`); partials in `seo-tools/chrome.py` (`photo_hero`, `ycard`, `lead_popup`, `floating_wa`, `specialist_band`, `trust_row`, `newsletter`); yacht page and `/yachts` in `seo-tools/yacht_tpl.py`; homepage below the hero in `seo-tools/home_tpl.py`; photo derivatives in `seo-tools/photos.py` (written to `photos/d/`); interface text in `seo-tools/i18n/<lang>.json`.
+- **Build:** `python3 seo-tools/build_site.py` now builds only the yacht pages, `/yachts` and the hidden `/es` and `/pt` copies. The other generated pages (faq, add-ons, hubs, legal, book, 404, occasion pages) carry hand edits and are only chrome-refreshed by `ia_migrate.py --write`; do not rebuild them without reconciling the live HTML first. Yacht copy lives in `seo-tools/data/yacht_copy.json`.
+- **Languages:** `ia.I18N_PUBLISHED = False` keeps `/es/...` and `/pt/...` noindex and unlinked until the owner approves the text.
+- **Serving:** `cleanUrls` is off; every URL is a generated rewrite in `vercel.json`. Run `ia_migrate.py --write` after adding a page.
+- **Forms:** the lead pop-up, yacht request form and newsletter post to the existing formsubmit.co handler (`LEAD_ENDPOINT` in `js/myc-site.js`) with the `company` honeypot, then offer WhatsApp.
+
 ## Pages
 
 | Page | URL → file | Notes |
