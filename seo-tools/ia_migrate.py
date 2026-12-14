@@ -191,6 +191,8 @@ def refresh_chrome(old, s):
     if old not in chrome.SAME_AS_SKIP:
         s = convert_hero(old, tag_faq(s), lang)
         s = facts_2026_12(old, refresh_cards(s, lang))
+        import phase5
+        s = phase5.apply(old, s, lang)
     if not chrome.reviews_live():
         s = REVIEWS_RE.sub("", s)
     return s
@@ -294,6 +296,8 @@ def transform(old, s):
     s = refresh_cards(s, lang)
     s = convert_hero(old, tag_faq(s), lang)
     s = facts_2026_12(old, s)
+    import phase5
+    s = phase5.apply(old, s, lang)
     # jQuery / webflow.js are only needed after parse: defer them (they keep their relative order)
     s = WEBFLOW_SYNC_RE.sub(r'<script defer src="\1"', s)
     s = apply_public_email(s)
@@ -337,7 +341,7 @@ def patch_index(s):
 
 
 def patch_services(s):
-    if 'class="myc-cards"' not in s:
+    if 'class="myc-cards' not in s:
         s = s.replace('<h2>Sandbar &amp; Stiltsville day trips</h2>',
                       '<h2>Choose by destination</h2>\n<p>Prefer to pick the place first? The <a href="/destinations">destinations</a> pages cover the <a href="/destinations/sandbar-yacht-charter-miami">sandbar</a>, <a href="/destinations/star-island-boat-tour-miami">Star Island</a>, and the easiest way to the dock from <a href="/destinations/yacht-rental-miami-beach">Miami Beach</a>, <a href="/destinations/south-beach-yacht-rental">South Beach</a> and <a href="/destinations/yacht-rental-brickell">Brickell</a>.</p>\n\n<h2>The yachts groups book most</h2>\n' + chrome.cards(["isabella", "azimut-lchaim", "empire", "azimut"]) + '\n<p style="margin-top:16px">Compare all nine on the <a href="/yachts">fleet page</a> or the <a href="/prices">price guide</a>.</p>\n\n<h2>Sandbar &amp; Stiltsville day trips</h2>', 1)
     events_p = ('<h2 id="events">Miami events on a yacht</h2>\n'
@@ -455,7 +459,7 @@ def patch_landing(old, s):
     if p["lang"] != "en":
         return s
     # recommended yachts: cards for the first three boats of the page's own table
-    if 'class="myc-cards"' not in s and old != "new-years-eve-yacht-miami":  # NYE prices differ from the card prices
+    if 'class="myc-cards' not in s and old != "new-years-eve-yacht-miami":  # NYE prices differ from the card prices
         m = re.search(r'<div class="myc-table-wrap"><table class="myc-table">.*?</table></div>', s, re.S)
         if m:
             slugs = re.findall(r'href="/yachts/([a-z0-9-]+)"', m.group(0))

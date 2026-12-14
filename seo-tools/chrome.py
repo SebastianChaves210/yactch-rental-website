@@ -1111,3 +1111,61 @@ def newsletter(lang="en"):
           <p class="myc-nl-consent">{t["nl_consent"]}</p>
         </div>
       </section>"""
+
+
+# =============================================================================== phase 6: team and reviews (render nothing without data)
+def team_section(lang="en"):
+    """Team row (rebuild 6.1). Real people only: empty until seo-tools/data/team.json has members."""
+    members = TEAM.get("members") or []
+    if not members:
+        return ""
+    t = T[lang]
+    head = {"en": ("Meet the <em>team</em>", "The people who answer when you call.", "Meet {n}", "Message {n} on WhatsApp"),
+            "es": ("Conozca al <em>equipo</em>", "Las personas que responden cuando usted llama.", "Conozca a {n}", "Escriba a {n} por WhatsApp"),
+            "pt-BR": ("Conheça a <em>equipe</em>", "As pessoas que atendem quando você liga.", "Conheça {n}", "Fale com {n} no WhatsApp")}[lang]
+    cards = []
+    for i, m in enumerate(members):
+        first = m.get("first_name") or m["name"].split()[0]
+        pic = PH.picture(m["photo"], "portrait", m["name"], sizes="(max-width: 640px) 100vw, 320px") if m.get("photo") else ""
+        langs = ", ".join(m.get("languages") or [])
+        cards.append(f"""<article class="myc-tm"><div class="myc-tm-photo">{pic}</div><h3 class="myc-tm-name">{esc(m["name"])}</h3><p class="myc-tm-title">{esc(m.get("title", ""))}</p>
+  <button type="button" class="myc-b myc-b-line myc-b-block" data-bio="tm-{i}">{head[2].format(n=esc(first))}</button>
+  <template id="tm-{i}"><div class="myc-bio"><div class="myc-bio-photo">{pic}</div><div class="myc-bio-txt"><p class="myc-pop-h">{esc(m["name"])}</p><p class="myc-tm-title">{esc(m.get("title", ""))}</p><p>{esc(m.get("bio", ""))}</p><p class="myc-label">{esc(langs)}</p>
+  <a class="myc-btn myc-btn-wa" href="{wa_url(m.get("whatsapp_text") or DEFAULT_WA_TEXT)}" target="_blank" rel="noopener">{ICON_WA}{head[3].format(n=esc(first))}</a></div></div></template></article>""")
+    return f"""<section class="myc-sec myc-team" aria-labelledby="team-h"><div class="myc-wrap">
+          <div data-reveal><h2 class="myc-h2" id="team-h">{head[0]}</h2><p class="myc-team-p">{head[1]}</p></div>
+          <div class="myc-team-grid" data-stagger>{"".join(cards)}</div></div></section>"""
+
+
+DEFAULT_WA_TEXT = "Hi! I'd like to book a private yacht in Miami. My date:"
+
+
+def reviews_section(lang="en"):
+    """Reviews carousel (rebuild 6.2). Renders only when data/reviews.json is marked verified; text is never edited."""
+    if not reviews_live():
+        return ""
+    t = T[lang]
+    d = REVIEWS_DATA
+    head = {"en": ("From our guests", "on Google", "Posted on Google", "Read all reviews"),
+            "es": ("De nuestros clientes", "en Google", "Publicado en Google", "Leer todas las reseñas"),
+            "pt-BR": ("Dos nossos clientes", "no Google", "Publicado no Google", "Ler todas as avaliações")}[lang]
+    rating = f'<p class="myc-rv-score"><strong>{esc(str(d["rating"]))} {head[1]}</strong>{stars()}</p>' if d.get("rating") else ""
+    cards = []
+    for r in d["reviews"]:
+        name = r.get("name") or ""
+        avatar = f'<span class="myc-rv-av" aria-hidden="true">{esc(name[:1].upper())}</span>' if name else ""
+        cards.append(f'<div class="myc-car-item"><article class="myc-rv">{avatar}<p class="myc-rv-name">{esc(name)}</p><p class="myc-rv-src">{ICON_GOOGLE}{head[2]}</p>{stars()}'
+                     f'<blockquote><p>{esc(r["text"])}</p></blockquote></article></div>')
+    return f"""<section class="myc-sec myc-dark myc-reviews2" aria-labelledby="rv-h"><div class="myc-wrap">
+          <div class="myc-car-head" data-reveal><div><p class="myc-eyebrow">{head[0]}</p><h2 class="myc-h2" id="rv-h">{head[0]}</h2>{rating}
+          <a class="myc-tlink" href="{d["profile_url"]}" target="_blank" rel="noopener">{head[3]}</a></div>
+          <div class="myc-car-nav"><button type="button" class="myc-car-arrow" data-car-prev aria-label="{t["prev"]}">{ICON_ARROW_L}</button><button type="button" class="myc-car-arrow" data-car-next aria-label="{t["next"]}">{ICON_ARROW_R}</button></div></div>
+          <div class="myc-car myc-car-3" data-carousel><div class="myc-car-track">{"".join(cards)}</div></div></div></section>"""
+
+
+def booking_review(lang="en"):
+    """One short review beside the yacht booking form, only when reviews are verified."""
+    if not reviews_live():
+        return ""
+    r = min(REVIEWS_DATA["reviews"], key=lambda x: len(x["text"]))
+    return f'<aside class="myc-bk-review">{stars()}<blockquote><p>{esc(r["text"])}</p></blockquote><p class="myc-rv-src">{ICON_GOOGLE}{esc(r.get("name") or "")}</p></aside>'
