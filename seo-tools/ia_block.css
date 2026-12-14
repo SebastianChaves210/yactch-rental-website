@@ -41,7 +41,7 @@
 
 /* ---------- header (redesign 2026-12-14) ----------
    Solid navy on every page. On the homepage it is transparent over the hero
-   until js/myc-site.js adds .is-solid (scrolled past the hero). */
+   only at the top; js/myc-site.js adds .is-solid + .is-scrolled once scrollY > 8. */
 .myc-header { position: fixed; top: 0; left: 0; right: 0; z-index: 9500; background: var(--myc-navy); border-bottom: 1px solid rgba(244, 239, 230, 0.08); color: var(--myc-cream); transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; } /* no backdrop-filter: it would become the containing block of the fixed mobile panel */
 .myc-header.is-scrolled { box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.6); }
 body:has(.myc-hh) .myc-header:not(.is-solid) { background: transparent; border-bottom-color: transparent; box-shadow: none; }
@@ -143,16 +143,14 @@ html.myc-menu-open .myc-sticky-cta { display: none !important; }
   body .myc-sticky-cta .myc-sticky-wa { background: transparent; color: var(--myc-cream); border-color: rgba(244, 239, 230, 0.25); }
   body .myc-sticky-cta .myc-sticky-call svg { color: var(--myc-gold-2); }
   body .myc-sticky-cta .myc-sticky-wa svg { color: #3DD68C; }
-  body .myc-sticky-yacht { align-items: center; }
-  body .myc-sticky-yacht .myc-sticky-info { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; flex: 1.35 1 0; color: var(--myc-cream); }
-  body .myc-sticky-yacht .myc-sticky-price { font: 500 1.125rem/1.05 var(--myc-display); color: var(--myc-gold-2); }
-  body .myc-sticky-yacht .myc-sticky-info:has(a) { gap: 2px; }
-  body .myc-sticky-yacht .myc-sticky-info:has(a) .myc-sticky-price { font-size: 0.9375rem; }
-  body .myc-sticky-cta .myc-sticky-info a { display: inline; flex: none; height: auto; min-width: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: none; white-space: normal; text-decoration: underline; -webkit-text-decoration-color: rgba(216, 184, 120, 0.5); text-decoration-color: rgba(216, 184, 120, 0.5); text-underline-offset: 3px; }
-  body .myc-sticky-yacht .myc-sticky-sub { font: 500 0.625rem/1.3 var(--myc-ui); letter-spacing: 0.06em; text-transform: uppercase; color: var(--myc-cream-70); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  body .myc-sticky-yacht .myc-sticky-call { flex: 0 0 50px; padding: 0; }
-  body .myc-sticky-yacht .myc-sticky-call span { display: none; }
-  body .myc-sticky-yacht .myc-sticky-wa { flex: 1.25 1 0; padding: 0 10px; gap: 8px; font-size: 12px; line-height: 1.2; letter-spacing: 0.08em; white-space: normal; text-align: center; }
+  /* yacht pages: one-line price + muted "4 hours", 50x50 call icon, gold-outlined button (nothing wraps at 360px) */
+  body .myc-sticky-yacht { align-items: center; gap: 8px; }
+  body .myc-sticky-yacht .myc-sticky-info { display: flex; flex-direction: column; justify-content: center; gap: 4px; min-width: 0; flex: 1 0 auto; color: var(--myc-cream); }
+  body .myc-sticky-yacht .myc-sticky-price { font: 500 1.25rem/1 var(--myc-display); color: var(--myc-cream); white-space: nowrap; }
+  body .myc-sticky-yacht .myc-sticky-sub { font: 500 0.625rem/1 var(--myc-ui); letter-spacing: 0.14em; text-transform: uppercase; color: var(--myc-cream-70); white-space: nowrap; }
+  body .myc-sticky-yacht .myc-sticky-call { flex: 0 0 50px; width: 50px; height: 50px; padding: 0; }
+  body .myc-sticky-yacht .myc-sticky-wa { flex: 0 0 auto; height: 50px; padding: 0 12px; border-color: var(--myc-gold-2); color: var(--myc-gold-2); font-size: 11.5px; letter-spacing: 0.08em; white-space: nowrap; }
+  body .myc-sticky-yacht .myc-sticky-wa:active { background: rgba(216, 184, 120, 0.12); }
   body { padding-bottom: calc(79px + env(safe-area-inset-bottom)); } /* bar: 1px border + 14 + 50 + 14 */
 }
 @media (min-width: 768px) { .myc-sticky-cta { display: none; } }

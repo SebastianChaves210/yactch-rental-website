@@ -16,7 +16,7 @@ T = {
                prices="Prices", guides="Guides", about="About", contact="Contact", book="Book a Yacht", call="Call",
                call_full=f"Call {PHONE_DISPLAY}", whatsapp="WhatsApp", menu_open="Open menu", menu_close="Close menu",
                all_fleet="View the full fleet", all_exp="All experiences", all_dest="All destinations", from_="from",
-               per="/ 4 hours", main_nav="Main", lang_nav="Language", mobile_nav="Mobile",
+               per="/ 4 hours", hours4="4 hours", main_nav="Main", lang_nav="Language", mobile_nav="Mobile",
                footer_h="Let’s plan your private voyage now",
                footer_p="Call or WhatsApp with your date and group size. Captain and crew included, from $1,000 on the <a href=\"/yachts/50-flybridge\">50' Flybridge</a> for 4 hours.",
                tagline="Private yacht charters in Miami with captain and crew included. One dock on the Miami River, nine yachts from 25 to 85 feet, booked direct.",
@@ -28,7 +28,7 @@ T = {
                prices="Precios", guides="Guías", about="Nosotros", contact="Contacto", book="Reservar un yate", call="Llamar",
                call_full=f"Llamar al {PHONE_DISPLAY}", whatsapp="WhatsApp", menu_open="Abrir menú", menu_close="Cerrar menú",
                all_fleet="Ver toda la flota", all_exp="Todas las experiencias", all_dest="Todos los destinos", from_="desde",
-               per="/ 4 horas", main_nav="Principal", lang_nav="Idioma", mobile_nav="Menú",
+               per="/ 4 horas", hours4="4 horas", main_nav="Principal", lang_nav="Idioma", mobile_nav="Menú",
                footer_h="Planifiquemos su paseo privado",
                footer_p="Llame o escriba por WhatsApp con su fecha y cuántos son. Capitán y tripulación incluidos, desde $1,000 por 4 horas.",
                tagline="Alquiler de yates privados en Miami con capitán y tripulación incluidos. Un muelle en el río Miami, nueve yates de 25 a 85 pies, reserva directa.",
@@ -40,7 +40,7 @@ T = {
                prices="Preços", guides="Guias", about="Sobre", contact="Contato", book="Reservar um iate", call="Ligar",
                call_full=f"Ligar para {PHONE_DISPLAY}", whatsapp="WhatsApp", menu_open="Abrir menu", menu_close="Fechar menu",
                all_fleet="Ver toda a frota", all_exp="Todas as experiências", all_dest="Todos os destinos", from_="a partir de",
-               per="/ 4 horas", main_nav="Principal", lang_nav="Idioma", mobile_nav="Menu",
+               per="/ 4 horas", hours4="4 horas", main_nav="Principal", lang_nav="Idioma", mobile_nav="Menu",
                footer_h="Vamos planejar o seu passeio privativo",
                footer_p="Ligue ou mande WhatsApp com a data e o número de pessoas. Capitão e tripulação inclusos, a partir de $1,000 por 4 horas.",
                tagline="Aluguel de iates privativos em Miami com capitão e tripulação inclusos. Um píer no Miami River, nove iates de 25 a 85 pés, reserva direta.",
@@ -370,11 +370,11 @@ def sticky(old, lang="en", yacht=None):
     t = T[lang]
     wa = wa_for(old)
     if yacht:
-        crew_bit = "captain &amp; mate" if yacht.get("old") == "flybridge" else "captain &amp; crew"
+        # Yacht pages (2026-12-14): one-line price, muted "4 hours" under it, 50x50 call icon, gold-outlined button.
         return f'''<div class="myc-sticky-cta myc-sticky-yacht" aria-label="{t["book_now"]}">
-  <div class="myc-sticky-info"><span class="myc-sticky-price">{t["from_"]} {price_str(yacht)}</span><span class="myc-sticky-sub">4h &middot; {crew_bit}</span></div>
-  <a href="{TEL}" class="myc-sticky-call" aria-label="{t["call_full"]}">{ICON_PHONE}<span>{t["call"]}</span></a>
-  <a href="{wa}" target="_blank" rel="noopener" class="myc-sticky-wa">{ICON_WA}<span>{t["book_now"]}</span></a>
+  <div class="myc-sticky-info"><span class="myc-sticky-price">{t["from_"][:1].upper() + t["from_"][1:]} {price_str(yacht)}</span><span class="myc-sticky-sub">{t["hours4"]}</span></div>
+  <a href="{TEL}" class="myc-sticky-call" aria-label="{t["call_full"]}">{ICON_PHONE}</a>
+  <a href="{wa}" target="_blank" rel="noopener" class="myc-sticky-wa">{t["book_now"]}</a>
 </div>'''
     return f'''<div class="myc-sticky-cta" aria-label="{t["book_now"]}">
   <a href="{TEL}" class="myc-sticky-call">{ICON_PHONE}<span>{t["call"]}</span></a>

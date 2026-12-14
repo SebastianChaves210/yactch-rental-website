@@ -12,14 +12,19 @@
   /* ---------------- header ---------------- */
   var header = document.getElementById('myc-header');
   if (header) {
-    // Homepage: the header is transparent over the hero and turns solid once the hero is scrolled past.
+    // Homepage: the header is transparent over the hero only at the very top; as soon as the
+    // page scrolls (and hero content would pass under it) it turns solid navy with a shadow.
     var hero = document.querySelector('.myc-hh');
     var onScroll = function () {
-      header.classList.toggle('is-scrolled', window.scrollY > 24);
-      if (hero) header.classList.toggle('is-solid', hero.getBoundingClientRect().bottom <= header.offsetHeight + 1);
+      var scrolled = window.scrollY > 8;
+      header.classList.toggle('is-scrolled', scrolled);
+      if (hero) header.classList.toggle('is-solid', scrolled);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
+    // Reload mid-page: scroll restoration can land after this script runs.
+    window.addEventListener('load', onScroll);
+    window.addEventListener('pageshow', onScroll);
 
     var items = Array.prototype.slice.call(header.querySelectorAll('.myc-has-menu'));
     function setOpen(li, open) {
