@@ -54,7 +54,7 @@ REBUILT_NOW = {"yacht"} | {b["old"] for b in FLEET}
 # generated pages with no legacy source
 NEW = {k for k, p in PAGES.items() if p["new"]}
 # legacy files left untouched (template artifacts, redirected away)
-LEAVE = {"401", "search", "logo-preview"}
+LEAVE = {"401", "search", "logo-preview", "review"}
 
 HEADER_RE = re.compile(r'\s*<div data-animation="default" class="header-section w-nav".*?</div>\s*</div>\s*</div>\s*</div>\s*(?=<div class="main-wrapper">)', re.S)
 FOOTER_RE = re.compile(r'<section[^>]*class="footer-section">.*?</section>\s*', re.S)

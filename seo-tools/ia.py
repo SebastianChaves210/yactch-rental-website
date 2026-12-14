@@ -206,6 +206,9 @@ _add("guides", "/guides", "guides", label="Guides")
 PAGES["guides"]["file"] = "guides/index.html"
 _add("add-ons", "/add-ons", "root", label="Add-ons", new=True)
 _add("faq", "/faq", "root", label="FAQ", new=True)
+# Post-trip review page. noindex, not in the sitemap, no nav link.
+# ia_migrate leaves the file alone (see LEAVE).
+_add("review", "/review", "root", label="Review")
 # yachts
 for b in FLEET:
     _add(b["old"], "/yachts/" + b["slug"], "yachts", crumb=b["name"], label=b["name"])
@@ -276,7 +279,7 @@ _add("404", "/404", "error", label="Not found")
 PAGES["404"]["file"] = "404.html"
 
 # pages that are noindex until the owner approves them (excluded from the sitemap)
-NOINDEX = {"privacy-policy", "terms", "cancellation-policy", "add-ons", "404"}
+NOINDEX = {"privacy-policy", "terms", "cancellation-policy", "add-ons", "404", "review"}
 
 # language equivalents (true translations only)
 TRANSLATIONS = {

@@ -12,7 +12,7 @@ sys.path.insert(0, "seo-tools")
 from make_og import PAGES  # noqa: E402
 
 SITE = "https://miamiyachtcollective.com"
-SKIP = ("utility/", "detail_", "logo-preview.html", "seo-tools/")
+SKIP = ("utility/", "detail_", "logo-preview.html", "review.html", "seo-tools/")
 OG_FALLBACK = {"401": "404", "search": "404"}
 LOCALE = {"es": "es_US", "pt-BR": "pt_BR"}
 

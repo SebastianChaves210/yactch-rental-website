@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Share your review | Miami Yacht Collective</title>
+  <meta name="description" content="A private page to turn what you loved about your charter into an honest Google review.">
+  <link rel="canonical" href="https://miamiyachtcollective.com/review">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Share your review | Miami Yacht Collective">
+  <meta property="og:description" content="A private page to turn what you loved about your charter into an honest Google review.">
+  <meta property="og:url" content="https://miamiyachtcollective.com/review">
+  <meta property="og:image" content="https://miamiyachtcollective.com/photos/site/about-bay.webp">
+  <meta property="og:site_name" content="Miami Yacht Collective">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Share your review | Miami Yacht Collective">
+  <meta name="twitter:description" content="A private page to turn what you loved about your charter into an honest Google review.">
+  <meta name="twitter:image" content="https://miamiyachtcollective.com/photos/site/about-bay.webp">
+  <meta name="theme-color" content="#081524">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Inter+Tight:wght@400;500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Inter+Tight:wght@400;500;600&amp;display=swap"></noscript>
+  <link rel="preload" as="image" href="/photos/site/about-bay.webp" fetchpriority="high">
+  <link rel="stylesheet" href="/css/review.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://miamiyachtcollective.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Review",
+        "item": "https://miamiyachtcollective.com/review"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" id="skip" href="#flow">Skip to your review</a>
+  <header class="hero">
+    <img class="hero-photo" src="/photos/site/about-bay.webp" alt="A yacht on calm water near the Miami shore" width="800" height="541" fetchpriority="high" decoding="async">
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <a class="logo" href="/">
+        <img src="/images/main-boat-logo-420.webp" alt="Miami Yacht Collective" width="420" height="420" decoding="async" fetchpriority="low">
+      </a>
+      <p class="eyebrow" id="eyebrow">After your charter</p>
+      <h1 id="greet">Thank you for sailing with us.</h1>
+      <p class="lede" id="lede">If you have a minute, tell us what made the day. We will draft a review you can edit and post.</p>
+    </div>
+  </header>
+  <div class="card">
+    <main class="sheet" id="flow">
+      <noscript><p class="noscript-note" id="noscript-note">This draft needs JavaScript. You can still post your own words on Google.</p></noscript>
+      <section class="block">
+        <h2 id="love-h">What did you love most?</h2>
+        <p class="hint" id="love-hint">Tap any that fit. Pick as many as you like.</p>
+        <div class="chips" id="chips" role="group" aria-labelledby="love-h"></div>
+        <div class="field">
+          <label id="note-label" for="note">Anything else?</label>
+          <input id="note" type="text" maxlength="180" autocomplete="off" autocapitalize="sentences" enterkeyhint="done">
+        </div>
+      </section>
+      <section class="block">
+        <h2 id="draft-h">Your review</h2>
+        <textarea id="draft" aria-labelledby="draft-h" aria-describedby="edit-note" autocapitalize="sentences" spellcheck="true"></textarea>
+        <p class="hint edit-note" id="edit-note">Feel free to edit it so it sounds like you.</p>
+        <div class="actions">
+          <button type="button" class="btn btn-line" id="copy">Copy</button>
+          <button type="button" class="btn btn-line" id="another">Try another version</button>
+        </div>
+        <p class="status" id="status" role="status"></p>
+      </section>
+    </main>
+    <div class="dock">
+      <a class="post" id="post" href="https://g.page/r/CU-KKQL5ef4MEBM/review" target="_blank" rel="noopener noreferrer">Post on Google</a>
+      <p class="hint" id="post-hint">Paste your review and tap Post.</p>
+      <p class="reassure" id="post-note">Your review is posted by you, in your own words. We never post for you.</p>
+    </div>
+  </div>
+  <script src="/js/review-copy.en.js" defer></script>
+  <script src="/js/review-engine.js" defer></script>
+  <script src="/js/review.js" defer></script>
+</body>
+</html>
