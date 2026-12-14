@@ -6,6 +6,9 @@ Every function returns an HTML string with final (clean) URLs and root-absolute 
 """
 import html as H
 import json
+from pathlib import Path
+import ia
+import photos as PH
 from ia import (FLEET, PAGES, EXPERIENCES, DESTINATIONS, EVENTS, GUIDES, SITE, TEL, PHONE_DISPLAY, PHONE_SCHEMA, EMAIL,
                 ADDRESS_LINE, ADDRESS_CITY, MAPS_URL, MAPS_CID, INSTAGRAM, LOGO, YEAR, wa_for, wa_url, url_of, lang_target,
                 price_str, section_crumb)
@@ -72,6 +75,48 @@ T["pt-BR"].update(nav_fleet="Frota", nav_journal="Revista",
                hero_fleet="Ver a frota", price_v="A partir de {price}", price_l="Charter de 4 horas", price_m="A partir de {price} / 4 h",
                contact_call="Ligue", contact_or="ou chame no", contact_wa="WhatsApp")
 
+# Interface text added in the 2026-12 rebuild lives in seo-tools/i18n/<lang>.json (one file per language).
+for _code in ("en", "es", "pt-BR"):
+    T[_code].update(json.loads((Path(__file__).parent / "i18n" / f"{_code}.json").read_text(encoding="utf-8")))
+DATA = Path(__file__).parent / "data"
+RATES = json.loads((DATA / "rates.json").read_text(encoding="utf-8"))
+REVIEWS_DATA = json.loads((DATA / "reviews.json").read_text(encoding="utf-8"))
+TEAM = json.loads((DATA / "team.json").read_text(encoding="utf-8"))
+
+
+def reviews_live():
+    """True only when the owner has marked the reviews file verified. Until then no review or rating is rendered."""
+    return bool(REVIEWS_DATA.get("verified")) and bool(REVIEWS_DATA.get("reviews"))
+
+
+PHOTO_ALT = {
+    "videos/Yacht-poster-00001.jpg": "Flybridge yacht under way on open water, seen from ahead",
+    "photos/anvera-62/anveras-1.jpg": "62-foot Anvera under way on the bay with the Miami shoreline on the horizon",
+    "photos/yamaha-255xd-25/easyfowey-13.jpg": "A couple sitting on the stern of the Yamaha 255XD over turquoise water",
+    "photos/yamaha-255xd-25/easyfowey-3.jpg": "Bow seating of the Yamaha 255XD with an offshore lighthouse on the horizon",
+    "photos/legacy/azimut.avif": "55-foot Azimut yacht on the water in Miami",
+}
+_GALLERY_ALT = None
+
+
+def photo_alt(src):
+    """Existing alt text for a photo (from the yacht galleries), so heroes never invent a description."""
+    global _GALLERY_ALT
+    if _GALLERY_ALT is None:
+        d = json.loads((Path(__file__).parent / "fleet_content.json").read_text(encoding="utf-8"))
+        _GALLERY_ALT = {g["src"]: g["alt"] for v in d.values() for g in v["gallery"]}
+    return PHOTO_ALT.get(src) or _GALLERY_ALT.get(src, "")
+
+
+def page_photo(old):
+    """Best existing photo for a page: the one its share card already uses. Returns (src, (focus_x, focus_y))."""
+    import make_og
+    key = ia.OG_RENAMES.get(old, old)
+    name = make_og.PAGES.get(key, make_og.PAGES["index"])[0]
+    src, fx = make_og.PHOTOS[name]
+    return src, (fx, 0.5)
+
+
 # dropdown / footer labels for the occasion and destination pages
 EXP_LABELS = {
     "en": {"birthday-yacht-party-miami": "Birthday", "bachelorette-yacht-party-miami": "Bachelorette", "bachelor-party-yacht-miami": "Bachelor",
@@ -109,6 +154,10 @@ ICON_CHEVRON = '<svg class="myc-chev" width="12" height="12" viewBox="0 0 12 12"
 ICON_PHONE = '<svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.51 13.21l-2.51-2.51c-.9-.9-2.42-.54-2.78.63-.27.8-1.17 1.25-1.97 1.07-1.8-.45-4.22-2.78-4.66-4.66-.27-.81.27-1.7 1.07-1.97 1.17-.36 1.53-1.88.63-2.78l-2.51-2.51c-.72-.63-1.8-.63-2.42 0L.81 2.18c-1.7 1.79.18 6.55 4.4 10.76 4.21 4.21 8.97 6.19 10.76 4.4l1.7-1.7c.63-.72.63-1.79 0-2.42z"/></svg>'
 ICON_WA = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4-.1-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1-1.1 2.5 1.1 2.9 1.3 3.1c.2.2 2.2 3.3 5.3 4.6 2.5 1 3 .8 3.6.8.6 0 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3.1 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>'
 ICON_IG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
+ICON_CHEV_R = '<svg class="myc-b-chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M5 2.5l4.5 4.5L5 11.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+ICON_HOME = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 7.5L8 2.5l6 5V14H9.8v-4H6.2v4H2z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>'
+ICON_X = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+ICON_GOOGLE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M21.6 12.2c0-.7-.1-1.3-.2-1.9H12v3.7h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.800-1.800-5.600-4.100H3.100v2.600A10 10 0 0 0 12 22z"/><path d="M6.400 14a6 6 0 0 1 0-3.900V7.500H3.100a10 10 0 0 0 0 9z"/><path d="M12 5.900c1.500 0 2.800.5 3.800 1.500l2.900-2.900A10 10 0 0 0 3.100 7.500l3.300 2.600C7.200 7.700 9.400 5.900 12 5.900z"/></svg>'
 ICON_STAR = '<svg class="myc-star" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.95 6.3 6.85.78-5.07 4.7 1.37 6.77L12 17.6l-6.1 3.45 1.37-6.77L2.2 9.58l6.85-.78z"/></svg>'
 
 # ---------------------------------------------------------------- Google reviews (verbatim, owner-supplied 2026-11-04)
@@ -128,6 +177,8 @@ def stars(label="5 out of 5 stars"):
 
 def reviews_block(lang="en"):
     """Compact 'Google reviews' section: rating, link to the profile, the verbatim reviews."""
+    if not reviews_live():
+        return ""
     t = T[lang]
     items = "\n".join(
         f'      <li class="myc-review">{stars()}<blockquote><p>&ldquo;{esc(r)}&rdquo;</p></blockquote><p class="myc-review-src">Google review</p></li>'
@@ -181,6 +232,8 @@ def esc(s):
 
 
 def _exp_href(slug, lang):
+    if ia.I18N_PUBLISHED:
+        return ia.lang_url(slug, lang)
     return url_of(EXP_TARGET.get(lang, {}).get(slug, slug))
 
 
@@ -192,6 +245,31 @@ def _yacht_items(lang, mobile=False):
         out.append(f'<li><a href="{url_of(b["old"])}"><span class="myc-menu-name">{esc(name)}</span>'
                    f'<span class="myc-menu-meta">{t["from_"]} {price_str(b)}</span></a></li>')
     return "\n".join(out)
+
+
+def _row(href, src, focus, name, meta=""):
+    m = f'<span class="myc-menu-meta">{meta}</span>' if meta else ""
+    return (f'<li><a class="myc-menu-row" href="{href}"><img class="myc-menu-thumb" src="{PH.thumb(src, focus)}" width="72" height="48" alt="" role="presentation" loading="lazy" decoding="async">'
+            f'<span class="myc-menu-txt"><span class="myc-menu-name">{esc(name)}</span>{m}</span></a></li>')
+
+
+def _yacht_rows(lang):
+    t = T[lang]
+    return "\n".join(_row(lurl(b["old"], lang), b["card"][0], (0.5, 0.5), NAMES.get(lang, {}).get(b["old"], b["name"]),
+                          f'{t["from_cap"]} {price_str(b)} {t["per4_short"]}') for b in FLEET)
+
+
+def _exp_rows(lang):
+    return "\n".join(_row(_exp_href(s, lang), *page_photo(s), l) for s, l in EXP_LABELS[lang].items())
+
+
+def _dest_rows(lang):
+    return "\n".join(_row(lurl(s, lang), *page_photo(s), l) for s, l in DEST_LABELS[lang].items())
+
+
+def lurl(old, lang="en"):
+    """URL of page `old` in language `lang` (English URL until that language is published)."""
+    return ia.lang_url(old, lang)
 
 
 def _exp_items(lang):
@@ -206,55 +284,62 @@ def _lang_switch(old, lang, cls="myc-lang"):
     t = T[lang]
     parts = []
     for code, label in (("en", "EN"), ("es", "ES"), ("pt-BR", "PT")):
-        target = lang_target(old, code)
         cur = ' aria-current="true"' if code == lang else ""
-        parts.append(f'<a href="{url_of(target)}" lang="{code}" hreflang="{code}"{cur}>{label}</a>')
+        parts.append(f'<a href="{ia.switch_url(old, code)}" lang="{code}" hreflang="{code}"{cur}>{label}</a>')
     sep = '<span class="myc-lang-sep" aria-hidden="true">·</span>'
     return f'<nav class="{cls}" aria-label="{t["lang_nav"]}">{sep.join(parts)}</nav>'
 
 
 def header(old, lang="en"):
+    """Header (rebuild 2026-12): logo + wordmark | menu | EN ES PT | WhatsApp | specialist button.
+
+    Fleet, Experiences and Destinations are real links; the arrow beside each is its own button
+    (aria-expanded) that opens the dropdown. Hover opens it on desktop, Escape closes it.
+    """
     t = T[lang]
     wa = wa_for(old)
     cur = lambda key: ' aria-current="page"' if PAGES[old]["section"] == key or old == key else ""
     menus = [
-        ("yachts", t["nav_fleet"], _yacht_items(lang), url_of("yacht"), t["all_fleet"], "myc-menu-yachts"),
-        ("experiences", t["experiences"], _exp_items(lang), url_of("services"), t["all_exp"], ""),
-        ("destinations", t["destinations"], _dest_items(lang), url_of("destinations"), t["all_dest"], ""),
+        ("yachts", "yacht", t["nav_fleet"], _yacht_rows(lang), _yacht_items(lang), t["all_fleet"], "myc-menu-yachts"),
+        ("experiences", "services", t["experiences"], _exp_rows(lang), _exp_items(lang), t["all_exp"], ""),
+        ("destinations", "destinations", t["destinations"], _dest_rows(lang), _dest_items(lang), t["all_dest"], ""),
     ]
     desk = []
     mob = []
-    for key, label, items, hub, all_label, extra in menus:
-        desk.append(f'''<li class="myc-nav-item myc-has-menu">
-          <button type="button" class="myc-nav-link myc-nav-toggle" aria-expanded="false" aria-controls="myc-menu-{key}">{label}{ICON_CHEVRON}</button>
+    for key, hub_old, label, rows, items, all_label, extra in menus:
+        hub = lurl(hub_old, lang)
+        aria = esc(t["menu_of"].format(label=label))
+        desk.append(f"""<li class="myc-nav-item myc-has-menu">
+          <a class="myc-nav-link" href="{hub}"{cur(key)}>{label}</a><button type="button" class="myc-nav-toggle" aria-expanded="false" aria-controls="myc-menu-{key}" aria-label="{aria}">{ICON_CHEVRON}</button>
           <div class="myc-menu {extra}" id="myc-menu-{key}">
             <ul class="myc-menu-list">
-{items}
+{rows}
             </ul>
-            <a class="myc-menu-all" href="{hub}">{all_label} <span aria-hidden="true">&rarr;</span></a>
+            <a class="myc-b myc-b-line-dark myc-menu-all" href="{hub}">{all_label}{ICON_CHEV_R}</a>
           </div>
-        </li>''')
-        mob.append(f'''<li class="myc-m-item">
-          <button type="button" class="myc-m-toggle" aria-expanded="false" aria-controls="myc-m-{key}">{label}{ICON_CHEVRON}</button>
+        </li>""")
+        mob.append(f"""<li class="myc-m-item myc-m-has-sub">
+          <div class="myc-m-row"><a class="myc-m-link" href="{hub}">{label}</a><button type="button" class="myc-m-toggle" aria-expanded="false" aria-controls="myc-m-{key}" aria-label="{aria}">{ICON_CHEVRON}</button></div>
           <ul class="myc-m-sub" id="myc-m-{key}" hidden>
 {items}
-            <li class="myc-m-all"><a href="{hub}">{all_label} <span aria-hidden="true">&rarr;</span></a></li>
           </ul>
-        </li>''')
+        </li>""")
     # Desktop nav: five items. About and Contact live in the footer and the mobile menu only.
     plain = [("miami-yacht-rental-prices", t["prices"], True), ("guides", t["nav_journal"], True),
              ("about", t["about"], False), ("contact", t["contact"], False)]
     for slug, label, in_desk in plain:
         if in_desk:
-            desk.append(f'<li class="myc-nav-item"><a class="myc-nav-link" href="{url_of(slug)}"{cur(slug)}>{label}</a></li>')
-        mob.append(f'<li class="myc-m-item"><a class="myc-m-link" href="{url_of(slug)}">{label}</a></li>')
+            desk.append(f'<li class="myc-nav-item"><a class="myc-nav-link" href="{lurl(slug, lang)}"{cur(slug)}>{label}</a></li>')
+        mob.append(f'<li class="myc-m-item"><a class="myc-m-link" href="{lurl(slug, lang)}">{label}</a></li>')
     desk_html = "\n        ".join(desk)
     mob_html = "\n        ".join(mob)
     home_cur = ' aria-current="page"' if old == "index" else ""
-    return f'''<a class="myc-skip" href="#main">{t["skip"]}</a>
+    cta = (f'<a class="myc-cta" href="{lurl("contact", lang)}" data-open-lead data-track-name="specialist_header">'
+           f'<span class="myc-cta-full">{t["specialist"]}</span><span class="myc-cta-short">{t["specialist_short"]}</span>{ICON_CHEV_R}</a>')
+    return f"""<a class="myc-skip" href="#main">{t["skip"]}</a>
     <header class="myc-header" id="myc-header">
       <div class="myc-header-inner">
-        <a class="myc-logo" href="{url_of(lang_target(old, lang)) if lang != "en" else "/"}"{home_cur} aria-label="Miami Yacht Collective"><img src="{LOGO}" width="420" height="420" alt="Miami Yacht Collective" loading="eager" decoding="async"></a>
+        <a class="myc-logo" href="{ia.home_url(old, lang)}"{home_cur} aria-label="Miami Yacht Collective"><img src="{LOGO}" width="420" height="420" alt="" role="presentation" loading="eager" decoding="async"><span class="myc-logo-name">{t["logo_name"]}</span></a>
         <nav class="myc-nav" aria-label="{t["main_nav"]}">
           <ul class="myc-nav-list">
         {desk_html}
@@ -262,7 +347,8 @@ def header(old, lang="en"):
         </nav>
         <div class="myc-header-actions">
           {_lang_switch(old, lang)}
-          <a class="myc-cta" href="{wa}" target="_blank" rel="noopener">{t["book"]}</a>
+          <a class="myc-header-wa" href="{wa}" target="_blank" rel="noopener" aria-label="{t["wa_aria"]}">{ICON_WA}</a>
+          {cta}
           <button type="button" class="myc-burger" aria-expanded="false" aria-controls="myc-mobile" aria-label="{t["menu_open"]}" data-label-open="{t["menu_open"]}" data-label-close="{t["menu_close"]}"><span></span><span></span><span></span></button>
         </div>
       </div>
@@ -273,12 +359,96 @@ def header(old, lang="en"):
           </ul>
         </nav>
         <div class="myc-m-foot">
+          <a class="myc-b myc-b-gold" href="{lurl("contact", lang)}" data-open-lead data-track-name="specialist_mobile_menu">{t["specialist"]}{ICON_CHEV_R}</a>
           <a class="myc-btn myc-btn-wa" href="{wa}" target="_blank" rel="noopener">{ICON_WA}{t["whatsapp"]}</a>
           <a class="myc-btn myc-btn-ghost" href="{TEL}">{ICON_PHONE}{t["call_full"]}</a>
           {_lang_switch(old, lang, "myc-lang myc-lang-mobile")}
+          <ul class="myc-m-social" aria-label="{t["social"]}">
+            <li><a href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram">{ICON_IG}</a></li>
+            <li><a href="{wa}" target="_blank" rel="noopener" aria-label="WhatsApp">{ICON_WA}</a></li>
+          </ul>
         </div>
       </div>
-    </header>'''
+    </header>"""
+
+
+def specialist_band(old, lang="en", h=None, p=None, heading="h2", context=""):
+    """Specialist band (rebuild 3.3): ink-deep, centered, one gold button, WhatsApp and Call text links, the 24/7 line."""
+    t = T[lang]
+    ctx = f' data-lead-context="{esc(context)}"' if context else ""
+    return f"""<div class="myc-band" data-track-location="specialist_band">
+        <div class="myc-wrap myc-band-inner" data-reveal>
+          <{heading} class="myc-h2">{h or t["band_h"]}</{heading}>
+          <p class="myc-band-p">{p or t["band_p"]}</p>
+          <a class="myc-b myc-b-gold" href="{lurl("contact", lang)}" data-open-lead{ctx} data-track-name="specialist_band">{t["specialist"]}{ICON_CHEV_R}</a>
+          <p class="myc-band-links"><a class="myc-tlink" href="{wa_for(old)}" target="_blank" rel="noopener">{t["wa_us"]}</a><a class="myc-tlink" href="{TEL}">{t["call_num"]}</a></p>
+          <p class="myc-band-note">{t["line247"]}</p>
+        </div>
+      </div>"""
+
+
+def lead_popup(old, lang="en"):
+    """Lead pop-up (rebuild 3.2). Opened by any [data-open-lead]; js/myc-site.js sets heading, photo and context.
+
+    The form posts to the site's existing lead handler (formsubmit.co, same inbox as /book and /contact)
+    with the existing honeypot, then offers WhatsApp.
+    """
+    t = T[lang]
+    src, focus = page_photo(old if old in ia.FLEET_BY_OLD else "yacht")
+    d = PH.derive(src, "portrait", focus)
+    photo = d["webp"][-1][0]
+    req = f' <span class="myc-req">{t["required"]}</span>'
+    return f"""<div class="myc-pop" id="myc-pop" hidden data-lang="{lang}" data-wa-template="{esc(t["lead_wa"])}" data-ok="{esc(t["lead_ok_h"])}"
+     data-err-required="{esc(t["err_required"])}" data-err-email="{esc(t["err_email"])}" data-err-phone="{esc(t["err_phone"])}">
+  <div class="myc-pop-overlay" data-lead-close></div>
+  <div class="myc-pop-panel" role="dialog" aria-modal="true" aria-labelledby="myc-pop-h" tabindex="-1">
+    <button type="button" class="myc-pop-x" data-lead-close aria-label="{t["close"]}">{ICON_X}</button>
+    <div class="myc-pop-photo"><img src="/{photo}" data-default="/{photo}" width="800" height="1000" alt="" role="presentation" loading="lazy" decoding="async"></div>
+    <div class="myc-pop-body">
+      <p class="myc-eyebrow">{t["lead_eyebrow"]}</p>
+      <h2 class="myc-pop-h" id="myc-pop-h" data-default="{esc(t["lead_h"])}">{t["lead_h"]}</h2>
+      <form class="myc-form" data-lead-form novalidate>
+        <div class="myc-field"><input type="text" id="ld-name" name="name" autocomplete="name" required><label for="ld-name">{t["f_name"]}{req}</label></div>
+        <div class="myc-field"><input type="tel" id="ld-phone" name="phone" autocomplete="tel" inputmode="tel" required><label for="ld-phone">{t["f_phone"]}{req}</label></div>
+        <div class="myc-field"><input type="email" id="ld-email" name="email" autocomplete="email" inputmode="email" required><label for="ld-email">{t["f_email"]}{req}</label></div>
+        <div class="myc-field"><input type="date" id="ld-date" name="date" data-min-today><label for="ld-date">{t["f_date"]}</label></div>
+        <div class="myc-field myc-field-wide"><textarea id="ld-message" name="message" rows="3"></textarea><label for="ld-message">{t["f_message"]}</label></div>
+        <input type="hidden" name="context" value="">
+        <input type="hidden" name="page_url" value="">
+        <input type="hidden" name="language" value="{lang}">
+        <label class="myc-hp" for="ld-company">Leave this field empty<input type="text" id="ld-company" name="company" tabindex="-1" autocomplete="off"></label>
+        <p class="myc-form-err" role="alert" hidden>{t["err_send"]}</p>
+        <div class="myc-pop-submit"><button type="submit" class="myc-b myc-b-gold myc-b-block" data-sending="{esc(t["sending"])}">{t["lead_submit"]}{ICON_CHEV_R}</button></div>
+      </form>
+      <div class="myc-pop-after">
+        <p class="myc-pop-note">{t["line247"]}</p>
+        <p class="myc-pop-alt">{t["prefer_chat"]} <a class="myc-tlink" href="{wa_for(old)}" target="_blank" rel="noopener">{t["wa_us"]}</a> <a class="myc-tlink" href="{TEL}">{t["call_num"]}</a></p>
+      </div>
+      <div class="myc-pop-done" hidden tabindex="-1" role="status">
+        <p class="myc-pop-h" data-lead-thanks></p>
+        <p>{t["lead_ok_p"]}</p>
+        <a class="myc-btn myc-btn-wa" data-lead-wa href="{wa_for(old)}" target="_blank" rel="noopener">{ICON_WA}{t["wa_us"]}</a>
+      </div>
+    </div>
+  </div>
+</div>"""
+
+
+def floating_wa(old, lang="en"):
+    """Floating WhatsApp button, 992px and wider only (rebuild 3.4). Phones keep the fixed Call / WhatsApp bar."""
+    t = T[lang]
+    return f"""<div class="myc-fab-wrap" data-track-location="floating">
+  <div class="myc-fab-bubble" hidden><p>{t["fab_bubble"]}</p><button type="button" aria-label="{t["fab_close"]}">{ICON_X}</button></div>
+  <a class="myc-fab" href="{wa_for(old)}" target="_blank" rel="noopener" aria-label="{t["fab_aria"]}">{ICON_WA}<span class="myc-fab-dot" aria-hidden="true"></span></a>
+</div>"""
+
+
+EXTRAS_START, EXTRAS_END = "<!-- myc-extras START -->", "<!-- myc-extras END -->"
+
+
+def extras(old, lang="en"):
+    """Shared blocks every page carries after the booking modal: lead pop-up + floating WhatsApp button."""
+    return f"{EXTRAS_START}\n{lead_popup(old, lang)}\n{floating_wa(old, lang)}\n{EXTRAS_END}"
 
 
 def footer(old, lang="en"):
@@ -288,26 +458,17 @@ def footer(old, lang="en"):
         t = dict(t)
         t["footer_p"] = "Call or WhatsApp with your date and group size. Captain and crew included."
     wa = wa_for(old)
-    fleet = "\n".join(f'<li><a href="{url_of(b["old"])}">{esc(NAMES.get(lang, {}).get(b["old"], b["name"]))}</a></li>' for b in FLEET)
+    fleet = "\n".join(f'<li><a href="{lurl(b["old"], lang)}">{esc(NAMES.get(lang, {}).get(b["old"], b["name"]))}</a></li>' for b in FLEET)
     exp = "\n".join(f'<li><a href="{_exp_href(s, lang)}">{esc(l)}</a></li>' for s, l in EXP_LABELS[lang].items())
-    dest = "\n".join(f'<li><a href="{url_of(s)}">{esc(l)}</a></li>' for s, l in DEST_LABELS[lang].items())
+    dest = "\n".join(f'<li><a href="{lurl(s, lang)}">{esc(l)}</a></li>' for s, l in DEST_LABELS[lang].items())
     langs = []
     for code, label in (("en", "English"), ("es", "Español"), ("pt-BR", "Português")):
-        langs.append(f'<li><a href="{url_of(lang_target(old, code))}" lang="{code}" hreflang="{code}"{" aria-current=\"true\"" if code == lang else ""}>{label}</a></li>')
+        langs.append(f'<li><a href="{ia.switch_url(old, code)}" lang="{code}" hreflang="{code}"{" aria-current=\"true\"" if code == lang else ""}>{label}</a></li>')
     return f'''<footer class="myc-footer" id="myc-footer">
-      <div class="myc-footer-cta">
-        <div class="myc-wrap myc-footer-cta-inner">
-          <h2>{t["footer_h"]}</h2>
-          <p>{t["footer_p"]}</p>
-          <div class="myc-btn-row">
-            <a class="myc-btn myc-btn-wa" href="{wa}" target="_blank" rel="noopener">{ICON_WA}{t["whatsapp"]}</a>
-            <a class="myc-btn myc-btn-ghost" href="{TEL}">{ICON_PHONE}{t["call_full"]}</a>
-          </div>
-        </div>
-      </div>
+      {specialist_band(old, lang)}
       <div class="myc-wrap myc-footer-grid">
         <div class="myc-footer-brand">
-          <a href="{url_of(lang_target(old, lang)) if lang != "en" else "/"}" class="myc-footer-logo" aria-label="Miami Yacht Collective"><img src="{LOGO}" width="420" height="420" alt="Miami Yacht Collective" loading="lazy" decoding="async"></a>
+          <a href="{ia.home_url(old, lang)}" class="myc-footer-logo" aria-label="Miami Yacht Collective"><img src="{LOGO}" width="420" height="420" alt="Miami Yacht Collective" loading="lazy" decoding="async"></a>
           <p class="myc-footer-tagline">{t["tagline"]}</p>
           <address class="myc-footer-address">
             <span>{ADDRESS_LINE}<br>{ADDRESS_CITY}</span>
@@ -321,7 +482,7 @@ def footer(old, lang="en"):
           <h2 id="myc-f-fleet">{t["fleet"]}</h2>
           <ul>
 {fleet}
-            <li><a href="{url_of("yacht")}" class="myc-footer-more">{t["all_yachts"]} <span aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="{lurl("yacht", lang)}" class="myc-footer-more">{t["all_yachts"]} <span aria-hidden="true">&rarr;</span></a></li>
           </ul>
         </nav>
         <nav class="myc-footer-col" aria-labelledby="myc-f-exp">
@@ -329,21 +490,21 @@ def footer(old, lang="en"):
           <ul>
 {exp}
 {dest}
-            <li><a href="{url_of("boat-rental-miami")}">{t["boats"]}</a></li>
-            <li><a href="{url_of("events")}">{t["events"]}</a></li>
-            <li><a href="{url_of("miami-yacht-rental-prices")}">{t["prices"]}</a></li>
-            <li><a href="{url_of("guides")}">{t["guides"]}</a></li>
+            <li><a href="{lurl("boat-rental-miami", lang)}">{t["boats"]}</a></li>
+            <li><a href="{lurl("events", lang)}">{t["events"]}</a></li>
+            <li><a href="{lurl("miami-yacht-rental-prices", lang)}">{t["prices"]}</a></li>
+            <li><a href="{lurl("guides", lang)}">{t["nav_journal"]}</a></li>
           </ul>
         </nav>
         <nav class="myc-footer-col" aria-labelledby="myc-f-co">
           <h2 id="myc-f-co">{t["company"]}</h2>
           <ul>
-            <li><a href="{url_of("about")}">{t["about"]}</a></li>
-            <li><a href="{url_of("gallery")}">{t["gallery"]}</a></li>
-            <li><a href="{url_of("faq")}">{t["faq"]}</a></li>
-            <li><a href="{url_of("add-ons")}">{t["addons"]}</a></li>
-            <li><a href="{url_of("contact")}">{t["contact"]}</a></li>
-            <li><a href="{url_of("booking")}">{t["book_short"]}</a></li>
+            <li><a href="{lurl("about", lang)}">{t["about"]}</a></li>
+            <li><a href="{lurl("gallery", lang)}">{t["gallery"]}</a></li>
+            <li><a href="{lurl("faq", lang)}">{t["faq"]}</a></li>
+            <li><a href="{lurl("add-ons", lang)}">{t["addons"]}</a></li>
+            <li><a href="{lurl("contact", lang)}">{t["contact"]}</a></li>
+            <li><a href="{lurl("booking", lang)}">{t["book_short"]}</a></li>
           </ul>
         </nav>
       </div>
@@ -354,6 +515,7 @@ def footer(old, lang="en"):
         </ul>
         <ul class="myc-footer-social">
           <li><a href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram">{ICON_IG}</a></li>
+          <li><a href="{wa}" target="_blank" rel="noopener" aria-label="WhatsApp">{ICON_WA}</a></li>
           <!-- TODO(owner): add Facebook / TikTok / YouTube / Google Business Profile links here once confirmed -->
         </ul>
       </div>
@@ -563,16 +725,82 @@ def breadcrumb_jsonld(trail):
                    "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": H.unescape(n), "item": SITE + u} for i, (n, u) in enumerate(trail)]})
 
 
-def breadcrumb_html(trail, lang="en"):
+def breadcrumb_html(trail, lang="en", home_icon=False):
     t = T[lang]
     items = []
     for i, (name, url) in enumerate(trail):
         last = i == len(trail) - 1
         if last:
             items.append(f'<li aria-current="page">{name}</li>')
+        elif i == 0 and home_icon:
+            items.append(f'<li><a href="{url}" aria-label="{esc(name)}">{ICON_HOME}</a></li>')
         else:
             items.append(f'<li><a href="{url}">{name}</a></li>')
     return f'<nav class="myc-crumbs" aria-label="{t["breadcrumb"]}"><ol>{"".join(items)}</ol></nav>'
+
+
+CTA = json.loads((DATA / "cta.json").read_text(encoding="utf-8"))
+
+
+def page_cta(old, lang="en"):
+    """(label, pop-up heading, context) for a page's own button. Falls back to the specialist wording."""
+    t = T[lang]
+    c = CTA["pages"].get(old, {}).get(lang)
+    if c:
+        return c[0], c[1], PAGES[old]["label"]
+    return t["specialist"], t["lead_h"], PAGES[old]["label"] if old in PAGES else ""
+
+
+def lead_button(old, lang="en", cls="myc-b myc-b-line-dark", name="hero", label=None, heading=None, context=None):
+    """A button that opens the lead pop-up with this page's heading and context (href = /contact without JS)."""
+    l, h, c = page_cta(old, lang)
+    label, heading, context = label or l, heading or h, context if context is not None else c
+    return (f'<a class="{cls}" href="{lurl("contact", lang)}" data-open-lead data-lead-heading="{esc(heading)}" '
+            f'data-lead-context="{esc(context)}" data-track-name="{esc(name)}">{label}{ICON_CHEV_R}</a>')
+
+
+def trail_for(old, lang="en"):
+    """Breadcrumb trail with the labels and URLs of `lang`."""
+    t = T[lang]
+    trail = section_crumb(old)
+    hub_labels = {"/yachts": t["yachts"], "/experiences": t["experiences"], "/destinations": t["destinations"], "/guides": t["nav_journal"]}
+    out = []
+    for i, (name, url) in enumerate(trail):
+        if i == 0:
+            out.append((t["home"], ia.home_url(old, lang) if lang != "en" else "/"))
+        elif url in hub_labels and i < len(trail) - 1:
+            key = {v["url"]: k for k, v in PAGES.items()}[url]
+            out.append((hub_labels[url], lurl(key, lang)))
+        else:
+            out.append((name, lurl(old, lang) if i == len(trail) - 1 else url))
+    return out
+
+
+def photo_hero(old, lang="en", *, size="page", h1, lede="", eyebrow="", facts=(), actions="", photo=None, alt="", trail=None, extra=""):
+    """Photo hero, one component in three sizes (rebuild 1.5): yacht, listing, page.
+
+    Full-width <picture> (cover, eager, fetchpriority high) on an ink-deep fallback, breadcrumb top left,
+    title block bottom left. `h1` is inner HTML and is passed through untouched.
+    """
+    src, focus = photo or page_photo(old)
+    pic = PH.picture(src, "hero", alt, sizes="100vw", eager=True, focus=focus)
+    trail = trail or trail_for(old, lang)
+    f = ""
+    if facts:
+        f = '<ul class="myc-ph-facts">' + "".join(f'<li><span class="k">{k}</span><span class="v">{v}</span></li>' for k, v in facts) + "</ul>"
+    eb = f'<p class="myc-eyebrow">{eyebrow}</p>' if eyebrow else ""
+    ld = f'<p class="myc-ph-lede myc-lede">{lede}</p>' if lede else ""
+    ac = f'<div class="myc-ph-actions">{actions}</div>' if actions else ""
+    return f"""<section class="myc-ph myc-ph-{size}" data-track-location="hero">
+        <div class="myc-ph-media">{pic}</div>
+        <div class="myc-wrap myc-ph-top">{breadcrumb_html(trail, lang, home_icon=True)}</div>
+        <div class="myc-wrap myc-ph-bottom">
+          {eb}<h1 class="myc-h1">{h1}</h1>
+          {ld}
+          {f}
+          {ac}{extra}
+        </div>
+      </section>"""
 
 
 def card(b, lang="en", heading="h3", show_blurb=True):
@@ -690,7 +918,7 @@ def shell(old, *, title, desc, body, lang="en", og_image=None, head_extra="", no
     overflow: visible !important;
   }}
 </style>
-      <script defer src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+      <script defer src="/js/lenis.min.js"></script>
       <script>
   document.addEventListener("DOMContentLoaded", function () {{
     if (!window.Lenis) return;
@@ -716,6 +944,7 @@ def shell(old, *, title, desc, body, lang="en", og_image=None, head_extra="", no
 
 {sticky(old, lang, yacht)}
 {modal(old, lang)}
+{extras(old, lang)}
 <script src="/js/tracking.js"></script>
 <script defer src="/js/myc-site.js"></script>
 </body>

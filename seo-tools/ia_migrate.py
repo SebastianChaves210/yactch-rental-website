@@ -48,6 +48,9 @@ def page_lastmod(old):
 
 # pages that build_site.py rebuilds entirely (legacy file is removed, not transformed)
 REBUILT = {"yacht", "booking", "404"} | {b["old"] for b in FLEET} | set(OCCASION_SLUGS)
+# pages build_site.py renders from the rebuilt (2026-12) templates; ia_migrate leaves them alone.
+# Every other generated page carries hand edits made after its last build, so only its chrome is refreshed.
+REBUILT_NOW = set()  # filled in as each template is rebuilt
 # generated pages with no legacy source
 NEW = {k for k, p in PAGES.items() if p["new"]}
 # legacy files left untouched (template artifacts, redirected away)
@@ -91,6 +94,84 @@ def refresh_cards(s, lang):
     return CARDS_RE.sub(rerender, s)
 
 
+LENIS_CDN = "https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"
+LENIS_LOCAL = "/js/lenis.min.js"
+EXTRAS_RE = re.compile(re.escape(chrome.EXTRAS_START) + r".*?" + re.escape(chrome.EXTRAS_END), re.S)
+
+
+def apply_extras(s, old, lang):
+    """Lead pop-up + floating WhatsApp button, between the myc-extras markers, right before tracking.js."""
+    block = chrome.extras(old, lang)
+    if chrome.EXTRAS_START in s:
+        return EXTRAS_RE.sub(lambda m: block, s, count=1)
+    assert TRACK_RE.search(s), f"{old}: tracking.js tag not found"
+    return TRACK_RE.sub(lambda m: block + "\n" + m.group(0), s, count=1)
+
+
+HERO_RE = re.compile(r'<section class="(myc-hero|myc-yhero)">\s*<div class="[^"]*">(.*?)</div>\s*</section>', re.S)
+_SIZE = {"yacht": "listing", "services": "listing", "destinations": "listing", "events": "listing", "guides": "listing"}
+
+
+def convert_hero(old, s, lang):
+    """Navy text hero (.myc-hero / .myc-yhero) -> shared photo hero (rebuild 1.5). Idempotent: runs once.
+
+    The H1, the intro paragraph and the fact tiles are carried over unchanged. The breadcrumb is re-rendered
+    from the page registry. The old "Check availability" button becomes the page's own pop-up button.
+    """
+    if old in {b["old"] for b in FLEET} or old == "yacht":
+        return s
+    m = HERO_RE.search(s)
+    if not m:
+        return s
+    inner = m.group(2)
+    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", inner, re.S)
+    if not h1:
+        return s
+    lede = re.search(r'<p class="myc-lede">(.*?)</p>', inner, re.S)
+    kicker = re.search(r'<span class="myc-kicker"[^>]*>(.*?)</span>', inner, re.S)
+    facts = re.findall(r'<div class="myc-fact"><div class="k">(.*?)</div><div class="v">(.*?)</div></div>', inner, re.S)
+    facts += re.findall(r'<li><span class="k">(.*?)</span><span class="v">(.*?)</span></li>', inner, re.S)
+    had_button = "data-modal" in inner or PAGES[old]["section"] in ("experiences", "destinations", "events")
+    section = PAGES[old]["section"]
+    actions = ""
+    if had_button or old in ("booking", "faq", "add-ons"):
+        actions = chrome.lead_button(old, lang, name="hero_" + old)
+        if section in ("experiences", "events", "destinations") and old not in ("services", "destinations", "events") and 'id="faq"' in s:
+            actions += f'<a class="myc-tlink" href="#faq">{chrome.CTA["common_questions"][lang]}</a>'
+    src, focus = chrome.page_photo(old)
+    hero = chrome.photo_hero(old, lang, size=_SIZE.get(old, "page"), h1=h1.group(1).strip(),
+                             lede=lede.group(1).strip() if lede else "", eyebrow=kicker.group(1).strip() if kicker else "",
+                             facts=facts, actions=actions, alt=chrome.photo_alt(src))
+    return s[:m.start()] + hero + s[m.end():]
+
+
+def tag_faq(s):
+    """Give the page's FAQ heading id="faq" so the hero's "Common questions" link has a target."""
+    if 'id="faq"' in s:
+        return s
+    return re.sub(r"<h2>((?:Frequently asked questions|Preguntas frecuentes|Perguntas frequentes)[^<]*)</h2>", r'<h2 id="faq">\1</h2>', s, count=1)
+
+
+def refresh_chrome(old, s):
+    """Shared chrome only: header, footer, sticky bar, booking modal, pop-up, local Lenis. No content or <head> edits.
+
+    Used for generated pages that carry hand edits (so they are not rebuilt) and for the photoshoot page.
+    """
+    lang = lang_of(s)
+    s = NEW_HEADER_RE.sub(lambda m: chrome.header(old, lang), s, count=1)
+    s = NEW_FOOTER_RE.sub(lambda m: chrome.footer(old, lang), s, count=1)
+    if 'myc-sticky-yacht' not in s:
+        s = STICKY_RE.sub(lambda m: chrome.sticky(old, lang, None) + "\n", s, count=1)
+    s = MODAL_RE.sub(lambda m: chrome.modal(old, lang) + "\n", s, count=1)
+    s = apply_extras(s, old, lang)
+    s = s.replace(LENIS_CDN, LENIS_LOCAL)
+    if old not in chrome.SAME_AS_SKIP:
+        s = convert_hero(old, tag_faq(s), lang)
+    if not chrome.reviews_live():
+        s = REVIEWS_RE.sub("", s)
+    return s
+
+
 def sh(*cmd):
     return subprocess.run(cmd, cwd=REPO, check=True, capture_output=True, text=True).stdout
 
@@ -126,7 +207,7 @@ def transform(old, s):
     """Apply the new chrome + final URLs to a legacy page. Returns the new document."""
     # Film register. Leave the published page byte-for-byte, including its JSON-LD.
     if old in chrome.SAME_AS_SKIP:
-        return s
+        return refresh_chrome(old, s)
     lang = lang_of(s)
     yacht = ia.FLEET_BY_OLD.get(old)
     already = 'class="myc-header"' in s
@@ -164,6 +245,8 @@ def transform(old, s):
         s = NEW_FOOTER_RE.sub(lambda m: chrome.footer(old, lang), s, count=1)
         s = STICKY_RE.sub(chrome.sticky(old, lang, yacht) + "\n", s, count=1)
         s = MODAL_RE.sub(chrome.modal(old, lang) + "\n", s, count=1)
+    s = apply_extras(s, old, lang)
+    s = s.replace(LENIS_CDN, LENIS_LOCAL)
     # --- decorative images: alt="" needs role="presentation"
     s = re.sub(r'<img(?![^>]*role=)([^>]*?)alt=""', r'<img\1alt="" role="presentation"', s)
     # --- modal triggers never point at "#": give them the WhatsApp URL as the no-JS fallback
@@ -185,6 +268,7 @@ def transform(old, s):
     if PAGES[old]["section"] == "guides" and old != "guides":
         s = patch_guide(old, s)
     s = refresh_cards(s, lang)
+    s = convert_hero(old, tag_faq(s), lang)
     # jQuery / webflow.js are only needed after parse: defer them (they keep their relative order)
     s = WEBFLOW_SYNC_RE.sub(r'<script defer src="\1"', s)
     s = apply_public_email(s)
@@ -209,9 +293,11 @@ def patch_index(s):
     if "TODO(owner): reviews" not in s:
         s = s.replace('<section class="testimonial-section">', '<!-- TODO(owner): reviews: the testimonials below predate this rebuild; confirm they are real guests, or replace with Google reviews / a Google Business Profile link. Never fabricate reviews or ratings. -->\n      <section class="testimonial-section">', 1)
     # Google reviews (verbatim, from chrome.REVIEWS) right after the fleet grid; re-rendered on every run
-    block = "      " + chrome.reviews_block().replace("\n", "\n      ") + "\n"
+    # Hidden (not rendered at all) until seo-tools/data/reviews.json is marked verified.
     s = REVIEWS_RE.sub("", s)
-    s = s.replace('      <section class="home-explore-section">', block + '      <section class="home-explore-section">', 1)
+    if chrome.reviews_live():
+        block = "      " + chrome.reviews_block().replace("\n", "\n      ") + "\n"
+        s = s.replace('      <section class="home-explore-section">', block + '      <section class="home-explore-section">', 1)
     return s
 
 
@@ -678,6 +764,17 @@ def main():
                     dst.write_text(new, encoding="utf-8")
         else:
             report.append(f"MISSING  {old}")
+    # 1b. generated pages that are not rebuilt in this run: refresh the shared chrome in place (content untouched)
+    for old in sorted((NEW | REBUILT) - REBUILT_NOW):
+        dst = REPO / PAGES[old]["file"]
+        if not dst.exists():
+            continue
+        s = dst.read_text(encoding="utf-8")
+        new = refresh_chrome(old, s)
+        if new != s:
+            report.append(f"chrome   {PAGES[old]['file']}")
+            if WRITE:
+                dst.write_text(new, encoding="utf-8")
     # 2. share cards follow their page
     for old, new in ia.OG_RENAMES.items():
         a, b = REPO / f"photos/og/{old}.jpg", REPO / f"photos/og/{new}.jpg"
@@ -710,6 +807,7 @@ def main():
         css_path = REPO / "css/myc-theme.css"
         css = css_path.read_text(encoding="utf-8")
         block = (Path(__file__).parent / "ia_block.css").read_text(encoding="utf-8")
+        block += "\n" + (Path(__file__).parent / "ds_block.css").read_text(encoding="utf-8")
         # conservative minify: drop comments and collapse whitespace (the readable source stays in ia_block.css)
         block = re.sub(r"/\*.*?\*/", "", block, flags=re.S)
         block = re.sub(r"\s+", " ", block).strip()

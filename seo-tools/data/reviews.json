@@ -1,0 +1,13 @@
+{
+  "_readme": "Google reviews shown on the site. The reviews section and any 'X on Google' rating stay hidden until verified is true AND every review below is a real, unedited Google review. Never write or edit a review. Fields per review: name (as shown on Google), text (verbatim), photo (optional path), guest_photo (optional path).",
+  "verified": false,
+  "rating": null,
+  "count": null,
+  "profile_url": "https://maps.app.goo.gl/7bYMugMBFHaZruoW8",
+  "reviews": [
+    {"name": null, "text": "Booked this for a day with some friends and it ended up being the highlight of the weekend. The captain was really cool and knew all the good spots around the bay. The boat was clean and had plenty of space. Would 100% do it again."},
+    {"name": null, "text": "Super smooth experience from start to finish. Communication was good, the boat showed up right on time, and everything was exactly how it was described. Really fun day out on the water."},
+    {"name": null, "text": "we had a great experience with them. The boats were clean and up to date. Great Service too"},
+    {"name": null, "text": "Jonathan is the best host ever . I had the greatest time super safe and fun !!!"}
+  ]
+}

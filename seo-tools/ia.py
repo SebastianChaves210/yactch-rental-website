@@ -298,6 +298,50 @@ def lang_target(old, lang):
             return cluster.get(lang, LANG_HOME[lang])
     return LANG_HOME[lang]
 
+# ---------------------------------------------------------------- full translations (rebuild 2026-12, phase 1.4)
+# Spanish lives under /es/<same path>, Brazilian Portuguese under /pt/<same path>.
+# I18N_PUBLISHED = False keeps every translated page hidden: noindex, out of the sitemap, no hreflang, and the
+# EN / ES / PT switcher keeps its current targets. Flip it to True once the owner has approved the text
+# (REBUILD-NOTES.md), then run build_site.py and ia_migrate.py --write.
+I18N_PUBLISHED = False
+LANG_PREFIX = {"en": "", "es": "/es", "pt-BR": "/pt"}
+LANG_DIR = {"es": "es", "pt-BR": "pt"}
+# pages that exist in every language: filled by seo-tools/i18n_pages.json (written by build_site.py i18n)
+_I18N_FILE = HERE / "data" / "i18n_pages.json"
+I18N_PAGES = set(json.loads(_I18N_FILE.read_text(encoding="utf-8"))) if _I18N_FILE.exists() else set()
+I18N_CONTEXT = False  # True while build_site.py renders a /es or /pt page, so its links stay inside that language
+
+
+def lang_url(old, lang="en"):
+    """URL of page `old` in `lang`. Falls back to the English URL when no translation exists or it is unpublished."""
+    if lang != "en" and old in I18N_PAGES and (I18N_PUBLISHED or I18N_CONTEXT):
+        u = PAGES[old]["url"]
+        return LANG_PREFIX[lang] + ("" if u == "/" else u)
+    return PAGES[old]["url"]
+
+
+def lang_abs(old, lang="en"):
+    return SITE + lang_url(old, lang)
+
+
+def switch_url(old, code):
+    """Where the EN / ES / PT switcher points from page `old`: the same page in that language, never a landing page."""
+    if (I18N_PUBLISHED or I18N_CONTEXT) and old in I18N_PAGES:
+        if code == "en":
+            return PAGES[old]["url"]
+        u = PAGES[old]["url"]
+        return LANG_PREFIX[code] + ("" if u == "/" else u)
+    return PAGES[lang_target(old, code)]["url"]
+
+
+def home_url(old, lang="en"):
+    if lang == "en":
+        return "/"
+    if (I18N_PUBLISHED or I18N_CONTEXT) and "index" in I18N_PAGES:
+        return LANG_PREFIX[lang]
+    return PAGES[lang_target(old, lang)]["url"]
+
+
 # ---------------------------------------------------------------- WhatsApp prefill per page (existing messages kept)
 DEFAULT_WA = "Hi! I'd like to book a private yacht in Miami. My date:"
 WA = {

@@ -1,0 +1,23 @@
+{
+  "_readme": "Single source for charter rates and what each rate includes. Owner-confirmed only (4/6/8 hour rates: Sebastian, 2026-12-13). null = not confirmed, the site shows 'ask us'. Never put a number here the owner did not give.",
+  "card_fee_percent": 2.9,
+  "jet_ski_usd": 200,
+  "show_group_size_field": false,
+  "yachts": {
+    "flybridge":     {"4": 1000, "6": 1700, "8": 2400, "inclusion": "captain_mate_fuel"},
+    "isabella":      {"4": 1500, "6": 2200, "8": 2900, "inclusion": "all_in"},
+    "aicon":         {"4": 3500, "6": 4900, "8": 6000, "inclusion": "all_in"},
+    "empire":        {"4": 5000, "6": 7000, "8": 9000, "inclusion": "all_in"},
+    "azimut-lchaim": {"4": 3000, "6": null, "8": null, "inclusion": "captain_crew"},
+    "anvera":        {"4": 1700, "6": null, "8": null, "inclusion": "captain_crew"},
+    "azimut":        {"4": 1600, "6": null, "8": null, "inclusion": "captain_crew"},
+    "axopar-brabus": {"4": 1500, "6": null, "8": null, "inclusion": "captain_crew"},
+    "yamaha-255xd":  {"4": 1500, "6": null, "8": null, "inclusion": "captain_crew"}
+  },
+  "specs": {
+    "_readme": "Year and builder per yacht. Owner has not supplied them: leave null and the column is omitted.",
+    "flybridge": {"year": null, "builder": null}, "isabella": {"year": null, "builder": null}, "aicon": {"year": null, "builder": null},
+    "empire": {"year": null, "builder": null}, "azimut-lchaim": {"year": null, "builder": null}, "anvera": {"year": null, "builder": null},
+    "azimut": {"year": null, "builder": null}, "axopar-brabus": {"year": null, "builder": null}, "yamaha-255xd": {"year": null, "builder": null}
+  }
+}

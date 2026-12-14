@@ -1,0 +1,346 @@
+{
+ "_readme": "Button label and pop-up heading per experience, destination and event page (rebuild 3.3). [label, heading]. Pages not listed use 'Speak to a charter specialist'.",
+ "pages": {
+  "birthday-yacht-party-miami": {
+   "en": [
+    "Plan a birthday on board",
+    "Plan a birthday <em>on board</em>"
+   ],
+   "es": [
+    "Planifique un cumpleaños a bordo",
+    "Planifique un cumpleaños <em>a bordo</em>"
+   ],
+   "pt-BR": [
+    "Planeje um aniversário a bordo",
+    "Planeje um aniversário <em>a bordo</em>"
+   ]
+  },
+  "bachelorette-yacht-party-miami": {
+   "en": [
+    "Plan the bachelorette",
+    "Plan the <em>bachelorette</em>"
+   ],
+   "es": [
+    "Planifique la despedida de soltera",
+    "Planifique la <em>despedida de soltera</em>"
+   ],
+   "pt-BR": [
+    "Planeje a despedida de solteira",
+    "Planeje a <em>despedida de solteira</em>"
+   ]
+  },
+  "bachelor-party-yacht-miami": {
+   "en": [
+    "Plan the bachelor party",
+    "Plan the <em>bachelor party</em>"
+   ],
+   "es": [
+    "Planifique la despedida de soltero",
+    "Planifique la <em>despedida de soltero</em>"
+   ],
+   "pt-BR": [
+    "Planeje a despedida de solteiro",
+    "Planeje a <em>despedida de solteiro</em>"
+   ]
+  },
+  "quinceanera-yacht-party-miami": {
+   "en": [
+    "Plan the quinceañera",
+    "Plan the <em>quinceañera</em>"
+   ],
+   "es": [
+    "Planifique la quinceañera",
+    "Planifique la <em>quinceañera</em>"
+   ],
+   "pt-BR": [
+    "Planeje a festa de 15 anos",
+    "Planeje a <em>festa de 15 anos</em>"
+   ]
+  },
+  "yacht-party-miami": {
+   "en": [
+    "Plan a yacht party",
+    "Plan a <em>yacht party</em>"
+   ],
+   "es": [
+    "Planifique una fiesta en yate",
+    "Planifique una <em>fiesta en yate</em>"
+   ],
+   "pt-BR": [
+    "Planeje uma festa em iate",
+    "Planeje uma <em>festa em iate</em>"
+   ]
+  },
+  "party-boat-rental-miami": {
+   "en": [
+    "Plan a private party boat",
+    "Plan a private <em>party boat</em>"
+   ],
+   "es": [
+    "Planifique un barco de fiesta privado",
+    "Planifique un <em>barco de fiesta</em> privado"
+   ],
+   "pt-BR": [
+    "Planeje um barco de festa privativo",
+    "Planeje um <em>barco de festa</em> privativo"
+   ]
+  },
+  "proposal-yacht-charter-miami": {
+   "en": [
+    "Plan your proposal",
+    "Plan your <em>proposal</em>"
+   ],
+   "es": [
+    "Planifique su pedida de mano",
+    "Planifique su <em>pedida de mano</em>"
+   ],
+   "pt-BR": [
+    "Planeje o seu pedido de casamento",
+    "Planeje o seu <em>pedido de casamento</em>"
+   ]
+  },
+  "wedding-yacht-charter-miami": {
+   "en": [
+    "Plan a wedding on board",
+    "Plan a wedding <em>on board</em>"
+   ],
+   "es": [
+    "Planifique una boda a bordo",
+    "Planifique una boda <em>a bordo</em>"
+   ],
+   "pt-BR": [
+    "Planeje um casamento a bordo",
+    "Planeje um casamento <em>a bordo</em>"
+   ]
+  },
+  "wedding-reception-yacht-miami": {
+   "en": [
+    "Plan the reception",
+    "Plan the <em>reception</em>"
+   ],
+   "es": [
+    "Planifique la recepción",
+    "Planifique la <em>recepción</em>"
+   ],
+   "pt-BR": [
+    "Planeje a recepção",
+    "Planeje a <em>recepção</em>"
+   ]
+  },
+  "private-sunset-cruise-miami": {
+   "en": [
+    "Book a sunset cruise",
+    "Book a <em>sunset cruise</em>"
+   ],
+   "es": [
+    "Reserve un paseo al atardecer",
+    "Reserve un <em>paseo al atardecer</em>"
+   ],
+   "pt-BR": [
+    "Reserve um passeio ao pôr do sol",
+    "Reserve um passeio ao <em>pôr do sol</em>"
+   ]
+  },
+  "corporate-yacht-charter-miami": {
+   "en": [
+    "Plan a company day",
+    "Plan a <em>company day</em>"
+   ],
+   "es": [
+    "Planifique un día de empresa",
+    "Planifique un <em>día de empresa</em>"
+   ],
+   "pt-BR": [
+    "Planeje um dia corporativo",
+    "Planeje um <em>dia corporativo</em>"
+   ]
+  },
+  "family-yacht-charter-miami": {
+   "en": [
+    "Plan a family day",
+    "Plan a <em>family day</em>"
+   ],
+   "es": [
+    "Planifique un día en familia",
+    "Planifique un <em>día en familia</em>"
+   ],
+   "pt-BR": [
+    "Planeje um dia em família",
+    "Planeje um <em>dia em família</em>"
+   ]
+  },
+  "yacht-photoshoot-miami": {
+   "en": [
+    "Plan a shoot on board",
+    "Plan a shoot <em>on board</em>"
+   ],
+   "es": [
+    "Planifique una sesión a bordo",
+    "Planifique una sesión <em>a bordo</em>"
+   ],
+   "pt-BR": [
+    "Planeje um ensaio a bordo",
+    "Planeje um ensaio <em>a bordo</em>"
+   ]
+  },
+  "yacht-charter-before-cruise-miami": {
+   "en": [
+    "Plan the day around your cruise",
+    "Plan the day around <em>your cruise</em>"
+   ],
+   "es": [
+    "Planifique el día de su crucero",
+    "Planifique el día de <em>su crucero</em>"
+   ],
+   "pt-BR": [
+    "Planeje o dia do seu cruzeiro",
+    "Planeje o dia do <em>seu cruzeiro</em>"
+   ]
+  },
+  "sandbar-yacht-charter-miami": {
+   "en": [
+    "Plan a sandbar day",
+    "Plan a <em>sandbar day</em>"
+   ],
+   "es": [
+    "Planifique un día en el sandbar",
+    "Planifique un día en el <em>sandbar</em>"
+   ],
+   "pt-BR": [
+    "Planeje um dia no sandbar",
+    "Planeje um dia no <em>sandbar</em>"
+   ]
+  },
+  "haulover-sandbar-boat-party-miami": {
+   "en": [
+    "Plan a Haulover day",
+    "Plan a <em>Haulover</em> day"
+   ],
+   "es": [
+    "Planifique un día en Haulover",
+    "Planifique un día en <em>Haulover</em>"
+   ],
+   "pt-BR": [
+    "Planeje um dia em Haulover",
+    "Planeje um dia em <em>Haulover</em>"
+   ]
+  },
+  "star-island-boat-tour-miami": {
+   "en": [
+    "Plan a Star Island cruise",
+    "Plan a <em>Star Island</em> cruise"
+   ],
+   "es": [
+    "Planifique un paseo por Star Island",
+    "Planifique un paseo por <em>Star Island</em>"
+   ],
+   "pt-BR": [
+    "Planeje um passeio por Star Island",
+    "Planeje um passeio por <em>Star Island</em>"
+   ]
+  },
+  "yacht-rental-miami-beach": {
+   "en": [
+    "Plan a day from Miami Beach",
+    "Plan a day from <em>Miami Beach</em>"
+   ],
+   "es": [
+    "Planifique su día desde Miami Beach",
+    "Planifique su día desde <em>Miami Beach</em>"
+   ],
+   "pt-BR": [
+    "Planeje o seu dia saindo de Miami Beach",
+    "Planeje o seu dia saindo de <em>Miami Beach</em>"
+   ]
+  },
+  "south-beach-yacht-rental": {
+   "en": [
+    "Plan a day from South Beach",
+    "Plan a day from <em>South Beach</em>"
+   ],
+   "es": [
+    "Planifique su día desde South Beach",
+    "Planifique su día desde <em>South Beach</em>"
+   ],
+   "pt-BR": [
+    "Planeje o seu dia saindo de South Beach",
+    "Planeje o seu dia saindo de <em>South Beach</em>"
+   ]
+  },
+  "yacht-rental-brickell": {
+   "en": [
+    "Plan a day from Brickell",
+    "Plan a day from <em>Brickell</em>"
+   ],
+   "es": [
+    "Planifique su día desde Brickell",
+    "Planifique su día desde <em>Brickell</em>"
+   ],
+   "pt-BR": [
+    "Planeje o seu dia saindo de Brickell",
+    "Planeje o seu dia saindo de <em>Brickell</em>"
+   ]
+  },
+  "art-basel-yacht-charter-miami": {
+   "en": [
+    "Plan Art Basel week",
+    "Plan <em>Art Basel</em> week"
+   ],
+   "es": [
+    "Planifique la semana de Art Basel",
+    "Planifique la semana de <em>Art Basel</em>"
+   ],
+   "pt-BR": [
+    "Planeje a semana da Art Basel",
+    "Planeje a semana da <em>Art Basel</em>"
+   ]
+  },
+  "new-years-eve-yacht-miami": {
+   "en": [
+    "Ask for the New Year's rate",
+    "Ask for the <em>New Year's</em> rate"
+   ],
+   "es": [
+    "Pida la tarifa de Año Nuevo",
+    "Pida la tarifa de <em>Año Nuevo</em>"
+   ],
+   "pt-BR": [
+    "Peça a tarifa de Ano Novo",
+    "Peça a tarifa de <em>Ano Novo</em>"
+   ]
+  },
+  "spring-break-yacht-miami": {
+   "en": [
+    "Plan spring break",
+    "Plan <em>spring break</em>"
+   ],
+   "es": [
+    "Planifique el spring break",
+    "Planifique el <em>spring break</em>"
+   ],
+   "pt-BR": [
+    "Planeje o spring break",
+    "Planeje o <em>spring break</em>"
+   ]
+  },
+  "miami-grand-prix-yacht-charter": {
+   "en": [
+    "Plan Grand Prix weekend",
+    "Plan <em>Grand Prix</em> weekend"
+   ],
+   "es": [
+    "Planifique el fin de semana del Grand Prix",
+    "Planifique el fin de semana del <em>Grand Prix</em>"
+   ],
+   "pt-BR": [
+    "Planeje o fim de semana do Grand Prix",
+    "Planeje o fim de semana do <em>Grand Prix</em>"
+   ]
+  }
+ },
+ "common_questions": {
+  "en": "Common questions",
+  "es": "Preguntas frecuentes",
+  "pt-BR": "Perguntas frequentes"
+ }
+}

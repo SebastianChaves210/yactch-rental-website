@@ -352,7 +352,7 @@
   }
 </style>
       <!--  Include Lenis via CDN  -->
-      <script defer src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+      <script defer src="/js/lenis.min.js"></script>
       <script>
   document.addEventListener("DOMContentLoaded", function () {
     const lenis = window.mycLenis = new Lenis({
@@ -371,55 +371,56 @@
     <a class="myc-skip" href="#main">Skip to content</a>
     <header class="myc-header" id="myc-header">
       <div class="myc-header-inner">
-        <a class="myc-logo" href="/" aria-label="Miami Yacht Collective"><img src="/images/main-boat-logo-420.webp" width="420" height="420" alt="Miami Yacht Collective" loading="eager" decoding="async"></a>
+        <a class="myc-logo" href="/" aria-label="Miami Yacht Collective"><img src="/images/main-boat-logo-420.webp" width="420" height="420" alt="" role="presentation" loading="eager" decoding="async"><span class="myc-logo-name">Miami Yacht Collective</span></a>
         <nav class="myc-nav" aria-label="Main">
           <ul class="myc-nav-list">
         <li class="myc-nav-item myc-has-menu">
-          <button type="button" class="myc-nav-link myc-nav-toggle" aria-expanded="false" aria-controls="myc-menu-yachts">Fleet<svg class="myc-chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <a class="myc-nav-link" href="/yachts">Fleet</a><button type="button" class="myc-nav-toggle" aria-expanded="false" aria-controls="myc-menu-yachts" aria-label="Fleet menu"><svg class="myc-chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <div class="myc-menu myc-menu-yachts" id="myc-menu-yachts">
             <ul class="myc-menu-list">
-<li><a href="/yachts/50-flybridge"><span class="myc-menu-name">50&#x27; Flybridge</span><span class="myc-menu-meta">from $1,000</span></a></li>
-<li><a href="/yachts/85-empire"><span class="myc-menu-name">85&#x27; Empire II with Jacuzzi</span><span class="myc-menu-meta">from $5,000</span></a></li>
-<li><a href="/yachts/75-aicon"><span class="myc-menu-name">75&#x27; Aicon</span><span class="myc-menu-meta">from $3,500</span></a></li>
-<li><a href="/yachts/65-azimut-lchaim"><span class="myc-menu-name">65&#x27; Azimut L&#x27;chaim</span><span class="myc-menu-meta">from $3,000</span></a></li>
-<li><a href="/yachts/62-anvera"><span class="myc-menu-name">62&#x27; Anvera</span><span class="myc-menu-meta">from $1,700</span></a></li>
-<li><a href="/yachts/55-azimut"><span class="myc-menu-name">55&#x27; Azimut</span><span class="myc-menu-meta">from $1,600</span></a></li>
-<li><a href="/yachts/50-isabella"><span class="myc-menu-name">50&#x27; Isabella</span><span class="myc-menu-meta">from $1,500</span></a></li>
-<li><a href="/yachts/28-axopar-brabus"><span class="myc-menu-name">28&#x27; Axopar Brabus Edition</span><span class="myc-menu-meta">from $1,500</span></a></li>
-<li><a href="/yachts/25-yamaha-255xd"><span class="myc-menu-name">25&#x27; Yamaha 255XD</span><span class="myc-menu-meta">from $1,500</span></a></li>
+<li><a class="myc-menu-row" href="/yachts/50-flybridge"><img class="myc-menu-thumb" src="/photos/d/thumb/50-flybridge-flybridge50-01-800-144.webp" width="72" height="48" alt="" role="presentation" loading="lazy" decoding="async"><span class="myc-menu-txt"><span class="myc-menu-name">50&#x27; Flybridge</span><span class="myc-menu-meta">From $1,000 / 4 hrs</span></span></a></li>
+<li><a class="myc-menu-row" href="/yachts/85-empire"><img class="myc-menu-thumb" src="/photos/d/thumb/empire-85-empire85-01-800-144.webp" width="72" height="48" alt="" role="presentation" loading="lazy" decoding="async"><span class="myc-menu-txt"><span class="myc-menu-name">85&#x27; Empire II with Jacuzzi</span><span class="myc-menu-meta">From $5,000 / 4 hrs</span></span></a></li>
+<li><a class="myc-menu-row" href="/yachts/75-aicon"><img class="myc-menu-thumb" src="/photos/d/thumb/aicon-75-aicon75-01-800-144.webp" width="72" height="48" alt="" role="presentation" loading="lazy" decoding="async"><span class="myc-menu-txt"><span class="myc-menu-name">75&#x27; Aicon</span><span class="myc-menu-meta">From $3,500 / 4 hrs</span></span></a></li>
+<li><a class="myc-menu-row" href="/yachts/65-azimut-lchaim"><img class="myc-menu-thumb" src="/photos/d/thumb/azimut-lchaim-65-1-800-144.webp" width="72" height="48" alt="" role="presentation" loading="lazy" decoding="async"><span class="myc-menu-txt"><span class="myc-menu-name">65&#x27; Azimut L&#x27;chaim</span><span class="myc-menu-meta">From $3,000 / 4 hrs</span></span></a></li>
+<li><a class="myc-menu-row" href="/yachts/62-anvera"><img class="myc-menu-thumb" src="/photos/d/thumb/anvera-62-anveras-8-jpg1-800-144.webp" width="72" height="48" alt="" role="presentation" loading="lazy" decoding="async"><span class="myc-menu-txt"><span class="myc-menu-name">62&#x27; Anvera</span><span class="myc-menu-meta">From $1,700 / 4 hrs</span></span></a></li>
+<li><a class="myc-menu-row" href="/yachts/55-azimut"><img class="myc-menu-thumb" src="/photos/d/thumb/legacy-azimut-800-144.webp" width="72" height="48" alt="" role="presentation" loading="lazy" decoding="async"><span class="myc-menu-txt"><span class="myc-menu-name">55&#x27; Azimut</span><span class="myc-menu-meta">From $1,600 / 4 hrs</span></span></a></li>
+<li><a class="myc-menu-row" href="/yachts/50-isabella"><img class="myc-menu-thumb" src="/photos/d/thumb/50-isabella-isabella50-01-800-144.webp" width="72" height="48" alt="" role="presentation" loading="lazy" decoding="async"><span class="myc-menu-txt"><span class="myc-menu-name">50&#x27; Isabella</span><span class="myc-menu-meta">From $1,500 / 4 hrs</span></span></a></li>
+<li><a class="myc-menu-row" href="/yachts/28-axopar-brabus"><img class="myc-menu-thumb" src="/photos/d/thumb/axopar-brabus-28-1-800-144.webp" width="72" height="48" alt="" role="presentation" loading="lazy" decoding="async"><span class="myc-menu-txt"><span class="myc-menu-name">28&#x27; Axopar Brabus Edition</span><span class="myc-menu-meta">From $1,500 / 4 hrs</span></span></a></li>
+<li><a class="myc-menu-row" href="/yachts/25-yamaha-255xd"><img class="myc-menu-thumb" src="/photos/d/thumb/yamaha-255xd-25-61eaa632-1da8-48db-9a3f-736a6d2333a0-144.webp" width="72" height="48" alt="" role="presentation" loading="lazy" decoding="async"><span class="myc-menu-txt"><span class="myc-menu-name">25&#x27; Yamaha 255XD</span><span class="myc-menu-meta">From $1,500 / 4 hrs</span></span></a></li>
             </ul>
-            <a class="myc-menu-all" href="/yachts">View the full fleet <span aria-hidden="true">&rarr;</span></a>
+            <a class="myc-b myc-b-line-dark myc-menu-all" href="/yachts">View the full fleet<svg class="myc-b-chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M5 2.5l4.5 4.5L5 11.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </li>
         <li class="myc-nav-item myc-has-menu">
-          <button type="button" class="myc-nav-link myc-nav-toggle" aria-expanded="false" aria-controls="myc-menu-experiences">Experiences<svg class="myc-chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <a class="myc-nav-link" href="/experiences">Experiences</a><button type="button" class="myc-nav-toggle" aria-expanded="false" aria-controls="myc-menu-experiences" aria-label="Experiences menu"><svg class="myc-chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <div class="myc-menu " id="myc-menu-experiences">
             <ul class="myc-menu-list">
-<li><a href="/experiences/birthday-yacht-party-miami">Birthday</a></li>
-<li><a href="/experiences/bachelorette-yacht-party-miami">Bachelorette</a></li>
-<li><a href="/experiences/bachelor-party-yacht-miami">Bachelor</a></li>
-<li><a href="/experiences/proposal-yacht-charter-miami">Proposal</a></li>
-<li><a href="/experiences/corporate-yacht-charter-miami">Corporate</a></li>
-<li><a href="/experiences/wedding-yacht-charter-miami">Wedding</a></li>
-<li><a href="/experiences/private-sunset-cruise-miami">Sunset Cruise</a></li>
-<li><a href="/experiences/yacht-party-miami">Yacht Party</a></li>
-<li><a href="/experiences/party-boat-rental-miami">Party Boat</a></li>
+<li><a class="myc-menu-row" href="/experiences/birthday-yacht-party-miami"><img class="myc-menu-thumb" src="/photos/d/thumb/azimut-lchaim-65-32-144.webp" width="72" height="48" alt="" role="presentation" loading="lazy" decoding="async"><span class="myc-menu-txt"><span class="myc-menu-name">Birthday</span></span></a></li>
+<li><a class="myc-menu-row" href="/experiences/bachelorette-yacht-party-miami"><img class="myc-menu-thumb" src="/photos/d/thumb/azimut-lchaim-65-2-144.webp" width="72" height="48" alt="" role="presentation" loading="lazy" decoding="async"><span class="myc-menu-txt"><span class="myc-menu-name">Bachelorette</span></span></a></li>
+<li><a class="myc-menu-row" href="/experiences/bachelor-party-yacht-miami"><img class="myc-menu-thumb" src="/photos/d/thumb/50-isabella-isabella50-01-144.webp" width="72" height="48" alt="" role="presentation" loading="lazy" decoding="async"><span class="myc-menu-txt"><span class="myc-menu-name">Bachelor</span></span></a></li>
+<li><a class="myc-menu-row" href="/experiences/proposal-yacht-charter-miami"><img class="myc-menu-thumb" src="/photos/d/thumb/aicon-75-aicon75-03-144.webp" width="72" height="48" alt="" role="presentation" loading="lazy" decoding="async"><span class="myc-menu-txt"><span class="myc-menu-name">Proposal</span></span></a></li>
+<li><a class="myc-menu-row" href="/experiences/corporate-yacht-charter-miami"><img class="myc-menu-thumb" src="/photos/d/thumb/empire-85-empire85-01-144.webp" width="72" height="48" alt="" role="presentation" loading="lazy" decoding="async"><span class="myc-menu-txt"><span class="myc-menu-name">Corporate</span></span></a></li>
+<li><a class="myc-menu-row" href="/experiences/wedding-yacht-charter-miami"><img class="myc-menu-thumb" src="/photos/d/thumb/aicon-75-aicon75-01-144.webp" width="72" height="48" alt="" role="presentation" loading="lazy" decoding="async"><span class="myc-menu-txt"><span class="myc-menu-name">Wedding</span></span></a></li>
+<li><a class="myc-menu-row" href="/experiences/wedding-reception-yacht-miami"><img class="myc-menu-thumb" src="/photos/d/thumb/empire-85-empire85-03-144.webp" width="72" height="48" alt="" role="presentation" loading="lazy" decoding="async"><span class="myc-menu-txt"><span class="myc-menu-name">Reception</span></span></a></li>
+<li><a class="myc-menu-row" href="/experiences/private-sunset-cruise-miami"><img class="myc-menu-thumb" src="/photos/d/thumb/videos-yacht-poster-00001-144.webp" width="72" height="48" alt="" role="presentation" loading="lazy" decoding="async"><span class="myc-menu-txt"><span class="myc-menu-name">Sunset Cruise</span></span></a></li>
+<li><a class="myc-menu-row" href="/experiences/yacht-party-miami"><img class="myc-menu-thumb" src="/photos/d/thumb/azimut-lchaim-65-62-azimut-priceless-web-57-144.webp" width="72" height="48" alt="" role="presentation" loading="lazy" decoding="async"><span class="myc-menu-txt"><span class="myc-menu-name">Yacht Party</span></span></a></li>
+<li><a class="myc-menu-row" href="/experiences/party-boat-rental-miami"><img class="myc-menu-thumb" src="/photos/d/thumb/azimut-lchaim-65-62-azimut-priceless-web-57-144.webp" width="72" height="48" alt="" role="presentation" loading="lazy" decoding="async"><span class="myc-menu-txt"><span class="myc-menu-name">Party Boat</span></span></a></li>
             </ul>
-            <a class="myc-menu-all" href="/experiences">All experiences <span aria-hidden="true">&rarr;</span></a>
+            <a class="myc-b myc-b-line-dark myc-menu-all" href="/experiences">All experiences<svg class="myc-b-chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M5 2.5l4.5 4.5L5 11.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </li>
         <li class="myc-nav-item myc-has-menu">
-          <button type="button" class="myc-nav-link myc-nav-toggle" aria-expanded="false" aria-controls="myc-menu-destinations">Destinations<svg class="myc-chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <a class="myc-nav-link" href="/destinations">Destinations</a><button type="button" class="myc-nav-toggle" aria-expanded="false" aria-controls="myc-menu-destinations" aria-label="Destinations menu"><svg class="myc-chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <div class="myc-menu " id="myc-menu-destinations">
             <ul class="myc-menu-list">
-<li><a href="/destinations/sandbar-yacht-charter-miami">Sandbar</a></li>
-<li><a href="/destinations/haulover-sandbar-boat-party-miami">Haulover</a></li>
-<li><a href="/destinations/star-island-boat-tour-miami">Star Island</a></li>
-<li><a href="/destinations/yacht-rental-miami-beach">Miami Beach</a></li>
-<li><a href="/destinations/south-beach-yacht-rental">South Beach</a></li>
-<li><a href="/destinations/yacht-rental-brickell">Brickell</a></li>
+<li><a class="myc-menu-row" href="/destinations/sandbar-yacht-charter-miami"><img class="myc-menu-thumb" src="/photos/d/thumb/yamaha-255xd-25-easyfowey-3-144.webp" width="72" height="48" alt="" role="presentation" loading="lazy" decoding="async"><span class="myc-menu-txt"><span class="myc-menu-name">Sandbar</span></span></a></li>
+<li><a class="myc-menu-row" href="/destinations/haulover-sandbar-boat-party-miami"><img class="myc-menu-thumb" src="/photos/d/thumb/50-isabella-isabella50-02-144.webp" width="72" height="48" alt="" role="presentation" loading="lazy" decoding="async"><span class="myc-menu-txt"><span class="myc-menu-name">Haulover</span></span></a></li>
+<li><a class="myc-menu-row" href="/destinations/star-island-boat-tour-miami"><img class="myc-menu-thumb" src="/photos/d/thumb/azimut-lchaim-65-4-144.webp" width="72" height="48" alt="" role="presentation" loading="lazy" decoding="async"><span class="myc-menu-txt"><span class="myc-menu-name">Star Island</span></span></a></li>
+<li><a class="myc-menu-row" href="/destinations/yacht-rental-miami-beach"><img class="myc-menu-thumb" src="/photos/d/thumb/azimut-lchaim-65-4-144.webp" width="72" height="48" alt="" role="presentation" loading="lazy" decoding="async"><span class="myc-menu-txt"><span class="myc-menu-name">Miami Beach</span></span></a></li>
+<li><a class="myc-menu-row" href="/destinations/south-beach-yacht-rental"><img class="myc-menu-thumb" src="/photos/d/thumb/50-isabella-isabella50-01-144.webp" width="72" height="48" alt="" role="presentation" loading="lazy" decoding="async"><span class="myc-menu-txt"><span class="myc-menu-name">South Beach</span></span></a></li>
+<li><a class="myc-menu-row" href="/destinations/yacht-rental-brickell"><img class="myc-menu-thumb" src="/photos/d/thumb/anvera-62-anveras-41-144.webp" width="72" height="48" alt="" role="presentation" loading="lazy" decoding="async"><span class="myc-menu-txt"><span class="myc-menu-name">Brickell</span></span></a></li>
             </ul>
-            <a class="myc-menu-all" href="/destinations">All destinations <span aria-hidden="true">&rarr;</span></a>
+            <a class="myc-b myc-b-line-dark myc-menu-all" href="/destinations">All destinations<svg class="myc-b-chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M5 2.5l4.5 4.5L5 11.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </li>
         <li class="myc-nav-item"><a class="myc-nav-link" href="/prices">Prices</a></li>
@@ -428,15 +429,16 @@
         </nav>
         <div class="myc-header-actions">
           <nav class="myc-lang" aria-label="Language"><a href="/" lang="en" hreflang="en" aria-current="true">EN</a><span class="myc-lang-sep" aria-hidden="true">·</span><a href="/alquiler-de-yates-miami" lang="es" hreflang="es">ES</a><span class="myc-lang-sep" aria-hidden="true">·</span><a href="/aluguel-de-iate-em-miami" lang="pt-BR" hreflang="pt-BR">PT</a></nav>
-          <a class="myc-cta" href="https://wa.me/17876645040?text=Hi%21%20I%27d%20like%20to%20book%20a%20private%20yacht%20in%20Miami.%20My%20date%3A" target="_blank" rel="noopener">Book a yacht</a>
+          <a class="myc-header-wa" href="https://wa.me/17876645040?text=Hi%21%20I%27d%20like%20to%20book%20a%20private%20yacht%20in%20Miami.%20My%20date%3A" target="_blank" rel="noopener" aria-label="Message us on WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4-.1-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1-1.1 2.5 1.1 2.9 1.3 3.1c.2.2 2.2 3.3 5.3 4.6 2.5 1 3 .8 3.6.8.6 0 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3.1 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg></a>
+          <a class="myc-cta" href="/contact" data-open-lead data-track-name="specialist_header"><span class="myc-cta-full">Speak to a charter specialist</span><span class="myc-cta-short">Speak to a specialist</span><svg class="myc-b-chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M5 2.5l4.5 4.5L5 11.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <button type="button" class="myc-burger" aria-expanded="false" aria-controls="myc-mobile" aria-label="Open menu" data-label-open="Open menu" data-label-close="Close menu"><span></span><span></span><span></span></button>
         </div>
       </div>
       <div class="myc-mobile" id="myc-mobile" hidden>
         <nav aria-label="Mobile">
           <ul class="myc-m-list">
-        <li class="myc-m-item">
-          <button type="button" class="myc-m-toggle" aria-expanded="false" aria-controls="myc-m-yachts">Fleet<svg class="myc-chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <li class="myc-m-item myc-m-has-sub">
+          <div class="myc-m-row"><a class="myc-m-link" href="/yachts">Fleet</a><button type="button" class="myc-m-toggle" aria-expanded="false" aria-controls="myc-m-yachts" aria-label="Fleet menu"><svg class="myc-chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
           <ul class="myc-m-sub" id="myc-m-yachts" hidden>
 <li><a href="/yachts/50-flybridge"><span class="myc-menu-name">50&#x27; Flybridge</span><span class="myc-menu-meta">from $1,000</span></a></li>
 <li><a href="/yachts/85-empire"><span class="myc-menu-name">85&#x27; Empire II with Jacuzzi</span><span class="myc-menu-meta">from $5,000</span></a></li>
@@ -447,11 +449,10 @@
 <li><a href="/yachts/50-isabella"><span class="myc-menu-name">50&#x27; Isabella</span><span class="myc-menu-meta">from $1,500</span></a></li>
 <li><a href="/yachts/28-axopar-brabus"><span class="myc-menu-name">28&#x27; Axopar Brabus Edition</span><span class="myc-menu-meta">from $1,500</span></a></li>
 <li><a href="/yachts/25-yamaha-255xd"><span class="myc-menu-name">25&#x27; Yamaha 255XD</span><span class="myc-menu-meta">from $1,500</span></a></li>
-            <li class="myc-m-all"><a href="/yachts">View the full fleet <span aria-hidden="true">&rarr;</span></a></li>
           </ul>
         </li>
-        <li class="myc-m-item">
-          <button type="button" class="myc-m-toggle" aria-expanded="false" aria-controls="myc-m-experiences">Experiences<svg class="myc-chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <li class="myc-m-item myc-m-has-sub">
+          <div class="myc-m-row"><a class="myc-m-link" href="/experiences">Experiences</a><button type="button" class="myc-m-toggle" aria-expanded="false" aria-controls="myc-m-experiences" aria-label="Experiences menu"><svg class="myc-chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
           <ul class="myc-m-sub" id="myc-m-experiences" hidden>
 <li><a href="/experiences/birthday-yacht-party-miami">Birthday</a></li>
 <li><a href="/experiences/bachelorette-yacht-party-miami">Bachelorette</a></li>
@@ -459,14 +460,14 @@
 <li><a href="/experiences/proposal-yacht-charter-miami">Proposal</a></li>
 <li><a href="/experiences/corporate-yacht-charter-miami">Corporate</a></li>
 <li><a href="/experiences/wedding-yacht-charter-miami">Wedding</a></li>
+<li><a href="/experiences/wedding-reception-yacht-miami">Reception</a></li>
 <li><a href="/experiences/private-sunset-cruise-miami">Sunset Cruise</a></li>
 <li><a href="/experiences/yacht-party-miami">Yacht Party</a></li>
 <li><a href="/experiences/party-boat-rental-miami">Party Boat</a></li>
-            <li class="myc-m-all"><a href="/experiences">All experiences <span aria-hidden="true">&rarr;</span></a></li>
           </ul>
         </li>
-        <li class="myc-m-item">
-          <button type="button" class="myc-m-toggle" aria-expanded="false" aria-controls="myc-m-destinations">Destinations<svg class="myc-chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <li class="myc-m-item myc-m-has-sub">
+          <div class="myc-m-row"><a class="myc-m-link" href="/destinations">Destinations</a><button type="button" class="myc-m-toggle" aria-expanded="false" aria-controls="myc-m-destinations" aria-label="Destinations menu"><svg class="myc-chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
           <ul class="myc-m-sub" id="myc-m-destinations" hidden>
 <li><a href="/destinations/sandbar-yacht-charter-miami">Sandbar</a></li>
 <li><a href="/destinations/haulover-sandbar-boat-party-miami">Haulover</a></li>
@@ -474,7 +475,6 @@
 <li><a href="/destinations/yacht-rental-miami-beach">Miami Beach</a></li>
 <li><a href="/destinations/south-beach-yacht-rental">South Beach</a></li>
 <li><a href="/destinations/yacht-rental-brickell">Brickell</a></li>
-            <li class="myc-m-all"><a href="/destinations">All destinations <span aria-hidden="true">&rarr;</span></a></li>
           </ul>
         </li>
         <li class="myc-m-item"><a class="myc-m-link" href="/prices">Prices</a></li>
@@ -484,23 +484,26 @@
           </ul>
         </nav>
         <div class="myc-m-foot">
+          <a class="myc-b myc-b-gold" href="/contact" data-open-lead data-track-name="specialist_mobile_menu">Speak to a charter specialist<svg class="myc-b-chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M5 2.5l4.5 4.5L5 11.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="myc-btn myc-btn-wa" href="https://wa.me/17876645040?text=Hi%21%20I%27d%20like%20to%20book%20a%20private%20yacht%20in%20Miami.%20My%20date%3A" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4-.1-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1-1.1 2.5 1.1 2.9 1.3 3.1c.2.2 2.2 3.3 5.3 4.6 2.5 1 3 .8 3.6.8.6 0 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3.1 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>WhatsApp</a>
           <a class="myc-btn myc-btn-ghost" href="tel:+17876645040"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.51 13.21l-2.51-2.51c-.9-.9-2.42-.54-2.78.63-.27.8-1.17 1.25-1.97 1.07-1.8-.45-4.22-2.78-4.66-4.66-.27-.81.27-1.7 1.07-1.97 1.17-.36 1.53-1.88.63-2.78l-2.51-2.51c-.72-.63-1.8-.63-2.42 0L.81 2.18c-1.7 1.79.18 6.55 4.4 10.76 4.21 4.21 8.97 6.19 10.76 4.4l1.7-1.7c.63-.72.63-1.79 0-2.42z"/></svg>Call (787) 664-5040</a>
           <nav class="myc-lang myc-lang-mobile" aria-label="Language"><a href="/" lang="en" hreflang="en" aria-current="true">EN</a><span class="myc-lang-sep" aria-hidden="true">·</span><a href="/alquiler-de-yates-miami" lang="es" hreflang="es">ES</a><span class="myc-lang-sep" aria-hidden="true">·</span><a href="/aluguel-de-iate-em-miami" lang="pt-BR" hreflang="pt-BR">PT</a></nav>
+          <ul class="myc-m-social" aria-label="Social">
+            <li><a href="https://www.instagram.com/miamiyachtcollective/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+            <li><a href="https://wa.me/17876645040?text=Hi%21%20I%27d%20like%20to%20book%20a%20private%20yacht%20in%20Miami.%20My%20date%3A" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4-.1-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1-1.1 2.5 1.1 2.9 1.3 3.1c.2.2 2.2 3.3 5.3 4.6 2.5 1 3 .8 3.6.8.6 0 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3.1 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg></a></li>
+          </ul>
         </div>
       </div>
     </header>
     <main id="main" class="main-wrapper">
-      <section class="myc-hero">
-        <div class="w-layout-blockcontainer container-default w-container">
-          <div class="myc-breadcrumb"><a href="/">Home</a> &nbsp;&rsaquo;&nbsp; <a href="/guides">Guides</a> &nbsp;&rsaquo;&nbsp; <span>What to Bring</span></div>
-          <h1>What to Bring on a Yacht Charter in Miami</h1>
-          <p class="myc-lede">Four hours on Biscayne Bay needs less than you think. Here is what earns its place in the bag, and what stays at the dock.</p>
-          <div class="myc-facts">
-<div class="myc-fact"><div class="k">Bag</div><div class="v">One soft bag per person</div></div>
-<div class="myc-fact"><div class="k">Shoes</div><div class="v">Soft soles or barefoot</div></div>
-<div class="myc-fact"><div class="k">Sunscreen</div><div class="v">Lotion, not spray</div></div>
-          </div>
+      <section class="myc-ph myc-ph-page" data-track-location="hero">
+        <div class="myc-ph-media"><picture><source type="image/avif" srcset="/photos/d/hero/50-isabella-isabella50-02-800.avif 800w, /photos/d/hero/50-isabella-isabella50-02-1200.avif 1200w" sizes="100vw"><source type="image/webp" srcset="/photos/d/hero/50-isabella-isabella50-02-800.webp 800w, /photos/d/hero/50-isabella-isabella50-02-1200.webp 1200w" sizes="100vw"><img src="/photos/d/hero/50-isabella-isabella50-02-1200.jpg" width="1200" height="675" alt="50&#x27; Isabella on Biscayne Bay seen from above, bow sunpad and flybridge" loading="eager" fetchpriority="high" decoding="async" style="object-position:75% 50%"></picture></div>
+        <div class="myc-wrap myc-ph-top"><nav class="myc-crumbs" aria-label="Breadcrumb"><ol><li><a href="/" aria-label="Home"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 7.5L8 2.5l6 5V14H9.8v-4H6.2v4H2z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></a></li><li><a href="/guides">Journal</a></li><li aria-current="page">What to Bring on a Yacht Charter</li></ol></nav></div>
+        <div class="myc-wrap myc-ph-bottom">
+          <h1 class="myc-h1">What to Bring on a Yacht Charter in Miami</h1>
+          <p class="myc-ph-lede myc-lede">Four hours on Biscayne Bay needs less than you think. Here is what earns its place in the bag, and what stays at the dock.</p>
+          <ul class="myc-ph-facts"><li><span class="k">Bag</span><span class="v">One soft bag per person</span></li><li><span class="k">Shoes</span><span class="v">Soft soles or barefoot</span></li><li><span class="k">Sunscreen</span><span class="v">Lotion, not spray</span></li></ul>
+          
         </div>
       </section>
       <section>
@@ -542,7 +545,7 @@
 <p>Send everyone the dock address the day before: 668 NW N River Dr on the Miami River, about 10 minutes from Brickell and 15 from Miami Beach. Ask the group to arrive early so you leave the dock on time.</p>
 <p>Planning the day itself? See how a <a href="/experiences/yacht-party-miami">private yacht party</a> runs, pick a stop from the <a href="/guides/miami-sandbar-guide">Miami sandbar guide</a>, or check <a href="/guides/best-time-yacht-charter-miami">the best time to go</a>.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="faq">Frequently asked questions</h2>
 <div class="myc-faq-item">
 <h3>What should I wear on a yacht in Miami?</h3>
 <p>Light clothes with a swimsuit underneath, polarized sunglasses and a hat that fits tight. Wear soft-soled shoes to the dock and expect to go barefoot on board.</p>
@@ -576,14 +579,13 @@
       </section>
     </main>
     <footer class="myc-footer" id="myc-footer">
-      <div class="myc-footer-cta">
-        <div class="myc-wrap myc-footer-cta-inner">
-          <h2>Let’s plan your private voyage now</h2>
-          <p>Call or WhatsApp with your date and group size. Captain and crew included, from $1,000 on the <a href="/yachts/50-flybridge">50' Flybridge</a> for 4 hours.</p>
-          <div class="myc-btn-row">
-            <a class="myc-btn myc-btn-wa" href="https://wa.me/17876645040?text=Hi%21%20I%27d%20like%20to%20book%20a%20private%20yacht%20in%20Miami.%20My%20date%3A" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4-.1-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1-1.1 2.5 1.1 2.9 1.3 3.1c.2.2 2.2 3.3 5.3 4.6 2.5 1 3 .8 3.6.8.6 0 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3.1 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>WhatsApp</a>
-            <a class="myc-btn myc-btn-ghost" href="tel:+17876645040"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.51 13.21l-2.51-2.51c-.9-.9-2.42-.54-2.78.63-.27.8-1.17 1.25-1.97 1.07-1.8-.45-4.22-2.78-4.66-4.66-.27-.81.27-1.7 1.07-1.97 1.17-.36 1.53-1.88.63-2.78l-2.51-2.51c-.72-.63-1.8-.63-2.42 0L.81 2.18c-1.7 1.79.18 6.55 4.4 10.76 4.21 4.21 8.97 6.19 10.76 4.4l1.7-1.7c.63-.72.63-1.79 0-2.42z"/></svg>Call (787) 664-5040</a>
-          </div>
+      <div class="myc-band" data-track-location="specialist_band">
+        <div class="myc-wrap myc-band-inner" data-reveal>
+          <h2 class="myc-h2">Not sure which yacht? <em>Ask us.</em></h2>
+          <p class="myc-band-p">Tell us the date and the occasion. We check live availability and match the yacht to the day.</p>
+          <a class="myc-b myc-b-gold" href="/contact" data-open-lead data-track-name="specialist_band">Speak to a charter specialist<svg class="myc-b-chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M5 2.5l4.5 4.5L5 11.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <p class="myc-band-links"><a class="myc-tlink" href="https://wa.me/17876645040?text=Hi%21%20I%27d%20like%20to%20book%20a%20private%20yacht%20in%20Miami.%20My%20date%3A" target="_blank" rel="noopener">WhatsApp us</a><a class="myc-tlink" href="tel:+17876645040">Call (787) 664-5040</a></p>
+          <p class="myc-band-note">We answer 24/7 and confirm most charters in under 10 minutes.</p>
         </div>
       </div>
       <div class="myc-wrap myc-footer-grid">
@@ -622,6 +624,7 @@
 <li><a href="/experiences/proposal-yacht-charter-miami">Proposal</a></li>
 <li><a href="/experiences/corporate-yacht-charter-miami">Corporate</a></li>
 <li><a href="/experiences/wedding-yacht-charter-miami">Wedding</a></li>
+<li><a href="/experiences/wedding-reception-yacht-miami">Reception</a></li>
 <li><a href="/experiences/private-sunset-cruise-miami">Sunset Cruise</a></li>
 <li><a href="/experiences/yacht-party-miami">Yacht Party</a></li>
 <li><a href="/experiences/party-boat-rental-miami">Party Boat</a></li>
@@ -634,7 +637,7 @@
             <li><a href="/boat-rental-miami">Boat rentals</a></li>
             <li><a href="/events">Miami events</a></li>
             <li><a href="/prices">Prices</a></li>
-            <li><a href="/guides">Guides</a></li>
+            <li><a href="/guides">Journal</a></li>
           </ul>
         </nav>
         <nav class="myc-footer-col" aria-labelledby="myc-f-co">
@@ -658,6 +661,7 @@
         </ul>
         <ul class="myc-footer-social">
           <li><a href="https://www.instagram.com/miamiyachtcollective/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+          <li><a href="https://wa.me/17876645040?text=Hi%21%20I%27d%20like%20to%20book%20a%20private%20yacht%20in%20Miami.%20My%20date%3A" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4-.1-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1-1.1 2.5 1.1 2.9 1.3 3.1c.2.2 2.2 3.3 5.3 4.6 2.5 1 3 .8 3.6.8.6 0 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3.1 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg></a></li>
           <!-- TODO(owner): add Facebook / TikTok / YouTube / Google Business Profile links here once confirmed -->
         </ul>
       </div>
@@ -728,6 +732,46 @@
   });
 })();
 </script>
+<!-- myc-extras START -->
+<div class="myc-pop" id="myc-pop" hidden data-lang="en" data-wa-template="Hi! I&#x27;m {name}. I just sent a request on your site. {context}" data-ok="Thank you, {name}."
+     data-err-required="Please fill in this field." data-err-email="Please enter a valid email address." data-err-phone="Please enter a valid phone number.">
+  <div class="myc-pop-overlay" data-lead-close></div>
+  <div class="myc-pop-panel" role="dialog" aria-modal="true" aria-labelledby="myc-pop-h" tabindex="-1">
+    <button type="button" class="myc-pop-x" data-lead-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <div class="myc-pop-photo"><img src="/photos/d/portrait/azimut-lchaim-65-1-800.webp" data-default="/photos/d/portrait/azimut-lchaim-65-1-800.webp" width="800" height="1000" alt="" role="presentation" loading="lazy" decoding="async"></div>
+    <div class="myc-pop-body">
+      <p class="myc-eyebrow">Miami Yacht Collective</p>
+      <h2 class="myc-pop-h" id="myc-pop-h" data-default="Speak to a charter &lt;em&gt;specialist&lt;/em&gt;">Speak to a charter <em>specialist</em></h2>
+      <form class="myc-form" data-lead-form novalidate>
+        <div class="myc-field"><input type="text" id="ld-name" name="name" autocomplete="name" required><label for="ld-name">Full name <span class="myc-req">(required)</span></label></div>
+        <div class="myc-field"><input type="tel" id="ld-phone" name="phone" autocomplete="tel" inputmode="tel" required><label for="ld-phone">Phone or WhatsApp <span class="myc-req">(required)</span></label></div>
+        <div class="myc-field"><input type="email" id="ld-email" name="email" autocomplete="email" inputmode="email" required><label for="ld-email">Email <span class="myc-req">(required)</span></label></div>
+        <div class="myc-field"><input type="date" id="ld-date" name="date" data-min-today><label for="ld-date">Date</label></div>
+        <div class="myc-field myc-field-wide"><textarea id="ld-message" name="message" rows="3"></textarea><label for="ld-message">Message</label></div>
+        <input type="hidden" name="context" value="">
+        <input type="hidden" name="page_url" value="">
+        <input type="hidden" name="language" value="en">
+        <label class="myc-hp" for="ld-company">Leave this field empty<input type="text" id="ld-company" name="company" tabindex="-1" autocomplete="off"></label>
+        <p class="myc-form-err" role="alert" hidden>We could not send your request. Please message us on WhatsApp or call and we will take it from there.</p>
+        <div class="myc-pop-submit"><button type="submit" class="myc-b myc-b-gold myc-b-block" data-sending="Sending">Request a call back<svg class="myc-b-chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M5 2.5l4.5 4.5L5 11.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </form>
+      <div class="myc-pop-after">
+        <p class="myc-pop-note">We answer 24/7 and confirm most charters in under 10 minutes.</p>
+        <p class="myc-pop-alt">Prefer to chat? <a class="myc-tlink" href="https://wa.me/17876645040?text=Hi%21%20I%27d%20like%20to%20book%20a%20private%20yacht%20in%20Miami.%20My%20date%3A" target="_blank" rel="noopener">WhatsApp us</a> <a class="myc-tlink" href="tel:+17876645040">Call (787) 664-5040</a></p>
+      </div>
+      <div class="myc-pop-done" hidden tabindex="-1" role="status">
+        <p class="myc-pop-h" data-lead-thanks></p>
+        <p>We reply within minutes, 24/7.</p>
+        <a class="myc-btn myc-btn-wa" data-lead-wa href="https://wa.me/17876645040?text=Hi%21%20I%27d%20like%20to%20book%20a%20private%20yacht%20in%20Miami.%20My%20date%3A" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4-.1-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1-1.1 2.5 1.1 2.9 1.3 3.1c.2.2 2.2 3.3 5.3 4.6 2.5 1 3 .8 3.6.8.6 0 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3.1 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>WhatsApp us</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="myc-fab-wrap" data-track-location="floating">
+  <div class="myc-fab-bubble" hidden><p>Questions? We answer in minutes.</p><button type="button" aria-label="Close message"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <a class="myc-fab" href="https://wa.me/17876645040?text=Hi%21%20I%27d%20like%20to%20book%20a%20private%20yacht%20in%20Miami.%20My%20date%3A" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4-.1-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1-1.1 2.5 1.1 2.9 1.3 3.1c.2.2 2.2 3.3 5.3 4.6 2.5 1 3 .8 3.6.8.6 0 1.8-.7 2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3.1 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg><span class="myc-fab-dot" aria-hidden="true"></span></a>
+</div>
+<!-- myc-extras END -->
 <script src="/js/tracking.js"></script>
 <script defer src="/js/myc-site.js"></script>
 </body>
