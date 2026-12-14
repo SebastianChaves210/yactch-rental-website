@@ -371,6 +371,29 @@ def header(old, lang="en"):
     </header>"""
 
 
+BRAND_PHOTO = ("photos/azimut-lchaim-65/4.jpg", (0.5, 0.55))
+BRAND_LINE = {"en": "Private yacht charters, Miami", "es": "Charters privados en yate, Miami", "pt-BR": "Charters privativos de iate, Miami"}
+
+
+def brand_band(old, lang="en"):
+    """Footer brand band (rebuild phase 8): photo, the name very large at 35% cream, a spaced line, round icon links."""
+    t = T[lang]
+    src, focus = BRAND_PHOTO
+    pic = PH.picture(src, "band", "", sizes="100vw", focus=focus, img_attrs=' role="presentation"')
+    return f"""<div class="myc-brand" data-track-location="footer_brand">
+        <div class="myc-brand-media" aria-hidden="true">{pic}</div>
+        <div class="myc-brand-inner">
+          <p class="myc-brand-name" aria-hidden="true">Miami Yacht Collective</p>
+          <p class="myc-brand-line">{BRAND_LINE[lang]}</p>
+          <ul class="myc-brand-links">
+            <li><a href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram">{ICON_IG}</a></li>
+            <li><a href="{wa_for(old)}" target="_blank" rel="noopener" aria-label="WhatsApp">{ICON_WA}</a></li>
+            <li><a href="{MAPS_URL}" target="_blank" rel="noopener" aria-label="{t["reviews"]}">{ICON_GOOGLE}</a></li>
+          </ul>
+        </div>
+      </div>"""
+
+
 def specialist_band(old, lang="en", h=None, p=None, heading="h2", context=""):
     """Specialist band (rebuild 3.3): ink-deep, centered, one gold button, WhatsApp and Call text links, the 24/7 line."""
     t = T[lang]
@@ -465,6 +488,7 @@ def footer(old, lang="en"):
         langs.append(f'<li><a href="{ia.switch_url(old, code)}" lang="{code}" hreflang="{code}"{" aria-current=\"true\"" if code == lang else ""}>{label}</a></li>')
     return f'''<footer class="myc-footer" id="myc-footer">
       {specialist_band(old, lang)}
+      {brand_band(old, lang)}
       <div class="myc-wrap myc-footer-grid">
         <div class="myc-footer-brand">
           <a href="{ia.home_url(old, lang)}" class="myc-footer-logo" aria-label="Miami Yacht Collective"><img src="{LOGO}" width="420" height="420" alt="Miami Yacht Collective" loading="lazy" decoding="async"></a>
@@ -857,7 +881,7 @@ def shell(old, *, title, desc, body, lang="en", og_image=None, head_extra="", no
     body_attrs = f' data-yacht="{esc(yacht["name"])}"' if yacht else ""  # read by js/tracking.js (yacht_name param)
     wf = ""
     if webflow:
-        wf = '\n  <script defer src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=69ae24c3024e541e58b603ce" type="text/javascript" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>\n  <script defer src="/js/webflow.js" type="text/javascript"></script>'
+        wf = '\n  <script defer src="/js/jquery-3.5.1.min.js" type="text/javascript" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>\n  <script defer src="/js/webflow.js" type="text/javascript"></script>'
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>

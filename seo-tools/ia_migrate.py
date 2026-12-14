@@ -96,6 +96,8 @@ def refresh_cards(s, lang):
 
 LENIS_CDN = "https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"
 LENIS_LOCAL = "/js/lenis.min.js"
+JQUERY_CDN = "https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=69ae24c3024e541e58b603ce"
+JQUERY_LOCAL = "/js/jquery-3.5.1.min.js"  # same file, same integrity hash, hosted locally (phase 8)
 EXTRAS_RE = re.compile(re.escape(chrome.EXTRAS_START) + r".*?" + re.escape(chrome.EXTRAS_END), re.S)
 
 
@@ -187,7 +189,7 @@ def refresh_chrome(old, s):
         s = STICKY_RE.sub(lambda m: chrome.sticky(old, lang, None) + "\n", s, count=1)
     s = MODAL_RE.sub(lambda m: chrome.modal(old, lang) + "\n", s, count=1)
     s = apply_extras(s, old, lang)
-    s = s.replace(LENIS_CDN, LENIS_LOCAL)
+    s = s.replace(LENIS_CDN, LENIS_LOCAL).replace(JQUERY_CDN, JQUERY_LOCAL)
     if old not in chrome.SAME_AS_SKIP:
         s = convert_hero(old, tag_faq(s), lang)
         s = facts_2026_12(old, refresh_cards(s, lang))
@@ -272,7 +274,7 @@ def transform(old, s):
         s = STICKY_RE.sub(chrome.sticky(old, lang, yacht) + "\n", s, count=1)
         s = MODAL_RE.sub(chrome.modal(old, lang) + "\n", s, count=1)
     s = apply_extras(s, old, lang)
-    s = s.replace(LENIS_CDN, LENIS_LOCAL)
+    s = s.replace(LENIS_CDN, LENIS_LOCAL).replace(JQUERY_CDN, JQUERY_LOCAL)
     # --- decorative images: alt="" needs role="presentation"
     s = re.sub(r'<img(?![^>]*role=)([^>]*?)alt=""', r'<img\1alt="" role="presentation"', s)
     # --- modal triggers never point at "#": give them the WhatsApp URL as the no-JS fallback
@@ -765,11 +767,21 @@ def write_sitemap():
         seen.add(old)
         u = ia.abs_url(old)
         out.append(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{page_lastmod(old)}</lastmod>")
-        if u in alts:
+        if ia.I18N_PUBLISHED and old in ia.I18N_PAGES:
+            for code in ("en", "es", "pt-BR"):
+                out.append(f'    <xhtml:link rel="alternate" hreflang="{code}" href="{ia.lang_abs(old, code)}"/>')
+            out.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{u}"/>')
+        elif u in alts:
             for code, uu in alts[u].items():
                 out.append(f'    <xhtml:link rel="alternate" hreflang="{code}" href="{uu}"/>')
             out.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{alts[u]["en"]}"/>')
         out.append("  </url>")
+        if ia.I18N_PUBLISHED and old in ia.I18N_PAGES:
+            for lc in ("es", "pt-BR"):
+                out.append(f"  <url>\n    <loc>{ia.lang_abs(old, lc)}</loc>\n    <lastmod>{page_lastmod(old)}</lastmod>")
+                for code in ("en", "es", "pt-BR"):
+                    out.append(f'    <xhtml:link rel="alternate" hreflang="{code}" href="{ia.lang_abs(old, code)}"/>')
+                out.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{u}"/>\n  </url>')
     out.append("</urlset>\n")
     missing = [k for k in PAGES if k not in seen and k not in ia.NOINDEX]
     assert not missing, f"sitemap missing {missing}"
