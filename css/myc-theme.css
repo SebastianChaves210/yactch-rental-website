@@ -109,43 +109,90 @@ body .myc-cta-buttons a {
 
 /* ---------- 5. Homepage hero ---------------------------------------------- */
 
-/* cinematic scrim so the headline sits on deep water, not raw video */
+/* Headline-only hero. The video stays bright: a light veil under the header
+   and a soft navy fall at the bottom carry the white headline. */
 .home-hero-section .w-background-video::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg,
-    rgba(8, 21, 36, 0.42) 0%,
-    rgba(8, 21, 36, 0.12) 42%,
-    rgba(8, 21, 36, 0.62) 100%);
+  background:
+    linear-gradient(180deg,
+      rgba(8, 21, 36, 0.22) 0%,
+      rgba(8, 21, 36, 0) 20%),
+    linear-gradient(0deg,
+      rgba(8, 21, 36, 0.70) 0%,
+      rgba(8, 21, 36, 0.40) 24%,
+      rgba(8, 21, 36, 0.12) 44%,
+      rgba(8, 21, 36, 0) 60%);
 }
 
-.home-hero-title {
-  font-size: clamp(3.25rem, 7.5vw, 6.25rem);
+.home-hero-section .hero-block {
+  box-sizing: border-box;
+  height: 100vh;
+  height: 100svh;
+  padding-top: var(--myc-header-h, 84px);
+  padding-bottom: clamp(56px, 11vh, 120px);
+  justify-content: flex-end;
+}
+
+.home-hero-section .container-default {
+  height: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.home-hero-section .home-hero-block {
+  height: auto;
+  padding-bottom: 0;
+  align-items: flex-end;
+}
+
+.home-hero-section .home-hero-text-block {
+  max-width: none;
+  padding-bottom: 0;
+  gap: 0;
+}
+
+.home-hero-section .home-hero-title {
+  margin: 0;
+  max-width: 9.5em;
+  color: #fff;
+  font-family: var(--myc-serif);
+  font-weight: 500;
+  font-size: clamp(2.6rem, 1.5rem + 5vw, 6.75rem);
   line-height: 1.0;
+  letter-spacing: -0.01em;
   text-wrap: balance;
-  text-shadow: 0 2px 24px rgba(8, 21, 36, 0.45);
+  text-shadow:
+    0 1px 2px rgba(8, 21, 36, 0.22),
+    0 10px 40px rgba(8, 21, 36, 0.38);
+}
+
+/* Short champagne hairline above the headline */
+.home-hero-section .home-hero-title::before {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 1px;
+  margin: 0 0 0.36em;
+  background: var(--myc-gold);
 }
 
 /* The hero headline is the mobile LCP element. Webflow's load animation
    (action a-32) starts it at opacity 0 until webflow.js runs. Keep the
    settled design painted on the first frame. */
-.home-hero-title,
-.home-hero-button {
+.home-hero-title {
   opacity: 1 !important;
   -webkit-transform: none !important;
   transform: none !important;
 }
 
-.home-hero-title-block > h1.myc-h1-kicker {
-  color: var(--white);
-  margin: 0 0 0.9em;
-  text-shadow: 0 2px 24px rgba(8, 21, 36, 0.45);
-}
-
-.home-hero-title-block > .home-hero-title {
-  margin: 0;
+/* Phones: lower third, clear of the sticky Call / WhatsApp bar */
+@media (max-width: 767px) {
+  .home-hero-section .hero-block {
+    padding-bottom: calc(78px + clamp(44px, 7.5svh, 72px) + env(safe-area-inset-bottom));
+  }
 }
 
 .scroll-down-link {
@@ -489,7 +536,6 @@ html .modal-close:hover { color: var(--myc-ink); }
 /* ---------- 16. Small-screen refinements ------------------------------------ */
 
 @media (max-width: 767px) {
-  .home-hero-title { font-size: clamp(2.5rem, 11vw, 3.5rem); }
   body .myc-hero { padding: 140px 0 48px; }
   body .myc-hero h1 { font-size: clamp(2.125rem, 9vw, 2.75rem); }
   html .modal-booking { padding: 40px 26px; }
@@ -587,71 +633,4 @@ html .modal-close { width: 44px; height: 44px; display: flex; align-items: cente
   color: #fff;
   text-decoration: underline;
   text-underline-offset: 2px;
-}
-
-/* Break the hero subline after the first sentence on wide screens. */
-@media (min-width: 768px) {
-  .home-hero-section .home-hero-intro {
-    max-width: 22em;
-  }
-}
-
-/* Phone homepage hero: smaller headline, open spacing, clear of the sticky bar.
-   Scoped to .home-hero-section so the gallery intro is unchanged. */
-@media (max-width: 480px) {
-  .home-hero-section .w-background-video::after {
-    background:
-      linear-gradient(180deg,
-        rgba(8, 21, 36, 0.48) 0%,
-        rgba(8, 21, 36, 0.28) 42%,
-        rgba(8, 21, 36, 0.58) 100%),
-      linear-gradient(100deg,
-        rgba(8, 21, 36, 0.5) 0%,
-        rgba(8, 21, 36, 0.22) 58%,
-        rgba(8, 21, 36, 0.05) 100%);
-  }
-
-  .home-hero-section .hero-block {
-    box-sizing: border-box;
-    height: 100vh;
-    height: 100dvh;
-    justify-content: center;
-    padding-top: 84px;
-    padding-bottom: calc(108px + env(safe-area-inset-bottom));
-  }
-
-  .home-hero-section .home-hero-block {
-    align-items: flex-start;
-    height: 100%;
-    padding-bottom: 0;
-  }
-
-  .home-hero-section .home-hero-text-block {
-    width: 100%;
-    max-width: none;
-    justify-content: center;
-    gap: 0;
-    padding-bottom: 0;
-  }
-
-  .home-hero-section .home-hero-title-block > h1.myc-h1-kicker {
-    margin: 0 0 18px;
-    font-size: 0.75rem;
-    letter-spacing: 0.18em;
-    line-height: 1.35;
-  }
-
-  .home-hero-section .home-hero-title-block > .home-hero-title {
-    margin: 0 0 18px;
-    max-width: 10.6em;
-    font-size: clamp(2.05rem, 8.6vw, 2.4rem);
-    line-height: 1.02;
-  }
-
-  .home-hero-section .home-hero-intro {
-    margin: 0 0 24px;
-    max-width: 22rem;
-    font-size: 1rem;
-    line-height: 1.45;
-  }
 }
