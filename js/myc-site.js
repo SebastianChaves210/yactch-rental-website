@@ -277,17 +277,20 @@
     var countWrap = countEl && countEl.closest('[data-count-one]');
     var empty = document.querySelector('[data-filter-empty]');
     var KEYS = ['size', 'budget', 'feature', 'sort'];
-    var state = { size: '', budget: '', feature: '', sort: '' };
+    var state = { size: '', budget: '', feature: '', sort: '', occasion: '' };
     var allowed = {};
     ctrls.forEach(function (c) { allowed[c.getAttribute('data-filter')] = Array.prototype.map.call(c.options, function (o) { return o.value; }); });
     var readUrl = function () {
       var q = new URLSearchParams(location.search);
       KEYS.forEach(function (k) { var v = q.get(k) || ''; state[k] = allowed[k] && allowed[k].indexOf(v) !== -1 ? v : ''; });
       ctrls.forEach(function (c) { c.value = state[c.getAttribute('data-filter')]; });
+      // ?occasion= comes from the homepage search bar; there is no select for it on this page
+      var oc = q.get('occasion') || '';
+      state.occasion = /^[a-z0-9-]+$/.test(oc) ? oc : '';
     };
     var writeUrl = function () {
       var q = new URLSearchParams(location.search);
-      KEYS.forEach(function (k) { if (state[k]) q.set(k, state[k]); else q.delete(k); });
+      KEYS.concat(['occasion']).forEach(function (k) { if (state[k]) q.set(k, state[k]); else q.delete(k); });
       var qs = q.toString();
       history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
     };
@@ -297,7 +300,8 @@
       var okSize = !state.size || (state.size === 'small' && len < 40) || (state.size === 'mid' && len >= 40 && len < 70) || (state.size === 'large' && len >= 70);
       var okBudget = !state.budget || (state.budget === 'b1' && price < 1500) || (state.budget === 'b2' && price >= 1500 && price <= 3000) || (state.budget === 'b3' && price >= 3000);
       var okFeat = !state.feature || feats.indexOf(state.feature) !== -1;
-      return okSize && okBudget && okFeat;
+      var okOcc = !state.occasion || (card.getAttribute('data-occasions') || '').split(' ').indexOf(state.occasion) !== -1;
+      return okSize && okBudget && okFeat && okOcc;
     };
     var apply = function () {
       var shown = 0;
@@ -326,7 +330,7 @@
     });
     document.querySelectorAll('[data-filter-reset]').forEach(function (b) {
       b.addEventListener('click', function () {
-        state.size = state.budget = state.feature = '';
+        state.size = state.budget = state.feature = state.occasion = '';
         ctrls.forEach(function (c) { if (c.getAttribute('data-filter') !== 'sort') c.value = ''; });
         writeUrl(); apply();
       });
@@ -359,6 +363,41 @@
     placeSort();
     readUrl(); apply();
   }
+
+  /* ---------------- homepage: search bar (empty values are left out of the URL) + showcase slider ---------------- */
+  var sform = document.querySelector('form[data-search-form]');
+  if (sform) sform.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var q = new URLSearchParams();
+    ['occasion', 'budget'].forEach(function (k) { var v = sform.elements[k].value; if (v) q.set(k, v); });
+    track('search', { link_location: 'search', occasion: sform.elements.occasion.value || 'any', budget: sform.elements.budget.value || 'any', language: LANG }, sform);
+    var qs = q.toString();
+    location.href = sform.getAttribute('action') + (qs ? '?' + qs : '');
+  });
+  document.querySelectorAll('[data-showcase]').forEach(function (sc) {
+    var slides = Array.prototype.slice.call(sc.querySelectorAll('[data-slide]'));
+    var track2 = sc.querySelector('.myc-show-track');
+    var thumbs = Array.prototype.slice.call(sc.querySelectorAll('[data-go]'));
+    var cur = sc.querySelector('[data-cur]'), bar = sc.querySelector('[data-bar]');
+    var prev = sc.querySelector('[data-car-prev]'), next = sc.querySelector('[data-car-next]');
+    var i = 0;
+    var go = function (n) {
+      i = (n + slides.length) % slides.length;
+      var first = slides[0], target = slides[i];
+      track2.style.transform = 'translateX(' + (first.offsetLeft - target.offsetLeft) + 'px)';
+      slides.forEach(function (s2, k) { s2.classList.toggle('is-on', k === i); });
+      thumbs.forEach(function (t2, k) { t2.classList.toggle('is-on', k === i); });
+      if (cur) cur.textContent = String(i + 1);
+      if (bar) bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    };
+    if (prev) prev.addEventListener('click', function () { go(i - 1); });
+    if (next) next.addEventListener('click', function () { go(i + 1); });
+    thumbs.forEach(function (t2, k) { t2.addEventListener('click', function () { go(k); }); });
+    var sx = null;
+    track2.addEventListener('touchstart', function (e) { sx = e.changedTouches[0].clientX; }, { passive: true });
+    track2.addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 40) go(dx < 0 ? i + 1 : i - 1); }, { passive: true });
+    window.addEventListener('resize', function () { go(i); });
+  });
 
   /* ---------------- yacht card photo slider: later photos load on demand ---------------- */
   document.querySelectorAll('.myc-yc-media[data-slides]').forEach(function (media) {

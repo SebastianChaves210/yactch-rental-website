@@ -309,6 +309,16 @@ def patch_index(s):
     # Homepage hero (2026-12-14): re-rendered from chrome.home_hero between its markers on every run
     s = re.sub(r'(<!-- myc-home-hero START -->\n        ).*?(\n        <!-- myc-home-hero END -->)',
                lambda m: m.group(1) + chrome.home_hero("index", "en") + m.group(2), s, count=1, flags=re.S)
+    # Rebuild 2026-12, phase 4: everything between the hero and the FAQ, and after the FAQ, comes from home_tpl.
+    import home_tpl
+    if home_tpl.START in s:
+        s = re.sub(re.escape(home_tpl.START) + r".*?" + re.escape(home_tpl.END), lambda m: home_tpl.body("en"), s, count=1, flags=re.S)
+        s = re.sub(re.escape(home_tpl.TAIL_START) + r".*?" + re.escape(home_tpl.TAIL_END), lambda m: home_tpl.tail("en"), s, count=1, flags=re.S)
+    else:
+        a0 = s.index('<section id="down"'); a1 = s.index('<section class="home-faq-section">')
+        s = s[:a0] + home_tpl.body("en") + "\n      " + s[a1:]
+        b0 = s.index('<section data-w-id="09ed3c19-8373-53d0-791a-061f467a2836" class="marquee-section">'); b1 = s.index("</main>")
+        s = s[:b0] + home_tpl.tail("en") + "\n    " + s[b1:]
     if 'href="/destinations"' not in s:
         s = s.replace('<h2>Explore the Fleet &amp; Experiences</h2>',
                       '<h2>Explore the Fleet &amp; Experiences</h2>\n          <p>Choose by place on the <a href="/destinations">destinations</a> pages, the sandbar, Star Island, Miami Beach, South Beach and Brickell, or by date on the <a href="/events">Miami event weeks</a> pages. Questions first? The <a href="/faq">FAQ</a> answers the ones we hear most, and <a href="/book">booking</a> takes one message.</p>', 1)

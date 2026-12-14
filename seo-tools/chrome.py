@@ -1054,7 +1054,7 @@ def ycard(b, lang="en", heading="h3", eager=False, sizes="(max-width: 640px) 100
     length, make = b["name"].split("' ", 1)
     make = make.replace(" with Jacuzzi", "").replace(" Edition", "")  # short display name; the link carries the full name
     feats = " ".join(features(b))
-    return f"""<article class="myc-yc" data-yacht="{esc(b["name"])}" data-length="{b["length"]}" data-price="{b["price"]}" data-feature="{feats}">
+    return f"""<article class="myc-yc" data-yacht="{esc(b["name"])}" data-length="{b["length"]}" data-price="{b["price"]}" data-feature="{feats}" data-occasions="{" ".join(b["occasions"])}">
   <div class="myc-yc-media" data-slides="{esc(json.dumps(later, ensure_ascii=False))}">
     <div class="myc-yc-track"><div class="myc-yc-slide">{first}</div></div>
     {slider}

@@ -1,0 +1,88 @@
+{
+ "search_aria": "Find a yacht",
+ "occasion": "Occasion",
+ "find": "Find my yacht",
+ "about_eyebrow": "Miami Yacht Collective",
+ "about_h": "A small, hand-picked fleet, from a 25' Yamaha jet boat to the 85' Empire II with a Jacuzzi, out of <em>one dock on the Miami River</em>.",
+ "about_btn": "About us",
+ "show_h": "Four yachts from the <em>fleet</em>",
+ "fleet_eyebrow": "The fleet",
+ "fleet_h": "Nine private yachts, <em>25 to 85 feet</em>",
+ "view_all": "View all nine yachts",
+ "dest_label": "Biscayne Bay",
+ "dest_h": "Where a Miami yacht charter can <em>take you</em>",
+ "dest_p": "Every charter leaves one dock on the Miami River and reaches the whole bay in four hours.",
+ "why_eyebrow": "Why book with us",
+ "why_h": "Why book with <em>Miami Yacht Collective</em>",
+ "why": [
+  [
+   "Licensed USCG captain and crew on every charter",
+   "Every charter includes the yacht, a licensed USCG captain and professional crew. You never drive the boat yourself, and nobody in your group needs a boating license."
+  ],
+  [
+   "Booked direct, no broker markup",
+   "You book direct with us by phone or WhatsApp, with no marketplace platform fees and no broker markup."
+  ],
+  [
+   "Answered 24/7, confirmed in minutes",
+   "Call or WhatsApp (787) 664-5040. We answer 24/7 and most charters are confirmed in under 10 minutes."
+  ],
+  [
+   "One price on every regular date",
+   "Our prices are the same on regular dates, including Art Basel, spring break, Miami Music Week, Ultra and Grand Prix weekend. New Year's Eve and New Year's Day are priced separately."
+  ],
+  [
+   "One private dock on the Miami River",
+   "Every charter leaves our dock at 668 NW N River Dr on the Miami River, about 10 minutes from Brickell and 15 minutes from Miami Beach."
+  ],
+  [
+   "Service in English and Spanish",
+   "We book and run charters in English and Spanish."
+  ]
+ ],
+ "explore_h": "Explore the Fleet &amp; <em>Experiences</em>",
+ "explore_p1": "Yacht rental Miami is a private charter with a captain and crew included. The 50' Flybridge is $1,000, the 50' Isabella is $1,500, the 75' Aicon is $3,500 and the 85' Empire II is $5,000 for 4 hours. See <a href=\"/prices\">Miami yacht rental prices</a>. Beyond the yachts featured above, the fleet also includes the <a href=\"/yachts/55-azimut\">55' Azimut</a>. Browse our <a href=\"/yachts\">yachts for rent in Miami</a> or compare <a href=\"/prices\">Miami yacht rental prices</a>.",
+ "explore_p2": "In Miami for a big week? We run our regular prices during <a href=\"/events/art-basel-yacht-charter-miami\">Art Basel</a>, <a href=\"/events/spring-break-yacht-miami\">spring break and Miami Music Week</a>, and <a href=\"/events/miami-grand-prix-yacht-charter\">Grand Prix weekend</a>. <a href=\"/events/new-years-eve-yacht-miami\">New Year's Eve yacht party</a> and New Year's Day are priced separately.",
+ "explore_p3": "Planning something specific? Start with our guides to <a href=\"/experiences/yacht-party-miami\">yacht parties</a>, <a href=\"/experiences/birthday-yacht-party-miami\">birthday parties</a>, <a href=\"/experiences/bachelorette-yacht-party-miami\">bachelorette parties</a>, <a href=\"/experiences/private-sunset-cruise-miami\">private sunset cruise Miami</a>, <a href=\"/experiences/corporate-yacht-charter-miami\">corporate charters</a> and <a href=\"/destinations/sandbar-yacht-charter-miami\">sandbar days</a>, <a href=\"/experiences/bachelor-party-yacht-miami\">bachelor parties</a>, <a href=\"/experiences/proposal-yacht-charter-miami\">proposals and anniversaries</a>, <a href=\"/experiences/party-boat-rental-miami\">party boat rental</a> and <a href=\"/boat-rental-miami\">boat rental in Miami with a captain</a>, or see <a href=\"/experiences\">every experience</a> we run on Biscayne Bay. New: <a href=\"/destinations/star-island-boat-tour-miami\">private Star Island boat tours</a>, <a href=\"/destinations/haulover-sandbar-boat-party-miami\">Haulover sandbar boat parties</a>, <a href=\"/experiences/family-yacht-charter-miami\">family charters</a>, <a href=\"/experiences/wedding-yacht-charter-miami\">wedding yacht rentals</a>, <a href=\"/experiences/quinceanera-yacht-party-miami\">quinceañeras</a>, <a href=\"/experiences/yacht-photoshoot-miami\">photo and video shoots</a>, and a yacht day <a href=\"/experiences/yacht-charter-before-cruise-miami\">before or after your cruise</a>. For vows on the water, see <a href=\"/experiences/wedding-yacht-charter-miami\">wedding yacht rentals in Miami</a>. For the cruise after a ceremony on land, see a <a href=\"/experiences/wedding-reception-yacht-miami\">wedding reception on a yacht</a>. Before you book, read our guides: <a href=\"/guides/boating-license-miami-boat-rental\">do you need a license to rent a boat in Miami</a>, <a href=\"/guides/what-to-bring-yacht-charter-miami\">what to bring on a charter</a>, the <a href=\"/guides/miami-sandbar-guide\">Miami sandbar guide</a> and <a href=\"/guides/best-time-yacht-charter-miami\">the best time to go</a>. Staying nearby? See yacht rentals for <a href=\"/destinations/south-beach-yacht-rental\">South Beach</a>, <a href=\"/destinations/yacht-rental-miami-beach\">Miami Beach</a> and <a href=\"/destinations/yacht-rental-brickell\">Brickell and Downtown</a>. Hablamos español: <a href=\"/alquiler-de-yates-miami\" lang=\"es\">alquiler de yates en Miami</a>. Em português: <a href=\"/aluguel-de-iate-em-miami\" lang=\"pt-BR\">aluguel de iate em Miami</a>.",
+ "second_row_labels": {
+  "art-basel-yacht-charter-miami": [
+   "Event week",
+   "Art Basel"
+  ],
+  "new-years-eve-yacht-miami": [
+   "Event week",
+   "New Year's Eve"
+  ],
+  "spring-break-yacht-miami": [
+   "Event week",
+   "Spring break and Miami Music Week"
+  ],
+  "miami-grand-prix-yacht-charter": [
+   "Event week",
+   "Grand Prix weekend"
+  ],
+  "boat-rental-miami": [
+   "Boat rentals",
+   "Boat rental in Miami with a captain"
+  ],
+  "services": [
+   "Experiences",
+   "Every experience"
+  ],
+  "yacht": [
+   "The fleet",
+   "Yachts for rent in Miami"
+  ],
+  "miami-yacht-rental-prices": [
+   "Prices",
+   "Miami yacht rental prices"
+  ],
+  "azimut": [
+   "The fleet",
+   "55' Azimut"
+  ]
+ },
+ "journal_h": "From the <em>Journal</em>",
+ "journal_all": "Read the Journal",
+ "insta_h": "On Instagram"
+}
