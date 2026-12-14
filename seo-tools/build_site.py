@@ -168,9 +168,9 @@ def yacht_page(b):
     extra_note = ""
     confirm = " Confirm the all-in total for your date when you book."
     if old == "aicon":
-        holiday = " New Year's Eve and New Year's Day are $8,000, with jet skis included."
+        holiday = " New Year's Eve and New Year's Day: Ask for the New Year's rate."
     elif old == "empire":
-        holiday = " New Year's Eve and New Year's Day are $12,000, with jet skis included."
+        holiday = " New Year's Eve and New Year's Day: Ask for the New Year's rate."
     else:
         holiday = " New Year's Eve and New Year's Day are priced separately, so ask for the holiday rate."
     fuel_todo = "<!-- TODO(owner): list what is not included (fuel, gratuity, dockage, water toys) once confirmed -->"
@@ -579,17 +579,17 @@ def destinations_hub():
 def events_hub():
     old = "events"
     title = "Miami Event Week Yacht Charters | Miami Yacht Collective"
-    desc = "Art Basel, spring break and Grand Prix weekend at regular prices. New Year's Eve is priced separately: 75' Aicon $8,000, 85' Empire II $12,000."
+    desc = "Art Basel, spring break and Grand Prix weekend at regular prices. New Year's Eve is priced separately. Ask for the New Year's rate."
     check_lengths(title, desc)
     trail = section_crumb(old)
     tiles = "\n".join([
         tile("art-basel-yacht-charter-miami", "December 4 to 6, 2026", "Art Basel week", "Client hospitality and sunset escapes fifteen minutes from the Convention Center, on your own yacht."),
-        tile("new-years-eve-yacht-miami", "December 31", "New Year&rsquo;s Eve", "Your own yacht instead of a ticketed party boat. New Year's prices start at $8,000."),
+        tile("new-years-eve-yacht-miami", "December 31", "New Year&rsquo;s Eve", "Your own yacht instead of a ticketed party boat. Ask for the New Year's rate."),
         tile("spring-break-yacht-miami", "March 2027", "Spring break &amp; Music Week", "Miami Music Week and Ultra weekend with your group&rsquo;s own boat and a sandbar stop."),
         tile("miami-grand-prix-yacht-charter", "Early May", "Grand Prix weekend", "A private 4-hour charter between the sessions, at regular prices."),
     ])
     faq = [
-        ("Do prices go up during event weeks?", "Not for Art Basel, spring break, Miami Music Week, Ultra or Grand Prix weekend. Those weeks use our regular prices, from $1,000 for 4 hours with captain and crew included. New Year's Eve and New Year's Day are priced separately: $8,000 for the 75' Aicon and $12,000 for the 85' Empire II, with jet skis included."),
+        ("Do prices go up during event weeks?", "Not for Art Basel, spring break, Miami Music Week, Ultra or Grand Prix weekend. Those weeks use our regular prices, from $1,000 on the 50' Flybridge for 4 hours with captain and crew included. New Year's Eve and New Year's Day are priced separately. Ask for the New Year's rate."),
         ("How long is an event-week charter?", "Every charter is 4 hours. You choose whether that window is an afternoon on the bay, a sunset run or a night cruise."),
         ("When should we book for a big week?", "Early. The big weekends are the first dates of the year to fill, and the larger yachts go first. Call or WhatsApp as soon as you have the date and we'll hold the boat."),
     ]
@@ -636,7 +636,7 @@ def faq_page():
             ("Why do prices differ so much between yachts?", "Size and vessel class drive the rate. A higher price buys more deck space, more luxury and features like the Empire II's jacuzzi, not more people. Our lowest priced yacht is the 50' Flybridge at $1,000 for 4 hours."),
             ("What's included in the price?", "Every charter includes the yacht, a licensed USCG captain and professional crew. On the 50' Isabella, the 75' Aicon and the 85' Empire II, the rate also includes fuel, taxes and fees, ice, towels, floaties and a Bluetooth sound system. You never drive the boat yourself, and nobody in your group needs a boating license."),
             ("Are there hidden fees or platform markups?", "You book direct with us by phone or WhatsApp, with no marketplace platform fees and no broker markup. Confirm the all-in total for your date when you book."),
-            ("Do prices go up on holidays or event weeks?", "Not for event weeks. Our prices are the same on regular dates, including Art Basel, spring break, Miami Music Week, Ultra and Grand Prix weekend. New Year's Eve and New Year's Day are priced separately: $8,000 for the 75' Aicon and $12,000 for the 85' Empire II, with jet skis included. Ask for a quote on the 50' Isabella."),
+            ("Do prices go up on holidays or event weeks?", "Not for event weeks. Our prices are the same on regular dates, including Art Basel, spring break, Miami Music Week, Ultra and Grand Prix weekend. New Year's Eve and New Year's Day are priced separately. Ask for the New Year's rate."),
         ]),
         ("booking", "Booking", [
             ("How do I book?", f"Call or WhatsApp {PHONE_DISPLAY}. We answer 24/7 and most charters are confirmed in under 10 minutes. No platform fees, no broker markup."),
@@ -658,7 +658,7 @@ def faq_page():
             ("Is there a bathroom on board?", "The 50' Isabella, 65' Azimut L'chaim and 85' Empire II have a bathroom below deck. Ask when you book and we will match the boat to your group."),
             ("Can we add a jet ski?", "Yes. Jet skis are $150 extra. Ask for one when you book."),
             ("Which yacht has the Jacuzzi?", "The <a href=\"/yachts/85-empire\">85' Empire II</a>, the largest yacht in the fleet, at $5,000 for 4 hours."),
-            ("How many guests can each yacht take?", "Tell us your group size when you book and we'll match the right yacht to it. <!-- TODO(owner): publish the maximum guest count per yacht when confirmed -->"),
+            ("How do I pick the right boat?", "Tell us the date and the occasion when you book and we will match the right yacht to the day."),
         ]),
         ("rules", "Licenses, children and rules", [
             ("Do I need a boating license?", "No. When a licensed captain operates the boat, guests need no license, card or boating experience. Every Miami Yacht Collective charter includes a licensed captain and crew. Details in <a href=\"/guides/boating-license-miami-boat-rental\">do you need a license to rent a boat in Miami</a>."),
