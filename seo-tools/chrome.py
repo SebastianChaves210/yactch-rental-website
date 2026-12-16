@@ -933,6 +933,11 @@ def shell(old, *, title, desc, body, lang="en", og_image=None, head_extra="", no
 
 {MODAL_CSS}
   <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Vercel Speed Insights (script served automatically when deployed on Vercel) -->
+  <script>
+    window.si = window.si || function () {{ (window.siq = window.siq || []).push(arguments); }};
+  </script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
 {head_extra}
 </head>
 <body class="{body_class}"{body_attrs}>
