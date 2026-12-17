@@ -233,6 +233,7 @@
       if (yacht && yacht.value && msg.indexOf(yacht.value) === -1 && !/\{yacht\}/.test(form.getAttribute('data-wa-template') || '')) {
         msg = msg.replace(/^Hi!/, 'Hi! I\'m interested in the ' + yacht.value + '.');
       }
+      try { msg = (window.mycAttr && window.mycAttr.tagWa) ? window.mycAttr.tagWa(msg) : msg; } catch (err) { /* never block the click */ }
       var url = WA + encodeURIComponent(msg);
       if (form.hasAttribute('data-lead')) sendLead(form, data, msg);
       // No 'noopener' feature here: with it window.open() always returns null (per spec), which made the
@@ -690,6 +691,7 @@
         if (!ok) { lerr.hidden = false; track('form_error', { form_name: 'lead_popup', language: LANG }, lform); return; }
         lform.hidden = true; lafter.hidden = true; ldone.hidden = false;
         ldone.querySelector('[data-lead-thanks]').textContent = (lead.getAttribute('data-ok') || '').replace('{name}', first);
+        try { wa = (window.mycAttr && window.mycAttr.tagWa) ? window.mycAttr.tagWa(wa) : wa; } catch (err) { /* never block the click */ }
         ldone.querySelector('[data-lead-wa]').href = WA + encodeURIComponent(wa);
         ldone.focus();
         lform.reset();
@@ -725,6 +727,7 @@
         if (done) {
           done.hidden = false;
           done.querySelector('[data-thanks]').textContent = (form.getAttribute('data-ok') || '').replace('{name}', vals.name.split(/\s+/)[0]);
+          try { wa = (window.mycAttr && window.mycAttr.tagWa) ? window.mycAttr.tagWa(wa) : wa; } catch (e3) { /* never block the click */ }
           done.querySelector('[data-wa]').href = WA + encodeURIComponent(wa);
           done.focus();
         }
